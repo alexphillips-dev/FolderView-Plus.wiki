@@ -1,0 +1,1 @@
+FolderView Plus Wiki · [Stable releases](https://github.com/alexphillips-dev/FolderView-Plus/releases) · [Report an issue](https://github.com/alexphillips-dev/FolderView-Plus/issues/new/choose) · [Unraid forum](https://forums.unraid.net/topic/197631-plugin-folderview-plus/) · [Security reporting](https://github.com/alexphillips-dev/FolderView-Plus/security)

@@ -1,0 +1,48 @@
+# Security and Package Trust
+
+## Supported versions
+
+The latest tagged release on `main` is supported. `dev` is best-effort prerelease testing; older releases are unsupported.
+
+## Installation trust
+
+The plugin manifest publishes MD5 for compatibility and SHA-256 as the security boundary for the core archive and icon pack. Packages include build metadata and an installed-runtime integrity manifest.
+
+Diagnostics can report missing files, modified content, unexpected executable/runtime files, unreadable files, and changed modes. Integrity checking is detection-only: FolderView Plus does not silently overwrite findings.
+
+## GitHub attestations and SBOM
+
+Stable releases publish provenance attestations for the archive/checksum and a CycloneDX SBOM attestation. Administrators can verify a downloaded stable archive online:
+
+```bash
+gh attestation verify folderview.plus-YYYY.MM.DD.UU.txz \
+  --repo alexphillips-dev/FolderView-Plus
+```
+
+Unraid installation does not require GitHub CLI; it uses manifest checksum verification.
+
+## Request protection
+
+Plugin-owned mutations use POST, an install-specific request marker/token, same-origin checks, a short-lived endpoint/action-bound nonce, a unique transaction ID, and rate limits. Mutation retries remain disabled; uncertain results are reconciled from current state instead of replaying a write.
+
+Ephemeral nonce/rate state lives under `/var/run/folderview.plus` and resets on reboot. Security audit entries deliberately omit names, paths, addresses, URLs, payloads, tokens, and nonces.
+
+## Secure administration practices
+
+- Use the stable manifest for production.
+- Keep Unraid and browsers updated.
+- Do not expose the Unraid webGUI directly to the public internet.
+- Review custom themes, CSS, JavaScript, and User Scripts before enabling them.
+- Keep external backups of configuration exports.
+- Review integrity findings before reinstalling.
+- Never post raw configuration or credentials in issues.
+
+## Report a vulnerability
+
+Do not open a public issue. Go to the repository [Security tab](https://github.com/alexphillips-dev/FolderView-Plus/security), choose **Report a vulnerability**, and include affected FolderView Plus/Unraid versions, reproduction, impact, and privately reviewed evidence.
+
+Response targets are an initial acknowledgement within 72 hours and triage/severity assessment within 7 days. A mitigation/fix timeline follows triage.
+
+In scope: PHP endpoints, browser runtimes, import/export/recovery, packaging, storage/process boundaries, privacy/injection defenses, replay/rate controls, and runtime integrity. Unraid core and third-party plugin/theme vulnerabilities are out of scope unless the defect is in FolderView Plus integration.
+
+Authoritative references: [Security policy](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/.github/SECURITY.md) · [Package trust](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/security/PACKAGE_TRUST.md) · [Request security](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/security/REQUEST_SECURITY.md)
