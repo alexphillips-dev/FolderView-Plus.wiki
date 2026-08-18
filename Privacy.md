@@ -45,6 +45,8 @@ Always inspect a recording or screenshot before publication.
 
 Sanitized exports are designed for public issue reports. They redact or summarize names, paths, URLs, IP addresses, identifiers, user-agent values, and other sensitive fields while retaining versions, health states, counts, boolean capabilities, and bounded diagnostics needed for support.
 
+Docker API diagnostics follow the same boundary. A sanitized bundle may include boolean capabilities, provider mode, aggregate success/failure category, retry cooldown, and changed/structural counts. It does not include GraphQL response data, container names or IDs, query text, tokens, cookies, CSRF values, URLs, or raw server errors.
+
 Review the preview before export. Sanitization is allowlist-based, but no automated process can understand every value a user may consider sensitive.
 
 ## Full support exports

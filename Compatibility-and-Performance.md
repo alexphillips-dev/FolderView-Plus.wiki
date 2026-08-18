@@ -12,6 +12,19 @@
 
 FolderView Plus supports the current legacy Docker-table surface and protects unknown/future native surfaces with safe mode. FolderView, Host list, and Command are the supported plugin views on compatible pages.
 
+Docker runtime reads use capability detection instead of assuming a particular Unraid version or schema. On a compatible legacy page, the preferred path is GraphQL state enrichment over the existing native/PHP inventory. The PHP snapshot remains the automatic fallback and native Unraid controls remain authoritative for actions.
+
+| Detected condition | FolderView Plus behavior |
+| --- | --- |
+| Compatible API and full container query | Uses API-first runtime-state reads. |
+| Compatible targeted container query | Uses a targeted read after lifecycle actions when an ID is available. |
+| API endpoint absent or legacy host | Uses the PHP snapshot path without requiring configuration. |
+| Introspection denied but supported operations work | Uses operation probing and only enables confirmed capabilities. |
+| Permission denied or required query unavailable | Disables the unsupported API read path for the page lifecycle and falls back. |
+| Partial data, rate limit, or service outage | Preserves known metadata, applies a bounded retry cooldown, and uses fallback. |
+| Schema drift or structural container mismatch | Does not invent rows; requests one native structural refresh when needed. |
+| Unknown/future native Docker surface | Leaves the host UI untouched and reports safe-mode compatibility evidence. |
+
 ### Virtual machines
 
 VM grouping depends on recognizable native VM rows and host actions. Native state remains the authority.
@@ -86,4 +99,4 @@ When reporting rendering problems, test:
 
 Unraid core defects, third-party theme/plugin code, browser extensions, and custom scripts are not maintained by FolderView Plus. Reports are still useful when they identify a reproducible integration conflict and include versions plus diagnostics.
 
-Authoritative technical references: [Compatibility](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/COMPATIBILITY.md) · [Performance budgets](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/runtime-performance-budgets.md)
+Authoritative technical references: [Compatibility](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/COMPATIBILITY.md) · [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/unraid-docker-api-integration.md) · [Performance budgets](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/runtime-performance-budgets.md)

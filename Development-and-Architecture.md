@@ -23,6 +23,7 @@ FolderView Plus is an Unraid webGUI plugin with PHP endpoints, browser runtimes,
 | Page integration | Loads assets into Settings, Docker, VMs, Dashboard, and folder editor. |
 | Host adapters | Find native structures, observe host changes, and expose lifecycle hooks. |
 | Runtime state | Normalize inventory, resolve membership/order, render groups, and reconcile changes. |
+| Docker provider/coordinator | Detect GraphQL capabilities, merge API state into known PHP identities, control retries/fallback, and cancel stale work. |
 | Settings/editor | Edit folders/preferences and orchestrate previewed workflows. |
 | Request client | Tokens, nonces, trace IDs, encoding, timeouts, parsing, uploads, and errors. |
 | Endpoint contract | Declares methods, guards, content types, limits, parameters, response types, and audit category. |
@@ -44,9 +45,21 @@ FolderView Plus is an Unraid webGUI plugin with PHP endpoints, browser runtimes,
 
 ## Runtime lifecycle
 
-Docker and VM adapters preserve native content during bootstrap, load a coherent snapshot, then render folders. Structural changes can rebuild grouping; lifecycle changes reconcile incrementally. Timers, observers, event listeners, requests, and host hooks must be torn down on navigation/pagehide to prevent duplicate behavior.
+Docker and VM adapters preserve native content during bootstrap, load a coherent snapshot, then render folders. For Docker, the native/PHP inventory owns identity and metadata while a single API coordinator prefers supported GraphQL reads for runtime state. Structural changes can rebuild grouping; lifecycle changes reconcile incrementally. Timers, observers, event listeners, requests, subscriptions, retry timers, and host hooks must be torn down on navigation/pagehide to prevent duplicate behavior.
 
 Dashboard consumes the same normalized folder/inventory contracts but renders cards. Settings and editor use shared request/UI primitives rather than separate ad-hoc protocols.
+
+### Docker API coordinator contract
+
+- Capability paths are checked dynamically; an API version string is never treated as proof that an operation exists.
+- Full reads and targeted post-action reads share one in-flight owner and generation counter, so superseded responses cannot overwrite newer state.
+- Container names plus full/short IDs may match an existing runtime entry, but API data cannot create an unknown FolderView row.
+- PHP metadata survives partial API responses. Only supported runtime fields are enriched.
+- Authentication, permission, endpoint, and required-capability failures disable the API read path for that page lifecycle.
+- Transient failures use bounded cooldowns of 15, 30, 60, 120, then 300 seconds; the PHP snapshot remains available throughout.
+- Diagnostics receive aggregate status only. Raw results and server error details remain outside support exports.
+
+Docker actions on the legacy host surface continue through native `eventControl`. Provider mutation capabilities are discovered independently for future-compatible consumers, but API-first reads do not transfer ownership of existing Unraid controls.
 
 ## Durable configuration
 
@@ -58,11 +71,12 @@ The repository records long-lived decisions for branch/package integrity, browse
 
 ## Authoritative references
 
-- [Architecture overview](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/ARCHITECTURE.md)
-- [API endpoint contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/api-endpoint-contract.md)
-- [Durable storage](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/durable-storage.md)
-- [Docker runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/docker-runtime-architecture.md)
-- [VM runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/vm-runtime-architecture.md)
-- [Runtime host adapter](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/runtime-host-adapter.md)
-- [Shared UI primitives](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/shared-ui-primitives.md)
-- [Visual runtime contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/visual-runtime-contract.md)
+- [Architecture overview](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/ARCHITECTURE.md)
+- [API endpoint contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/api-endpoint-contract.md)
+- [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/unraid-docker-api-integration.md)
+- [Durable storage](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/durable-storage.md)
+- [Docker runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/docker-runtime-architecture.md)
+- [VM runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/vm-runtime-architecture.md)
+- [Runtime host adapter](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/runtime-host-adapter.md)
+- [Shared UI primitives](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/shared-ui-primitives.md)
+- [Visual runtime contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/visual-runtime-contract.md)

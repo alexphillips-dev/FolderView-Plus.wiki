@@ -25,6 +25,21 @@ FolderView leaves native rows available during startup, obtains a coherent inven
 - Direct members and child folders remain distinct.
 - Host list is the fastest comparison when investigating grouping behavior.
 
+## API-first runtime state
+
+On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL API for Docker runtime-state reads. This requires no FolderView Plus setting, API key, remote connection, or GitHub secret. Capability detection happens locally each time the runtime is prepared.
+
+The ownership boundary is intentionally conservative:
+
+- Native Unraid/PHP inventory remains authoritative for which rows exist and for configuration metadata.
+- GraphQL enriches those known rows with current state by matching stable container name and ID evidence.
+- A lifecycle action first requests the affected container when the host supports targeted reads; periodic refresh uses the supported full-container query.
+- Native Unraid controls remain the action owner on the legacy Docker page. API availability does not replace host menus or create duplicate container rows.
+
+When the endpoint, permission, query shape, or requested capability is unavailable, FolderView Plus automatically uses its established PHP snapshot path. Temporary rate limits and service failures use bounded cooldowns before another API attempt. Existing folders and native rows stay usable during fallback.
+
+Diagnostics expose only an aggregate provider state such as ready, fallback, cooldown, or unavailable. They do not export GraphQL results, container identities, query text, tokens, cookies, or server error details.
+
 ## Docker actions
 
 Eligible folder actions may start, stop, pause, resume, restart, or update members. Eligibility is calculated from current state and supported host actions; unsupported operations are hidden or disabled. Folder locks prevent accidental branch-level operations.
@@ -92,5 +107,7 @@ Do not force legacy selectors onto a native page. Capture diagnostics and check 
 6. Use Tools -> Capture page diagnostics before leaving the affected layout.
 7. Copy runtime-banner diagnostics before refreshing if an error is present.
 8. Run Settings Diagnostics, confirm the capture is fresh, and attach a sanitized bundle.
+
+An API fallback by itself is not data loss and normally requires no action. If runtime state appears stale, capture diagnostics before refreshing and include the aggregate API provider state in the report.
 
 See also: [Docker Start Order](Docker-Start-Order) · [Folder Management](Folder-Management)

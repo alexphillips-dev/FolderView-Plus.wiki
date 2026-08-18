@@ -39,7 +39,9 @@ Hydration, rendering, reconciliation, observer, or large-data changes should als
 npm run test:runtime-performance
 ```
 
-Live Unraid smoke scripts remain operator-controlled qualification tools for isolated test systems; weekly scheduled validation is fixture-only.
+Tracked validation does not connect to a live Unraid server and does not accept live target URLs or credentials. Browser smoke, theme, responsive, release, back-merge, and weekly scheduled validation use isolated local fixtures.
+
+The Docker API fixture matrix includes compatible full and targeted reads, an absent legacy API, denied introspection, limited and partial shapes, permission denial, rate limiting, service unavailability, schema drift, and a future native host. Use the prerelease qualification checklist for any additional manual observation on a disposable test system; it is not a secret-backed CI requirement.
 
 ## Pull request expectations
 
@@ -71,4 +73,4 @@ Stable releases are prepared from `main` and publish package/checksum assets, at
 
 Keep wiki language user-oriented, link rapidly changing internal contracts to source docs, use standardized screenshot placeholders, and avoid embedding version-specific claims unless the page is explicitly historical. Validate all internal links before publishing.
 
-Authoritative contributor guide: [CONTRIBUTING.md](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/.github/CONTRIBUTING.md)
+Authoritative contributor guide: [CONTRIBUTING.md](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/.github/CONTRIBUTING.md)

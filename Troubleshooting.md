@@ -17,6 +17,17 @@ Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy
 
 Copy the banner diagnostics before refreshing. Compare Docker Host list or the native VM page to confirm Unraid inventory exists. A runtime error does not necessarily mean saved folders are gone.
 
+## Docker API is unavailable or in fallback
+
+FolderView Plus automatically prefers supported local GraphQL reads and falls back to its PHP snapshot path. You do not need to create an API key, configure a URL, or enable a repository secret.
+
+- **Unavailable/legacy:** the endpoint or required query is absent; PHP fallback is expected.
+- **Permission/capability:** the host declined the read or does not provide its shape; the API path stays disabled for that page lifecycle.
+- **Cooldown:** a partial response, rate limit, or service error triggered a bounded retry delay; fallback remains active.
+- **Structural fallback:** API identities no longer match the native inventory; FolderView Plus requests one native refresh instead of creating unknown rows.
+
+If native rows and folders remain current, no repair is required. If state is stale, capture page diagnostics before refreshing, confirm Host list still shows the containers, hard-refresh once, and include the sanitized aggregate provider state in a report. Never paste tokens, cookies, raw GraphQL responses, or private container identifiers into a public issue.
+
 ## Folder editor opens blank
 
 Copy the editor bootstrap diagnostics, then check the browser console and network request for the folder. Confirm the folder still appears in Basic Settings. Do not repeatedly submit when a stale-revision conflict is reported; reload current state first.
