@@ -32,6 +32,8 @@ Adjust thresholds for your host capacity and workload norms.
 
 Folder actions expose only operations supported for the current member states and host surface. Review scope before running a branch action and verify VM state after completion. Incremental reconciliation updates the folder without requiring a full page rebuild when possible.
 
+Use **Capture page diagnostics** while a missing-row, overflow, or layout problem is visible. The capture stores allowlisted aggregate state for the current VM viewport—not VM names, UUIDs, disk paths, URLs, selectors, or raw DOM. Then open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle.
+
 ## VM privacy
 
 VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network interfaces, and external URLs. Privacy is presentation-only and does not alter libvirt or VM configuration.
@@ -46,5 +48,6 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network 
 - If resource badges look wrong, verify current VM definitions and the configured thresholds.
 - If autostart state differs, refresh inventory and compare native Unraid state.
 - If Dashboard differs from the VM page, reset Dashboard filters and confirm both use the same saved VM folder map.
+- For a visual defect, capture page diagnostics before navigating away; a later support bundle cannot reconstruct the previous viewport.
 
 Next: [Dashboard](Dashboard) · [Troubleshooting](Troubleshooting)

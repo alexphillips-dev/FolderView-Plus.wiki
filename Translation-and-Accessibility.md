@@ -10,6 +10,22 @@ FolderView Plus ships versioned language catalogs with English fallback, product
 - Runtime diagnostics reports namespace coverage and potentially stale translations.
 - Locale aliases map Unraid/browser locale forms to canonical catalogs.
 
+The requested Unraid/browser locale is normalized to BCP 47 form, then resolved to the closest shipped catalog. A missing message falls back to English without preventing the page from rendering. Important aliases include generic/Mainland/Singapore/Malaysia Chinese to `zh-Hans`, Taiwan/Hong Kong/Macau Traditional Chinese to `zh-Hant`, Unraid `no_NO` to `nb`, and Bengali `bn_BN`/`bn_BD` to `bn`.
+
+## Shipped language catalogs
+
+FolderView Plus ships 27 language catalogs:
+
+| Catalogs | Languages |
+| --- | --- |
+| `ar`, `bn`, `ca`, `cs`, `da`, `de` | Arabic, Bengali, Catalan, Czech, Danish, German |
+| `en`, `es`, `fr`, `hr`, `hu`, `it` | English, Spanish, French, Croatian, Hungarian, Italian |
+| `ja`, `ko`, `lv`, `nb`, `nl`, `pl` | Japanese, Korean, Latvian, Norwegian Bokmål, Dutch, Polish |
+| `pt-BR`, `pt-PT`, `ro`, `ru`, `sv` | Brazilian Portuguese, European Portuguese, Romanian, Russian, Swedish |
+| `tr`, `uk`, `zh-Hans`, `zh-Hant` | Turkish, Ukrainian, Simplified Chinese, Traditional Chinese |
+
+Catalog metadata and Diagnostics provide the current coverage/review status. Do not copy volatile completion percentages into the Wiki; consult the generated catalog status and repository translation guards.
+
 Do not edit only one generated locale file. Source changes require catalog regeneration and structural guards.
 
 ## Message rules
@@ -24,6 +40,8 @@ Do not edit only one generated locale file. Source changes require catalog regen
 ## Right-to-left and pseudo-locales
 
 Arabic is a production RTL catalog. `en-XA` stresses expansion/accented text, while `ar-XB` stresses RTL and mixed technical content. Passing pseudo-localization does not replace real Arabic review, especially for names, paths, ports, and versions.
+
+`en-XA` and `ar-XB` are test-only synthetic locales; they are not user translation choices or production language catalogs.
 
 ## Contributor workflow
 

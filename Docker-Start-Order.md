@@ -1,51 +1,93 @@
 # Docker Start Order
 
-`Advanced -> Start Order` manages Docker autostart ordering. It is separate from visible runtime actions: it changes how enabled containers are sequenced during host startup.
+`Advanced -> Start Order` previews and manages Unraid's native Docker autostart sequence. It is separate from starting or stopping containers on the current Docker page: saved changes take effect the next time the Docker service starts, such as during a server reboot.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced-start-order.png" alt="Docker start order workspace"></p>
 
-## Planning modes
+## Start-order modes
 
-### Follow folder order
+| Mode | Ownership and behavior |
+| --- | --- |
+| Leave Unraid order unmanaged | Read-only preview of Unraid's current sequence. FolderView Plus does not rewrite the autostart file, and **Sync now** is disabled. |
+| Follow Docker page order | Flattens the effective Docker page order, including containers inside folders, into Unraid's autostart sequence. |
+| Custom batch order | Builds explicit phases from folders and individual containers. Only containers with native Docker autostart enabled are written into the sequence. |
 
-Build the start sequence from the Docker page's effective folder and member order. This is easiest when manual order is already intentional and stable.
+Changing mode edits the plan; use **Preview order** to inspect the resolved sequence before writing it.
 
-### Custom startup batches
+> **Screenshot placeholder — start-order mode and sequence**
+>
+> Capture the three-mode selector, Remaining autostart containers policy, sequence table, wait controls, and enabled switches with fictional containers.
 
-Define explicit groups, containers, and delays. Batches are useful when dependencies must start in phases—for example, storage/database services before application services.
+## Remaining autostart containers
 
-## Recommended workflow
+Custom batches may not mention every autostart-enabled container. Choose how those remaining containers are placed:
 
-1. Verify Docker folder and member order.
-2. Confirm which containers have Unraid autostart enabled.
-3. Choose follow-folder or custom mode.
-4. Build/refresh the preview.
-5. Review every included, excluded, duplicate, missing, or orphaned item.
-6. Validate the plan.
-7. Sync only after the preview is correct.
-8. Reopen the workspace and confirm saved host order.
+- **Start after custom batches**
+- **Start before custom batches**
+- **Keep their current relative order**
 
-## Delays
+The policy changes placement, not membership. Native autostart still determines whether a container participates.
 
-Use delays to allow a dependency to become ready, not merely to hide a race. Keep delays documented and as short as the service actually needs. FolderView Plus controls ordering data; it cannot prove an application-level dependency is healthy.
+## Custom batches
 
-## Safety and troubleshooting
+Each batch can contain folder references and individual containers. You can:
 
-- Export or record the previous order before a major change.
-- A container missing from inventory cannot be safely ordered; fix inventory/name identity first.
-- Duplicate membership or conflicting batches must be resolved before sync.
-- If visible folder order and host order disagree, confirm the selected planning mode and refresh the preview.
-- A successful sync should be verified after an actual controlled reboot during a maintenance window.
+- Name and reorder batches.
+- Add, remove, and reorder batch items.
+- Use the folder's saved member order or the explicit item order.
+- Set a delay after the batch from 0–3600 seconds.
+- Mark the batch with the parallel note used by the planner.
+
+Folder references are resolved against the current folder hierarchy and inventory at preview time. Missing, duplicate, or stale identities appear as warnings instead of being guessed.
 
 > **Screenshot placeholder — custom startup batches**
 >
-> Capture two batches with test containers and a short example delay. Do not expose production service names.
+> Capture two test batches, one folder item, one individual container, member-order selection, and a short delay. Do not expose production service names.
 
-## What this does not do
+## Wait times and precedence
 
-- It does not enable autostart for a container unless the supported host operation explicitly includes that change.
-- It does not wait for application health endpoints.
-- It does not replace Docker Compose dependency management.
-- It does not control VM autostart.
+The preview table exposes a 0–3600 second wait for each participating container. A custom per-container wait is the most direct control. Batch delay is applied to the final autostart container resolved for that batch. Review the displayed sequence after changing either value; it is the authoritative plan that will be synchronized.
 
-See also: [Docker](Docker) · [Activity, Diagnostics, and Support](Activity-Diagnostics-and-Support)
+Waits are elapsed-time delays. FolderView Plus does not probe HTTP endpoints, Docker health checks, databases, or application readiness.
+
+## Autostart switches
+
+The sequence table includes an **Enabled** switch backed by Unraid's native Docker autostart setting. Turning it off removes that container from future autostart sequences. The **Autostart disabled** disclosure lists disabled containers and lets you enable one so it can enter the plan.
+
+Changing autostart is a real host configuration change, not a display-only filter. Review the container and confirmation carefully.
+
+> **Screenshot placeholder — autostart disabled disclosure**
+>
+> Capture the collapsed and expanded disclosure using fictional stopped containers. Do not include production names.
+
+## Preview, synchronize, and verify
+
+1. Confirm native autostart for every intended container.
+2. Select a mode and remaining-container policy.
+3. Build custom batches when applicable.
+4. Click **Preview order**.
+5. Review every sequence row, wait, enabled switch, warning, disabled item, and stale entry.
+6. Resolve missing or duplicate identities.
+7. Click **Sync now** only in a managed mode.
+8. Reopen and preview again to confirm the saved host sequence.
+9. Verify actual startup during a controlled maintenance-window reboot or Docker-service restart.
+
+Stale entries reference containers no longer present in current inventory. Preview identifies them, and a managed synchronization removes them from the saved order.
+
+## Safety and recovery
+
+- Record or export the previous order before a large change.
+- Keep critical dependencies in small, understandable phases.
+- Do not use long delays to conceal an unresolved dependency problem.
+- If FolderView order and host order disagree, confirm the selected mode and rebuild the preview.
+- Switch to unmanaged mode when Unraid should remain the sole owner.
+- After unexpected behavior, compare the preview with native Docker autostart settings before synchronizing again.
+
+## Boundaries
+
+- This controls Docker autostart only, not VM autostart.
+- It does not start or stop containers immediately.
+- It does not wait for application health or replace Compose dependency management.
+- It cannot safely order a container missing from current inventory.
+
+See also: [Docker](Docker) · [Backup, Recovery, and Migration](Backup-Recovery-and-Migration) · [Troubleshooting](Troubleshooting#start-order-does-not-match)

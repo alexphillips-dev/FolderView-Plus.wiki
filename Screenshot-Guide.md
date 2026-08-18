@@ -1,6 +1,6 @@
 # Screenshot Guide
 
-The wiki uses current stable screenshots where they exist and explicit placeholders where a visual would materially improve a task. This page is the capture checklist for replacing placeholders over time.
+The wiki uses current screenshots where they exist and explicit placeholders where a visual would materially improve a task. This page is the capture checklist for replacing placeholders over time.
 
 ## Privacy rules for every capture
 
@@ -8,14 +8,14 @@ The wiki uses current stable screenshots where they exist and explicit placehold
 - Enable FolderView Plus Privacy where applicable.
 - Remove server names, usernames, IP/MAC addresses, paths, URLs, serials, license details, terminal history, notifications, and unrelated widgets.
 - Never include tokens, cookies, CSRF values, credentials, private repositories, or raw bundles.
-- Capture the latest stable release on `main` unless documenting a named prerelease.
+- Capture the latest implemented interface documented by this Wiki and record the plugin version used.
 - Use PNG at readable native resolution; avoid aggressive compression.
 - Capture light and dark variants when color/theme is the subject.
 - Capture desktop and smartphone variants when layout is the subject.
 
-## Existing stable screenshots
+## Existing screenshots
 
-Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Advanced Settings, Docker runtime folders, Folder editor, Rules, Start Order, Recovery, Activity Center, and dark theme images from the source repository.
+Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Advanced Settings, Docker runtime folders, Folder Editor, Rules, Start Order, Recovery, Activity Center, and dark theme images from the source repository.
 
 ## Placeholder inventory
 
@@ -35,7 +35,20 @@ Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Adva
 | Medium | Automation, Rules, and Templates | Bulk assignment plan/review. |
 | Medium | Docker Start Order | Custom startup batches. |
 | Medium | Virtual Machines | VM runtime nested folders. |
+| Medium | Virtual Machines | Capture page diagnostics action and success state. |
 | Low | Compatibility and Performance | Desktop/mobile comparison. |
+| High | Docker Start Order | Three-mode selector, remaining policy, sequence waits, and enabled switches. |
+| High | Docker Start Order | Autostart-disabled disclosure. |
+| High | FolderView3 Migration | Migration preview, digest, optional native autostart, and verification. |
+| High | Installation and Upgrades | Folder View 2/3 conflict pause and resolved banner. |
+| High | Activity, Diagnostics, and Support | Recommended repair confirmation and healthy recheck. |
+| High | Dashboard | Capture layout diagnostics control and success state. |
+| Medium | Docker | Responsive Action Bar filters and Tools menu. |
+| Medium | Docker | Command View branch card and commands. |
+| Medium | Folder Management | Tree scan with repairable/advisory findings. |
+| Medium | Folder Editor | Chevron/Status composite and Advanced tab. |
+| Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |
+| Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
 
 ## Replacement procedure
 

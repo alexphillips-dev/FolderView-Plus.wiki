@@ -24,7 +24,13 @@ Each type has its own folder map and preferences.
 - **Export all:** downloads the selected type's configuration.
 - **Import:** validates and previews an import.
 - **Clear:** creates a safety point and removes the selected folder configuration after confirmation.
-- **Order controls:** manual reorder handles/arrows; automatic name or timestamp sorting when selected.
+- **Sort:** Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, or Name Z–A.
+- **Quick filters:** Pinned, Stopped, Empty, No rules, and Has updates where supported. These filter Settings temporarily; they do not delete or reorder folders.
+- **Order controls:** desktop drag handles/arrows in Manual mode plus Mobile reorder for touch/small screens.
+- **Hierarchy controls:** Tree scan, Tree repair, and inline tree undo/redo.
+- **Folder defaults:** Save as defaults for future folders, explicit Apply to all for existing folders, and Clear defaults.
+
+The **Activity** surface records recent operations. **What Changed** displays categorized notes for the installed version and can be dismissed without changing settings or update state.
 
 ## Shared view settings
 
@@ -73,11 +79,17 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | --- | --- |
 | Automation | Docker and VM bulk assignment plans and previews. |
 | Rules | Ordered auto-assignment rules, simulator, conflicts, and troubleshooting. |
-| Recovery | Manual/scheduled snapshots, compare, restore, download, environment import/export, migration preview, undo, and recent changes. |
+| Recovery | Manual/scheduled snapshots, compare, restore, download/delete, environment import/export, FolderView3 migration preview, undo, and recent changes. |
 | Operations | Folder runtime actions and reusable templates. |
 | Start Order | Docker autostart order from folders or custom batches. |
-| Appearance | Managed themes, token editing, imports, preview, and custom CSS. |
-| Diagnostics | Health, performance retest, integrity, issue report, and support bundle preview/export. |
+| Appearance | Named profiles with Global/Docker/VM/Dashboard scopes, managed themes, token editing, imports/updates, preview, and custom CSS. |
+| Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
+
+## Recovery schedule reference
+
+Docker and VM schedules default to every 24 hours with retention of 25 snapshots. Interval accepts 1–168 hours and retention accepts 1–200. The five-minute cron poll only checks whether a type is due. **Run scheduler now** runs that due-check; it does not override the configured interval.
+
+Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 
 ## When a setting seems not to save
 

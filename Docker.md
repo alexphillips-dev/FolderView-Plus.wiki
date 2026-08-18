@@ -31,6 +31,39 @@ Eligible folder actions may start, stop, pause, resume, restart, or update membe
 
 Always review the selected scope. A folder action may operate on several containers.
 
+Collapsed preview cards can expose quick icons for **Open WebUI**, **View logs**, and **Open Console** when the container and host support them. These controls act on the selected member, not the complete folder.
+
+## FolderView Action Bar
+
+The responsive Action Bar provides:
+
+- Add Folder, Expand All, and Collapse All.
+- Temporary Unassigned, Updates, Empty, and Health Issues filters with live counts.
+- Manage Folders and the View menu.
+- Show/hide empty folders, clear folder focus, refresh folder state, Bulk Assignment, Rules, Reset view, and Capture page diagnostics under Tools.
+
+Unassigned/update/health filters are temporary and do not rewrite saved folder order or visibility. **Show/Hide empty folders** changes the persisted `hideEmptyFolders` preference. Reset view clears the temporary filter/focus state and returns all eligible rows.
+
+> **Screenshot placeholder — Docker Action Bar**
+>
+> Capture live filter counts plus View and Tools menus using fictional containers and Privacy.
+
+## Command View
+
+Command View is a FolderView-owned operational surface. Each folder card summarizes direct/descendant counts and eligible states, then offers branch-aware commands:
+
+- **Start branch** and **Stop branch**.
+- **Update branch** when updates are known.
+- **Force update** when no normal update branch is available; use only when you intentionally want Unraid's force-update behavior for the branch.
+- **Open WebUIs** for eligible members.
+- **Edit** the folder.
+
+Branch commands include descendants. Review displayed eligible counts before continuing; locked or ineligible members remain excluded or disabled.
+
+> **Screenshot placeholder — Docker Command View**
+>
+> Capture one branch card with state counts and the five command buttons. Use disposable test containers.
+
 ## Status, health, and alerts
 
 Folder summaries can show running/stopped/update badges, state details, trends, attention accents, and a runtime health badge. Docker health presets control how stopped percentages, updates, and all-stopped conditions affect severity. These are presentation and operator-awareness tools; they do not change container state.
@@ -56,7 +89,8 @@ Do not force legacy selectors onto a native page. Capture diagnostics and check 
 3. Expand the affected folder and compare direct members.
 4. Hard-refresh after plugin updates.
 5. Disable custom CSS/JS temporarily.
-6. Copy runtime-banner diagnostics before refreshing if an error is present.
-7. Run Settings Diagnostics and attach a sanitized bundle.
+6. Use Tools -> Capture page diagnostics before leaving the affected layout.
+7. Copy runtime-banner diagnostics before refreshing if an error is present.
+8. Run Settings Diagnostics, confirm the capture is fresh, and attach a sanitized bundle.
 
 See also: [Docker Start Order](Docker-Start-Order) · [Folder Management](Folder-Management)

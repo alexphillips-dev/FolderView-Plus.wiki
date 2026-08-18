@@ -54,7 +54,11 @@ FolderView Plus detected an unknown or future host surface and chose not to inje
 
 ## How do I back up everything?
 
-Use Recovery's full environment export and store it outside the Unraid flash device. Type-specific snapshots remain useful for quick Docker/VM rollback.
+Copy the entire `/boot/config/plugins/folderview.plus` directory off-server. Environment export is portable configuration, but it does not contain uploaded custom-icon binaries, saved folder-template files, or local history. Type-specific snapshots remain useful for quick Docker/VM rollback.
+
+## Why are there several kinds of templates?
+
+Starter folder templates create an initial layout, rule templates build common matchers, saved folder templates reuse folder settings, and Setup Assistant presets remember wizard choices in the browser. See [Automation, Rules, and Templates](Automation-Rules-and-Templates#know-the-four-reusable-systems).
 
 ## What should I attach to a public issue?
 

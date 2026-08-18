@@ -42,6 +42,14 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves persistent configuration under `/boot/config/plugins/folderview.plus`.
 
+Settings also provides an in-plugin update check that reports installed/remote versions, manifest source, request status, and timing. The **What Changed** panel shows categorized notes for the installed version and can be dismissed without changing the installation.
+
+### Force-refresh helper
+
+The development update tools can prepare a maintainer-directed force-refresh install script. It removes cached `folderview.plus-*.txz` package files, downloads a cache-busted copy of the configured manifest, runs `installplg`, and prints the installed version.
+
+This is not a routine update path. Use it only when a maintainer is diagnosing a stale development manifest/package cache, review the generated manifest URL, and copy the persistent plugin directory first when recovery risk exists.
+
 ## “Not reinstalling same version”
 
 Unraid does not reinstall a manifest with the same version as the installed plugin. Confirm the installed version and whether its manifest tracks `main` or `dev`, then check for an actually newer manifest. Do not edit the installed version file to bypass comparison.
@@ -74,7 +82,26 @@ Reboot clears the RAM cache; installation recreates it from the persistent verif
 4. Run `Advanced -> Diagnostics`.
 5. Verify folders before importing or restoring anything else.
 
-If the plugin directory was not backed up, use an external FolderView Plus export. Local snapshots cannot help if their entire directory was lost.
+If the plugin directory was not backed up, use an external FolderView Plus export for the configuration it contains. Local snapshots cannot help if their entire directory was lost, and environment export does not contain uploaded custom-icon binaries or saved folder-template files.
+
+## Legacy Folder View conflicts
+
+FolderView Plus detects active Folder View 2 and Folder View 3 installations. To prevent two runtimes from modifying the same pages, it pauses FolderView Plus injection on Docker, VMs, and Dashboard while keeping Settings, backups, migration, and conflict guidance available.
+
+Recovery sequence:
+
+1. Keep FolderView Plus installed.
+2. Back up the old plugin's configuration.
+3. Preview/apply migration where needed.
+4. Remove only the detected conflicting Folder View 2/3 plugin.
+5. Refresh the webGUI.
+6. Confirm the conflict-resolved banner and verify Docker, VMs, and Dashboard.
+
+This conflict pause is different from native-Docker safe mode, which protects an unknown/future Unraid host surface.
+
+> **Screenshot placeholder — legacy conflict banner**
+>
+> Capture the paused-runtime guidance and resolved banner on an isolated test system with no server identity.
 
 ## Downgrades
 
@@ -82,7 +109,7 @@ Older releases may ignore or normalize newer fields. Before downgrading, export 
 
 ## Uninstall
 
-Export anything you need before uninstalling. The remove action deletes `/boot/config/plugins/folderview.plus`, including:
+Copy the entire `/boot/config/plugins/folderview.plus` directory off-server before uninstalling. An environment export alone is not a complete backup. The remove action deletes:
 
 - Docker and VM folder configuration and preferences.
 - Local backups, rollback snapshots, and change history.

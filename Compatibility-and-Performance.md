@@ -31,6 +31,10 @@ Dashboard integration consumes the same normalized Docker/VM folder maps but ren
 
 Eligible imports, labels, regex, icons, and override roots from `folder.view`, `folder.view2`, and `folder.view3` remain supported. Stable selector contracts receive at least a two-stable-release deprecation window before removal after notice.
 
+Active Folder View 2/3 runtimes must not co-own the same Unraid pages. FolderView Plus detects either install order, pauses its Docker/VM/Dashboard injection, preserves saved data, and keeps Settings available. Keep FolderView Plus installed, migrate/back up old data, remove only the detected legacy plugin, and refresh. A resolved banner confirms that FolderView Plus can reactivate.
+
+This legacy-conflict pause is distinct from native-Docker safe mode. Legacy conflict is caused by a known co-installed plugin; native safe mode is caused by an unknown or future host surface.
+
 ## Performance profiles
 
 | Profile | Recommended for | Behavior |

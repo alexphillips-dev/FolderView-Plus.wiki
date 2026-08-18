@@ -19,6 +19,7 @@
 - [Automation, Rules, and Templates](Automation-Rules-and-Templates)
 - [Docker Start Order](Docker-Start-Order)
 - [Backup, Recovery, and Migration](Backup-Recovery-and-Migration)
+- [FolderView3 Migration](FolderView3-Migration)
 - [Appearance, Icons, and Themes](Appearance-Icons-and-Themes)
 - [Privacy](Privacy)
 - [Activity, Diagnostics, and Support](Activity-Diagnostics-and-Support)

@@ -20,9 +20,15 @@ Quick presets include Balanced, Minimal, Power, and Media Stack. Detection may s
 
 You can save, load, and delete local Setup Assistant presets. Saved presets live in browser storage, so they are browser/profile-specific and should not replace a configuration export.
 
+Quick presets are wizard plans, not saved folder templates. Starter folder templates are proposed folders/rules that become normal server configuration only after Apply. Rule templates create individual ordered matchers, while saved folder templates in Advanced Operations hold reusable folder settings. See [Automation, Rules, and Templates](Automation-Rules-and-Templates#know-the-four-reusable-systems).
+
+Smart detection uses current inventory and configuration scale to suggest a starting preset or starter layout. A suggestion does not apply anything and may not understand application-level relationships; the Review plan remains authoritative.
+
 ## Imports
 
 Fresh setup does not require an import. Migration routes can include Docker and VM files independently. The assistant validates type and schema before allowing inclusion. Guided mode uses Merge for safer imports; Expert mode exposes additional behavior.
+
+For a complete installed FolderView3 conversion, use the dedicated [FolderView3 Migration](FolderView3-Migration) preview so defaults, rules, start order, and appearance are reviewed together.
 
 ## Review and safety modes
 

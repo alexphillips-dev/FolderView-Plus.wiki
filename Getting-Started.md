@@ -54,8 +54,8 @@ Open `Advanced -> Recovery` and create a manual Docker and/or VM snapshot. Downl
 ## 6. Add advanced behavior gradually
 
 - Use [Bulk Assignment](Automation-Rules-and-Templates#bulk-assignment) for a one-time large move.
-- Use [Auto-Rules](Automation-Rules-and-Templates#auto-assignment-rules) for ongoing organization.
-- Use [Templates](Automation-Rules-and-Templates#templates) to reuse folder settings.
+- Use [Auto-Rules](Automation-Rules-and-Templates#ordered-auto-assignment-rules) for ongoing organization.
+- Use [Saved folder templates](Automation-Rules-and-Templates#saved-folder-templates) to reuse folder settings.
 - Configure [Docker Start Order](Docker-Start-Order) only after visible folder order is correct.
 - Enable [Privacy](Privacy) before recording or sharing runtime screens.
 

@@ -20,13 +20,17 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 - A member should normally have one effective folder.
 - Moving a parent keeps its branch together.
 - Names must be unique among siblings; the same name may be meaningful in separate branches when no collision exists.
-- Deep nesting is supported, but shallow, purpose-driven hierarchies are easier to operate.
+- The maximum hierarchy depth is six levels. Shallow, purpose-driven branches are easier to operate.
 
 ## Ordering
 
 Manual order uses the six-dot handles and one-step arrow controls. Name/timestamp modes calculate order automatically. Pinned folders are resolved before the selected sort mode. Switch to manual before expecting a drag or arrow operation to define the full order.
 
 Nested pinning promotes the root branch when visible order is calculated; it does not detach the nested folder from its parent.
+
+Available sort modes are Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, and Name Z–A. Quick filters such as Pinned, Stopped, Empty, No rules, and Has updates change the current Settings view without deleting or reordering data.
+
+On small/touch screens, use **Mobile reorder** instead of relying on desktop drag behavior. Inline hierarchy undo/redo can reverse recent local tree moves before a broader restore is needed.
 
 ## Collapsed previews
 
@@ -50,7 +54,27 @@ Review destructive confirmations. Deleting a branch can affect nested folders, a
 
 ## Folder defaults
 
-Docker and VM view settings can save defaults for newly created folders. Defaults reduce repeated editor work but do not retroactively rewrite existing folders. Clear defaults when you want new folders to return to normal baseline behavior.
+Docker and VM view settings can save defaults for newly created folders. **Save as defaults** changes the starting values for future folders and does not rewrite existing folders. **Apply to all** is a separate explicit bulk operation that intentionally applies supported defaults to existing folders after review. **Clear defaults** returns future folders to the normal plugin baseline.
+
+## Scan and repair hierarchy integrity
+
+Basic Settings provides **Tree scan** and **Tree repair** for Docker and VMs.
+
+The scan is read-only and reports:
+
+- A folder referencing itself as parent.
+- A parent ID that no longer exists.
+- Cyclic parent chains.
+- Depth beyond the six-level limit.
+- Empty branches as an advisory condition.
+
+Self-links, orphan parents, and cycles are repairable link errors. Depth and empty-branch findings are advisory: automatic repair does not reorganize or delete them for you.
+
+Tree repair refreshes current state, requires a valid expected revision, asks for confirmation, and creates a verified backup. It resets only selected invalid parent links to root, offers undo, reloads the saved tree, and reports remaining link errors and advisory warnings.
+
+> **Screenshot placeholder — hierarchy scan result**
+>
+> Capture fictional self-parent/orphan findings plus a depth advisory, with repairable and advisory counts visible.
 
 ## Safe reorganization workflow
 

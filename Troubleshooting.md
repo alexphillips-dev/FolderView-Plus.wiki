@@ -25,6 +25,18 @@ Copy the editor bootstrap diagnostics, then check the browser console and networ
 
 Safe mode means FolderView Plus did not recognize a host surface strongly enough to modify it safely. Preserve the native page, collect diagnostics, record the Unraid version, and check compatibility. Do not force legacy selectors with custom JavaScript.
 
+## Folder View 2 or Folder View 3 conflict banner
+
+This is different from native safe mode. FolderView Plus detected a known legacy plugin that could also inject Docker, VM, or Dashboard folders, so it paused those runtime surfaces.
+
+1. Keep FolderView Plus installed.
+2. Back up and migrate the legacy plugin data.
+3. Remove only the named Folder View 2/3 plugin.
+4. Refresh the webGUI.
+5. Confirm the resolved banner and verify all three runtime surfaces.
+
+Settings stays available during the pause. See [FolderView3 Migration](FolderView3-Migration) for a coordinated conversion.
+
 ## Updates do not appear
 
 - Run `Plugins -> Check for Updates`.
@@ -32,6 +44,8 @@ Safe mode means FolderView Plus did not recognize a host surface strongly enough
 - Unraid will not reinstall an identical version.
 - Hard-refresh after a successful update.
 - Do not manually edit the installed version file.
+- Use the in-plugin update check to confirm remote version, manifest URL, and request result.
+- Use the force-refresh install helper only when a maintainer directs cache troubleshooting; it deletes cached plugin package files before reinstalling.
 
 ## Import fails validation
 
@@ -44,6 +58,8 @@ Confirm the file is a FolderView Plus/eligible legacy export and matches Docker 
 3. Confirm the runtime link resolves to the active cache.
 4. Reinstall the verified package to reactivate the pack.
 5. For uploaded icons, confirm they remain under persistent plugin configuration.
+6. Open Custom Icon Manager and check quota, usage, rename/replacement, and the selected filename.
+7. If Diagnostics recommends **Repair missing custom-icon references**, review the backup notice and run it once.
 
 See [Installation and Upgrades](Installation-and-Upgrades#icon-asset-pack) for paths.
 
@@ -72,7 +88,15 @@ Use **Reset view**, clear filters, return zoom to 100%, and hard-refresh. Host l
 
 ## Dashboard cards or names are clipped
 
-Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths and capture a screenshot with Privacy enabled.
+Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics before navigating to Settings Diagnostics. Add a Privacy-reviewed screenshot if it materially shows the issue.
+
+## Hierarchy scan reports problems
+
+- Self-parent, orphan-parent, and cycle findings are link errors that Tree repair can reset to root.
+- Depth beyond six and empty branches are advisory; reorganize them manually.
+- Repair requires current revision state, confirmation, and a verified backup.
+- Use the offered undo if the repaired root placement is not what you intended.
+- Do not hand-edit parent IDs in JSON to silence a finding.
 
 ## Privacy choice is not applied
 
@@ -92,9 +116,15 @@ Confirm Privacy is enabled for the correct Docker/VM type and the individual mas
 
 Stop further destructive operations. Record the error and Activity entry. Confirm flash-device free space and permissions, inspect Diagnostics storage health, and compare available non-empty snapshots. Preserve the current persistent directory before manual intervention.
 
+Remember that Restore Latest skips zero-folder snapshots. Direct restore can still apply an explicitly selected empty snapshot, so confirm the selected snapshot count before proceeding.
+
 ## Start order does not match
 
-Refresh the preview, confirm follow-folder versus custom mode, verify autostart-enabled containers, and resolve missing/duplicate identities. Sync again only after the displayed plan is complete. Verify actual behavior during a controlled reboot.
+Refresh the preview and confirm unmanaged, Follow Docker page, or Custom batch mode. Review the remaining-container policy, per-container waits, batch delays, native autostart switches, disabled disclosure, stale entries, and missing/duplicate identities. Sync only in a managed mode after the displayed plan is complete. Changes apply at the next Docker service start; verify during a controlled maintenance window.
+
+## Capture a visual problem correctly
+
+Runtime support bundles cannot reconstruct the layout you saw earlier. Reproduce the issue, capture page/layout diagnostics on the affected Docker, VM, or Dashboard surface before leaving it, then confirm freshness in Settings Diagnostics. Captures are bounded and sanitized, but still preview the final bundle before sharing.
 
 ## Paths for diagnosis
 

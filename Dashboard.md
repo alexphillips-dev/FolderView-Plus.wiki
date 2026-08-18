@@ -24,6 +24,12 @@ Dashboard preferences can show an expand toggle, dim collapsed cards, show folde
 
 The quick-action rail can provide layout cycling, expand/collapse all, running-only filtering, health emphasis, compact density, reset view, and a Settings shortcut. Available controls depend on the widget and current state.
 
+Open the widget's **View options** and choose **Capture layout diagnostics** while a clipping, overflow, or missing-card problem is visible. The capture records bounded aggregate geometry and state for the current widget/viewport; it does not store folder names, IDs, URLs, selectors, CSS, or raw DOM.
+
+> **Screenshot placeholder — Dashboard diagnostic capture**
+>
+> Capture View options with Capture layout diagnostics and the success message on a fictional isolated Dashboard.
+
 ## Nested folders and previews
 
 Top-level cards can expose nested trays and configured child previews. If direct members vanish while children remain, compare the Docker/VM runtime page and the folder editor's Members versus Preview selections.
@@ -43,5 +49,7 @@ Large dashboards benefit from Adaptive or Maximum performance, lazy preview, com
 - **Missing folders:** verify the source Docker/VM folder is top-level and not hidden by filters.
 - **Repeated refresh:** increase live-refresh interval and check browser console for observer errors.
 - **Preview graph unavailable:** confirm the host exposes required runtime statistics; the Dashboard should fall back without breaking the card.
+
+For a layout defect, reproduce it on the same device/browser, capture layout diagnostics before navigating away, then open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle.
 
 Next: [Appearance, Icons, and Themes](Appearance-Icons-and-Themes) · [Compatibility and Performance](Compatibility-and-Performance)

@@ -20,6 +20,25 @@ Open `Advanced -> Diagnostics` to:
 - Copy a compact issue report.
 - Preview and export a support bundle.
 
+### Recommended repairs
+
+Diagnostics may attach a narrowly scoped repair to a finding:
+
+| Repair | Purpose |
+| --- | --- |
+| Synchronize Docker order | Reconcile saved FolderView order with the supported Docker order path. |
+| Normalize preferences | Rewrite supported preferences into their normalized schema. |
+| Repair configuration metadata | Restore missing/inconsistent revision metadata. |
+| Repair paths | Correct supported plugin storage/runtime path problems. |
+| Repair missing custom-icon references | Remove or replace saved references to unavailable uploaded icons. |
+| Repair orphaned member references | Remove saved member references that no longer resolve. |
+
+Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Activity event.
+
+> **Screenshot placeholder — recommended diagnostic repair**
+>
+> Capture one fictional warning card, its reason, confirmation, and post-repair healthy result.
+
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced.png" alt="Advanced settings containing Diagnostics"></p>
 
 > **Screenshot placeholder — Diagnostics health summary**
@@ -29,6 +48,17 @@ Open `Advanced -> Diagnostics` to:
 ## Runtime and editor diagnostics
 
 When Docker, VMs, Dashboard, Settings, or the folder editor displays an error banner, copy its diagnostic text before refreshing. The local banner often contains the exact failed step, module, or host surface that the later page reload would erase.
+
+Docker/VM Tools and Dashboard View options can also capture page/layout diagnostics. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface retains only a small set of fresh captures and expires old data; it cannot reconstruct a previous viewport after you leave the page.
+
+Recommended visual-issue workflow:
+
+1. Reproduce on the same browser, device, zoom, layout, and theme.
+2. Capture page/layout diagnostics while the defect is visible.
+3. Copy any local banner before refreshing.
+4. Open `Settings -> FolderView Plus -> Advanced -> Diagnostics`.
+5. Confirm the capture surface and timestamp are current.
+6. Preview the sanitized bundle and export it.
 
 ## Build a good support report
 
