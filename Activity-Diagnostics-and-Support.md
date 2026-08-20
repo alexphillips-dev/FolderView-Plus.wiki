@@ -53,6 +53,8 @@ Docker/VM Tools and Dashboard View options can also capture page/layout diagnost
 
 Docker captures can also report an aggregate API provider mode, supported capability booleans, retry/cooldown state, and whether reconciliation was targeted, full, or structural. This evidence helps distinguish healthy API-first reads from automatic PHP fallback without exposing container names, IDs, response payloads, credentials, or raw server errors.
 
+For protected-action failures, the sanitized bundle's `system.requestSecurity` section reports whether direct or validated forwarded authority was evaluated and whether Origin/Referer checks matched. It records only bounded status/reason categories; hostnames, addresses, ports, URLs, and raw forwarded-header values are excluded.
+
 Recommended visual-issue workflow:
 
 1. Reproduce on the same browser, device, zoom, layout, and theme.

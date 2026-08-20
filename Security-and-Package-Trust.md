@@ -25,6 +25,10 @@ Unraid installation does not require GitHub CLI; it uses manifest checksum verif
 
 Plugin-owned mutations use POST, an install-specific request marker/token, same-origin checks, a short-lived endpoint/action-bound nonce, a unique transaction ID, and rate limits. Mutation retries remain disabled; uncertain results are reconciled from current state instead of replaying a write.
 
+FolderView Plus supports a TLS-terminating reverse proxy without disabling those controls. The proxy must provide one coherent `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Port` authority. The forwarded hostname must match the browser-facing host, the protocol must be `http` or `https`, and any explicit forwarded-host port must match the forwarded port. Partial, repeated, malformed, conflicting, or spoofed values fail closed.
+
+Standard LinuxServer SWAG `proxy.conf` supplies the required headers. Do not inject `X-FV-Request`, remove browser `Origin`/`Referer` headers, or disable the request guard; the FolderView Plus request client supplies its own marker. See [Troubleshooting](Troubleshooting#reverse-proxy-actions-say-blocked-by-request-guard) for the supported configuration and diagnostic flow.
+
 Ephemeral nonce/rate state lives under `/var/run/folderview.plus` and resets on reboot. Security audit entries deliberately omit names, paths, addresses, URLs, payloads, tokens, and nonces.
 
 ## Secure administration practices

@@ -58,6 +58,30 @@ Settings stays available during the pause. See [FolderView3 Migration](FolderVie
 - Use the in-plugin update check to confirm remote version, manifest URL, and request result.
 - Use the force-refresh install helper only when a maintainer directs cache troubleshooting; it deletes cached plugin package files before reinstalling.
 
+## Reverse proxy actions say `Blocked by request guard`
+
+If FolderView Plus pages load through SWAG or another TLS-terminating proxy but create, save, backup, restore, or other protected actions return HTTP 403, first repeat one action through the normal Unraid address. If direct access works, keep the request guard enabled and verify the proxy authority headers.
+
+For SWAG, include its standard proxy configuration in the Unraid location:
+
+```nginx
+include /config/nginx/proxy.conf;
+proxy_pass http://<unraid-address>:<unraid-port>;
+```
+
+A custom proxy location must provide one value for each header:
+
+```nginx
+proxy_set_header Host              $host;
+proxy_set_header X-Forwarded-Host  $host;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Port  $server_port;
+```
+
+Do not add `X-FV-Request` at the proxy, remove `Origin` or `Referer`, or disable the FolderView Plus guard. After changing SWAG, reload Nginx, hard-refresh Unraid, and retry one protected action.
+
+If it still fails, export a sanitized support bundle while using the failing proxy URL. `system.requestSecurity` reports bounded authority, Origin, and Referer reason codes without recording hostnames, IP addresses, ports, or raw header values. Include that sanitized bundle with the Unraid version, FolderView Plus version, and whether direct access worked.
+
 ## Import fails validation
 
 Confirm the file is a FolderView Plus/eligible legacy export and matches Docker versus VM. Re-open the preview, use Merge safely for normal migration, and resolve reported hierarchy or identity conflicts. Never remove schema/type fields simply to bypass validation.
