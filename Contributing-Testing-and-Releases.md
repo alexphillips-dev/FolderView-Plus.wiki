@@ -43,6 +43,15 @@ Tracked validation does not connect to a live Unraid server and does not accept 
 
 The Docker API fixture matrix includes compatible full and targeted reads, an absent legacy API, denied introspection, limited and partial shapes, permission denial, rate limiting, service unavailability, schema drift, and a future native host. Use the prerelease qualification checklist for any additional manual observation on a disposable test system; it is not a secret-backed CI requirement.
 
+## Scheduled and upstream monitoring
+
+- Cross-browser fixtures run every Monday in Chromium, Firefox, and WebKit.
+- The Unraid compatibility monitor checks public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts daily.
+- CodeQL, OpenSSF Scorecard, and the generated-SBOM OSV scan run weekly.
+- The scheduled-workflow watchdog opens or updates one recovery issue when an expected successful run is missing, failed, or stale, and closes it after recovery.
+
+Compatibility baseline updates are always human-reviewed. Scheduled jobs must stay deterministic and isolated; do not add live-Unraid targets or secrets to make a monitor pass.
+
 ## Pull request expectations
 
 - Explain what changed, why, impact, and root cause for fixes.

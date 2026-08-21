@@ -61,6 +61,16 @@ Dashboard consumes the same normalized folder/inventory contracts but renders ca
 
 Docker actions on the legacy host surface continue through native `eventControl`. Provider mutation capabilities are discovered independently for future-compatible consumers, but API-first reads do not transfer ownership of existing Unraid controls.
 
+## Repository maintenance automation
+
+The repository treats upstream compatibility and supply-chain health as reviewed contracts:
+
+- `docs/unraid-compatibility-baseline.json` records reviewed public Unraid OS/PHP, webGUI, plugin-manager, API, and Community Applications identities. Daily automation reports drift but cannot rewrite or approve the baseline.
+- `docs/sbom.cdx.json` is the generated CycloneDX inventory for shipped libraries, host runtime contracts, development dependencies, and pinned GitHub Actions. Weekly OSV scanning evaluates supported package identities and publishes SARIF.
+- CodeQL, OpenSSF Scorecard, OSV, cross-browser fixtures, upstream compatibility, and traffic-metric jobs are covered by a scheduled-workflow health check so silent schedule failures create a deduplicated recovery issue.
+
+All tracked automated validation uses isolated fixtures, public upstream inputs, or disposable runner profiles. Live Unraid systems and their credentials are outside repository automation.
+
 ## Durable configuration
 
 Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions; last-good mirrors support recovery from malformed current JSON. Batch operations validate the plan before a single guarded commit.

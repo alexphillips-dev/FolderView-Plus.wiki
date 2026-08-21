@@ -21,6 +21,18 @@ gh attestation verify folderview.plus-YYYY.MM.DD.UU.txz \
 
 Unraid installation does not require GitHub CLI; it uses manifest checksum verification.
 
+## Continuous security monitoring
+
+Repository security checks run without connecting to an Unraid server:
+
+- CodeQL analyzes `dev` and `main` changes and performs a weekly scan.
+- Dependency Review blocks pull requests that introduce high/critical known vulnerabilities or unapproved licenses.
+- OpenSSF Scorecard publishes a weekly supply-chain posture report to GitHub code scanning.
+- OSV Scanner checks the generated CycloneDX inventory every Wednesday, retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
+- A scheduled-workflow watchdog maintains one recovery issue if CodeQL, Scorecard, OSV, or another expected scheduled validation stops producing timely successful runs.
+
+OSV can evaluate versioned components with supported package identifiers. Host-provided or vendored snapshots without a reliable package identifier remain in the inventory for manual upstream review; they are not silently described as scanned. These workflows use isolated runners and public upstream inputs. They do not store live-Unraid URLs, sessions, cookies, credentials, or API keys.
+
 ## Request protection
 
 Plugin-owned mutations use POST, an install-specific request marker/token, same-origin checks, a short-lived endpoint/action-bound nonce, a unique transaction ID, and rate limits. Mutation retries remain disabled; uncertain results are reconciled from current state instead of replaying a write.
