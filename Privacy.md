@@ -47,6 +47,8 @@ Sanitized exports are designed for public issue reports. They redact or summariz
 
 Docker API diagnostics follow the same boundary. A sanitized bundle may include boolean capabilities, provider mode, aggregate success/failure category, retry cooldown, and changed/structural counts. It does not include GraphQL response data, container names or IDs, query text, tokens, cookies, CSRF values, URLs, or raw server errors.
 
+Docker preview-context diagnostics retain only bounded row-mode/position counters, handler-integrity and dispatch outcomes, activation category, input method, timestamp, and allowlisted failure reasons. They do not retain folder or container names/IDs, DOM selectors, URLs, or click coordinates.
+
 Review the preview before export. Sanitization is allowlist-based, but no automated process can understand every value a user may consider sensitive.
 
 ## Full support exports

@@ -53,6 +53,8 @@ Docker/VM Tools and Dashboard View options can also capture page/layout diagnost
 
 Docker captures can also report an aggregate API provider mode, supported capability booleans, retry/cooldown state, and whether reconciliation was targeted, full, or structural. This evidence helps distinguish healthy API-first reads from automatic PHP fallback without exposing container names, IDs, response payloads, credentials, or raw server errors.
 
+For a collapsed Docker preview whose Default context menu does not open, the sanitized bundle can include `uiTelemetry.dockerDiagnostics.previewContextBridge`. This short-lived record distinguishes Preview Rows `1`, `2`, `3`, `4`, and `Unlimited`, numeric row-position buckets, bridge binding and post-layout handler integrity, mouse or keyboard input, icon/name/status/card activation, native-menu dispatch outcomes, and bounded failure reasons. It persists briefly so you can move from Docker to Settings to export the bundle. It excludes folder and container identities, selectors, URLs, and pointer coordinates. `available: false` means no current preview-context record was available; reproduce once on Docker after updating and hard-refreshing, then export again.
+
 For protected-action failures, the sanitized bundle's `system.requestSecurity` section reports whether direct or validated forwarded authority was evaluated and whether Origin/Referer checks matched. It records only bounded status/reason categories; hostnames, addresses, ports, URLs, and raw forwarded-header values are excluded.
 
 Recommended visual-issue workflow:

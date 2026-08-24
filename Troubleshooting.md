@@ -109,6 +109,18 @@ See [Installation and Upgrades](Installation-and-Upgrades#icon-asset-pack) for p
 
 An explanatory empty preview can be correct when every member is intentionally excluded.
 
+## A preview container menu does not open
+
+1. Confirm the folder's Preview **Context** is **Default**.
+2. Hard-refresh after updating FolderView Plus.
+3. Test the icon, name, and status in both the first visible preview row and the affected later row.
+4. Test keyboard activation with Enter and Space.
+5. Confirm WebUI, logs, and console quick actions still perform only their own action.
+6. Leave Preview Rows set to the failing value (`2`, `3`, `4`, or `Unlimited`) while reproducing.
+7. Navigate to Settings and export a sanitized support bundle.
+
+Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful record shows the row mode/position, binding and handler-integrity counts, activation category, input method, and dispatch outcome. If it reports `available: false`, return to Docker, reproduce once after the hard refresh, and export again without changing the Unraid hostname or access method.
+
 ## Native rows briefly appear
 
 FolderView Plus preserves native content during bootstrap rather than hiding the page indefinitely. A short transition can be normal. Repeated flashing or a page that never settles is not; collect console/runtime diagnostics and test without overrides.

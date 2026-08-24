@@ -48,6 +48,14 @@ Always review the selected scope. A folder action may operate on several contain
 
 Collapsed preview cards can expose quick icons for **Open WebUI**, **View logs**, and **Open Console** when the container and host support them. These controls act on the selected member, not the complete folder.
 
+The folder editor's **Context** setting controls what happens when the rest of a collapsed preview card is activated:
+
+- **None** leaves the preview without a container context action.
+- **Default** opens the original Unraid container menu from the preview icon, name, status, or remaining card surface. Enter and Space activate the same menu for keyboard users. The bridge uses Unraid's original control and does not copy host IDs or inline handlers into the preview.
+- **Advanced** uses the FolderView Plus graph/context behavior configured in the editor.
+
+Preview Rows `2`, `3`, `4`, and `Unlimited` retain the same interaction in every visible row. WebUI, logs, console, and other quick actions remain separate and do not open the container menu.
+
 ## FolderView Action Bar
 
 The responsive Action Bar provides:
