@@ -12,6 +12,8 @@
 | FolderView | Docker view that groups native rows into folders. |
 | Host list | Docker view that shows the native table without FolderView grouping. |
 | Command view | Docker folder-oriented command surface. |
+| Hidden folder | FolderView row/branch intentionally suppressed without deleting configuration, changing assignments, or stopping members. |
+| WebUI profile | Named set of direct Docker-folder members whose currently ready WebUIs can be opened together. Profiles store selections, not URLs. |
 | Auto-Rule | Ordered Include/Exclude assignment rule. First enabled matching decision wins. |
 | Bulk assignment | Previewed one-time multi-member move plan. |
 | Starter folder template | Setup Assistant proposal that creates ordinary folders/rules after review. |

@@ -45,6 +45,9 @@ Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Adva
 | High | Dashboard | Capture layout diagnostics control and success state. |
 | Medium | Docker | Responsive Action Bar filters and Tools menu. |
 | Medium | Docker | Command View branch card and commands. |
+| High | Docker | Custom WebUI profile submenu with ready counts and Manage WebUI profiles. |
+| High | Folder Editor | WebUI Profiles editor with fictional selected and unavailable members. |
+| Medium | Docker | Hide quick action, immediate Undo notice, and hidden-folder recovery controls. |
 | Medium | Folder Management | Tree scan with repairable/advisory findings. |
 | Medium | Folder Editor | Chevron/Status composite and Advanced tab. |
 | Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |

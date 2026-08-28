@@ -16,6 +16,14 @@ No. They use consistent concepts but separate data. Dashboard displays both maps
 
 Preview inclusion is separate from membership. Expand the folder and check the editor Preview tab.
 
+## Does hiding a Docker folder delete it or stop its containers?
+
+No. Hide changes only FolderView row visibility. The folder, assignments, nested branch, and container state remain intact. Use the immediate **Undo** notice or **View -> Hidden folders** to restore it.
+
+## What is the difference between Open all WebUIs and a custom WebUI profile?
+
+**Open all WebUIs** opens every ready WebUI in the Docker folder. A custom profile opens only its selected direct members that are currently running, not paused, and WebUI-capable. Profiles store selections rather than URLs and can be managed per folder.
+
 ## What is the safest import mode?
 
 **Merge safely** for most migrations. **Add new only** preserves all existing records. **Replace exactly** may delete destination folders and should be used only with a verified complete export.

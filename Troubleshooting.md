@@ -133,6 +133,18 @@ Increase the live-refresh interval or disable it temporarily. Switch to Adaptive
 
 Use **Reset view**, clear filters, return zoom to 100%, and hard-refresh. Host list should display native Docker rows without FolderView grouping; changing view must not delete configuration.
 
+## A Docker folder disappeared after using Hide
+
+Hide is reversible and does not delete folder configuration or change container assignments. Open **View -> Hidden folders** on the Docker page. Revealed rows are dimmed and labeled **Hidden**; restore the affected folder from its menu or choose **Restore all hidden folders**. Immediately after hiding, the 10-second **Undo** notice provides the fastest recovery. Host list continues to show native container rows even while a FolderView row is hidden.
+
+If recovery controls do not appear, confirm the installed version/branch, hard-refresh, switch back to FolderView, and clear temporary filters. Do not recreate the folder or edit JSON by hand.
+
+## A custom WebUI profile opens no tabs or fewer tabs than expected
+
+Open the folder menu and review the profile's ready count. A selected container opens only when it is a current direct member, running, not paused, and exposes a safe WebUI. Stopped, paused, removed, or unavailable members are skipped without being removed from the saved profile.
+
+Edit the folder and open **WebUI Profiles** to inspect unavailable selections. If the ready count is nonzero but no tabs open, allow popups for the Unraid host and retry from the same user gesture. Do not copy private WebUI URLs into a public report; a sanitized support bundle exports profile health counts without profile names, container names, or addresses.
+
 ## Dashboard cards or names are clipped
 
 Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics before navigating to Settings Diagnostics. Add a Privacy-reviewed screenshot if it materially shows the issue.

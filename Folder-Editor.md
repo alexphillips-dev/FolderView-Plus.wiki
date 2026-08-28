@@ -102,6 +102,23 @@ Unavailable member targets or missing User Scripts tasks are not guessed. Repair
 >
 > Capture Standard and User Script action editors with fictional targets. Do not expose script bodies, paths, tokens, or production arguments.
 
+## WebUI Profiles
+
+The Docker-only **WebUI Profiles** section creates reusable named subsets for opening selected container WebUIs from the folder menu. It is not shown for VM folders.
+
+1. Select **Add profile** and enter a unique name.
+2. Choose one or more direct folder members. Use search, **Select all with WebUI**, or **Clear selection** for larger folders.
+3. Duplicate or reorder profiles when useful, then save the folder.
+4. Launch the saved profile from **Open WebUI profile** in the Docker folder menu.
+
+Every profile must have a unique non-empty name and at least one selected member. The editor keeps stopped members and members whose WebUI is temporarily unavailable visible so selections can be prepared or repaired. A folder supports up to 100 profiles and a profile supports up to 250 selected members.
+
+Profiles store member selections, not URLs. Current safe WebUI addresses and running state are resolved when the profile is launched. Profiles are preserved by clone, full export/import, backup, and restore, but they are excluded from generic settings transfer, templates, smart defaults, and saved folder defaults.
+
+> **Screenshot placeholder — WebUI Profiles editor**
+>
+> Capture two fictional named profiles, search, WebUI-aware selection controls, available/unavailable members, and the shared theme-aware action buttons. Do not expose production container names or URLs.
+
 ## Advanced
 
 | Control | Behavior |

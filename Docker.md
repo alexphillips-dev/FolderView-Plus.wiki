@@ -56,6 +56,32 @@ The folder editor's **Context** setting controls what happens when the rest of a
 
 Preview Rows `2`, `3`, `4`, and `Unlimited` retain the same interaction in every visible row. WebUI, logs, console, and other quick actions remain separate and do not open the container menu.
 
+## Custom WebUI profiles
+
+Custom WebUI profiles let one Docker folder keep multiple named launch sets such as **Media Admin**, **Monitoring**, or **Daily Tools**. The original **Open all WebUIs** action remains available; a profile opens only the direct folder members selected for that profile.
+
+To use one, edit the Docker folder, open **WebUI Profiles**, add a uniquely named profile, select at least one direct member, and save. The folder menu then shows **Open WebUI profile** with a ready count for each profile. **Manage WebUI profiles** returns directly to the editor section.
+
+At launch time FolderView Plus resolves current runtime state and safe WebUI addresses instead of storing URLs in the profile. Only selected containers that are running, not paused, and currently expose a safe WebUI are opened. Stopped, paused, removed, or unavailable members stay selected for later but are skipped. If the browser blocks tabs, allow popups for the Unraid host and retry.
+
+Profiles can be duplicated, reordered, searched, or deleted. A Docker folder supports up to 100 profiles and each profile supports up to 250 selected members. Unique container renames are reconciled when possible; unresolved selections remain visible as unavailable so they can be repaired.
+
+Profiles follow folder clone, full export/import, backup, and restore. Generic settings copy/paste, templates, smart defaults, and saved folder defaults intentionally omit them because their member selections belong to one specific folder.
+
+> **Screenshot placeholder — Docker WebUI profile menu**
+>
+> Capture Open all WebUIs, Open WebUI profile with fictional profile names/ready counts, and Manage WebUI profiles. Use test containers and enable Privacy.
+
+## Hide and restore folder rows
+
+The folder menu's four quick actions are **Focus**, **Pin**, **Lock**, and **Hide**. Hide removes the folder row from FolderView without deleting the folder, changing assignments, or stopping containers. Hiding a parent also hides its complete nested branch and member rows.
+
+Use the 10-second **Undo** notice immediately after hiding. For later recovery, open **View -> Hidden folders**. Revealed hidden rows are dimmed and labeled **Hidden**; restore one from its folder menu or choose **Restore all hidden folders**. Host list still shows native rows because that mode intentionally bypasses FolderView grouping.
+
+> **Screenshot placeholder — hidden-folder recovery**
+>
+> Capture the Hide quick action, Undo notice, and View -> Hidden folders recovery controls using fictional folders.
+
 ## FolderView Action Bar
 
 The responsive Action Bar provides:
