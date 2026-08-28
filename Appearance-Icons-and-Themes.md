@@ -113,6 +113,12 @@ Shared `--fvplus-*` variables control core surfaces. Prefer profile token overri
 
 Legacy custom override roots from folder.view generations remain supported. Stable-selector compatibility and deprecation policy are documented in the repository's [Support Policy](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/SUPPORT_POLICY.md).
 
+## Folder status palette
+
+The modern folder editor's **Status** tab controls four independent colors: Started, Paused, Stopped, and Text. By default the Started indicator matches Unraid's native green while the status text remains white. The saved palette applies to folder rows, collapsed previews, Dashboard cards, inherited folder defaults, and starter folders. Pending Start, Resume, and Restart feedback uses the Started color; Pause and Stop use their matching destination colors.
+
+Upgrades change only the previous unmodified white Started default to green. An explicitly saved white Started color remains white. Use the separate Text picker when a custom indicator color needs a different readable label color, and verify the combination in each theme you support.
+
 ## Custom JavaScript
 
 Legacy custom JavaScript may still load from supported override directories, but it can interfere with navigation, observers, dialogs, and actions. Disable it first when diagnosing repeated refresh, blank pages, clipped menus, or stale state.

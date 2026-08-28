@@ -66,7 +66,8 @@ Choose Minimal, Boxed, Ghost, Pill, or Filled. Set normal and hover colors or re
 | Control | Behavior |
 | --- | --- |
 | Accent | Optional left-side accent bar and color across runtime, Dashboard, and editor preview. |
-| Started/Paused/Stopped colors | Per-folder status palette. |
+| Started/Paused/Stopped colors | Per-folder indicator palette. The default Started indicator uses Unraid's native green. |
+| Text color | Sets the status-label text independently from the Started, Paused, and Stopped indicators. The default is white. |
 | Lock status colors | Keeps this folder's selected colors authoritative against theme/host styling. |
 | Health warning/critical | Optional 0–100% stopped-member thresholds; blank inherits global/profile values. |
 | Health profile | Inherit global, Strict, Balanced, or Lenient. |
@@ -74,7 +75,7 @@ Choose Minimal, Boxed, Ghost, Pill, or Filled. Set normal and hover colors or re
 | All-stopped policy | Inherit global, Critical, or Warn. |
 | Status warning | Optional per-folder stopped percentage for status-chip attention. |
 
-Status and health controls summarize state; they do not start, stop, or update a workload.
+Status and health controls summarize state; they do not start, stop, or update a workload. Existing folders that still carry the old unmodified white Started default are normalized to green. A folder whose white Started color was explicitly selected and saved remains white.
 
 > **Screenshot placeholder — Chevron and Status tabs**
 >

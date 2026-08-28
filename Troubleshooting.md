@@ -111,13 +111,14 @@ An explanatory empty preview can be correct when every member is intentionally e
 
 ## A preview container menu does not open
 
-1. Confirm the folder's Preview **Context** is **Default**.
+1. Confirm the folder's Preview **Context** is **Default** or **Advanced**, then record which mode fails.
 2. Hard-refresh after updating FolderView Plus.
-3. Test the icon, name, and status in both the first visible preview row and the affected later row.
+3. Test the icon, name, status, and remaining card surface in both the first visible preview row and any affected later row.
 4. Test keyboard activation with Enter and Space.
 5. Confirm WebUI, logs, and console quick actions still perform only their own action.
-6. Leave Preview Rows set to the failing value (`2`, `3`, `4`, or `Unlimited`) while reproducing.
-7. Navigate to Settings and export a sanitized support bundle.
+6. Repeat with Unraid Basic View and Advanced View, and note whether the affected folder has child folders.
+7. Leave Preview Rows set to the failing value (`1`, `2`, `3`, `4`, or `Unlimited`) while reproducing.
+8. Navigate to Settings and export a sanitized support bundle.
 
 Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful record shows the row mode/position, binding and handler-integrity counts, activation category, input method, and dispatch outcome. If it reports `available: false`, return to Docker, reproduce once after the hard refresh, and export again without changing the Unraid hostname or access method.
 

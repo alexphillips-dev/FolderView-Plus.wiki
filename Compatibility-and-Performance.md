@@ -37,6 +37,8 @@ Dashboard integration consumes the same normalized Docker/VM folder maps but ren
 
 The repository checks public official upstream contracts every day. The reviewed baseline covers stable/prerelease Unraid versions, PHP runtimes, Docker/VM/Dashboard webGUI files, Docker API/native-page signals, Community Applications publication, and plugin-manager install, update, downgrade, removal, pre/post-check, and change-display paths.
 
+The current reviewed Docker API reference baseline acknowledges Unraid API `v4.37.3`. This is a monitoring reference, not a hard-coded runtime requirement: the plugin still discovers supported operations and permissions locally, and a newer API version or changed schema creates a maintainer-review signal instead of silently enabling new behavior.
+
 Upstream drift opens or updates one deduplicated review issue. Automation never approves a new baseline or changes runtime behavior automatically; a maintainer must inspect the upstream difference, update isolated fixtures where needed, and complete prerelease qualification. The monitor uses public repositories and synthetic PHP/runtime profiles—not a live Unraid server or stored server credentials.
 
 ## Optional integrations

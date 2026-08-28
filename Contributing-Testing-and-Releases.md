@@ -49,6 +49,7 @@ The Docker API fixture matrix includes compatible full and targeted reads, an ab
 - The Unraid compatibility monitor checks public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts daily.
 - CodeQL, OpenSSF Scorecard, and the generated-SBOM OSV scan run weekly.
 - The scheduled-workflow watchdog opens or updates one recovery issue when an expected successful run is missing, failed, or stale, and closes it after recovery.
+- Manual CodeQL dispatch performs a lightweight preflight before the expensive analysis jobs, and the alert guard evaluates only results from the expected CodeQL tool for the analyzed commit/ref.
 
 Compatibility baseline updates are always human-reviewed. Scheduled jobs must stay deterministic and isolated; do not add live-Unraid targets or secrets to make a monitor pass.
 

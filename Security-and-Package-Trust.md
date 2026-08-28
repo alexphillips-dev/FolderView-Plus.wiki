@@ -30,6 +30,7 @@ Repository security checks run without connecting to an Unraid server:
 - OpenSSF Scorecard publishes a weekly supply-chain posture report to GitHub code scanning.
 - OSV Scanner checks the generated CycloneDX inventory every Wednesday, retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
 - A scheduled-workflow watchdog maintains one recovery issue if CodeQL, Scorecard, OSV, or another expected scheduled validation stops producing timely successful runs.
+- Manually dispatched CodeQL recovery runs validate their requested ref and prerequisites before starting analysis; release alert checks filter for the repository's expected CodeQL tool and exact analyzed commit/ref.
 
 OSV can evaluate versioned components with supported package identifiers. Host-provided or vendored snapshots without a reliable package identifier remain in the inventory for manual upstream review; they are not silently described as scanned. These workflows use isolated runners and public upstream inputs. They do not store live-Unraid URLs, sessions, cookies, credentials, or API keys.
 
