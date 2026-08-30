@@ -27,7 +27,7 @@ Repository security checks run without connecting to an Unraid server:
 
 - CodeQL analyzes `dev` and `main` changes and performs a weekly scan.
 - Dependency Review blocks pull requests that introduce high/critical known vulnerabilities or unapproved licenses.
-- OpenSSF Scorecard publishes a weekly supply-chain posture report to GitHub code scanning.
+- OpenSSF Scorecard publishes a supply-chain posture report to GitHub code scanning on every `main` push and on its weekly schedule.
 - OSV Scanner checks the generated CycloneDX inventory every Wednesday, retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
 - A scheduled-workflow watchdog maintains one recovery issue if CodeQL, Scorecard, OSV, or another expected scheduled validation stops producing timely successful runs.
 - Manually dispatched CodeQL recovery runs validate their requested ref and prerequisites before starting analysis; release alert checks filter for the repository's expected CodeQL tool and exact analyzed commit/ref.

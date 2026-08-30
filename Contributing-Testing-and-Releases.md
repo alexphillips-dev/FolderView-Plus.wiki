@@ -47,7 +47,7 @@ The Docker API fixture matrix includes compatible full and targeted reads, an ab
 
 - Cross-browser fixtures run every Monday in Chromium, Firefox, and WebKit.
 - The Unraid compatibility monitor checks public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts daily.
-- CodeQL, OpenSSF Scorecard, and the generated-SBOM OSV scan run weekly.
+- CodeQL and the generated-SBOM OSV scan run weekly. OpenSSF Scorecard runs on every `main` push and weekly so code-scanning posture stays current after maintenance and release changes.
 - The scheduled-workflow watchdog opens or updates one recovery issue when an expected successful run is missing, failed, or stale, and closes it after recovery.
 - Manual CodeQL dispatch performs a lightweight preflight before the expensive analysis jobs, and the alert guard evaluates only results from the expected CodeQL tool for the analyzed commit/ref.
 
