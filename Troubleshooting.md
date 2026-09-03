@@ -126,6 +126,14 @@ Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful recor
 
 FolderView Plus preserves native content during bootstrap rather than hiding the page indefinitely. A short transition can be normal. Repeated flashing or a page that never settles is not; collect console/runtime diagnostics and test without overrides.
 
+## Folder status text is invisible or has the wrong theme color
+
+1. Update FolderView Plus and hard-refresh the affected Dashboard, Docker, or VM page.
+2. Edit the folder, open **Status**, and enable **Theme default** beside Text. Resetting the status palette also restores this mode.
+3. Verify that a light Unraid theme produces dark status text and a dark theme produces light status text.
+4. If a fixed color is intentional, choose it with the Text picker and verify contrast in every theme you use. **Lock status colors** preserves that explicit override.
+5. If the problem remains, reproduce it on the affected page and export a sanitized support bundle. In folder-integrity diagnostics, `textMode: theme` means no custom text color is active; `textMode: custom` confirms an explicit override.
+
 ## Folder rows refresh repeatedly
 
 Increase the live-refresh interval or disable it temporarily. Switch to Adaptive/Maximum performance, reduce preview depth, disable custom scripts, and look for host/plugin observers repeatedly rebuilding the same area.

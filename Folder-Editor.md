@@ -67,19 +67,20 @@ Choose Minimal, Boxed, Ghost, Pill, or Filled. Set normal and hover colors or re
 | --- | --- |
 | Accent | Optional left-side accent bar and color across runtime, Dashboard, and editor preview. |
 | Started/Paused/Stopped colors | Per-folder indicator palette. The default Started indicator uses Unraid's native green. |
-| Text color | Sets the status-label text independently from the Started, Paused, and Stopped indicators. The default is white. |
-| Lock status colors | Keeps this folder's selected colors authoritative against theme/host styling. |
+| Text color | Sets the status-label text independently from the Started, Paused, and Stopped indicators when a custom override is wanted. |
+| Theme default | On by default. Uses readable text from the active Unraid theme; choosing a Text color turns this off, and resetting the palette turns it back on. |
+| Lock status colors | Keeps explicitly selected colors authoritative against theme/host styling without forcing a custom Text color while Theme default is active. |
 | Health warning/critical | Optional 0–100% stopped-member thresholds; blank inherits global/profile values. |
 | Health profile | Inherit global, Strict, Balanced, or Lenient. |
 | Updates policy | Inherit global, Maintenance, Warn, or Ignore. |
 | All-stopped policy | Inherit global, Critical, or Warn. |
 | Status warning | Optional per-folder stopped percentage for status-chip attention. |
 
-Status and health controls summarize state; they do not start, stop, or update a workload. Existing folders that still carry the old unmodified white Started default are normalized to green. A folder whose white Started color was explicitly selected and saved remains white.
+Status and health controls summarize state; they do not start, stop, or update a workload. Existing folders that still carry the old unmodified white Started default are normalized to green. Unmarked white Text values from the previous default migrate to **Theme default**, while existing non-white custom Text colors remain custom. If white was intentionally selected before the explicit-override marker existed, select white once in the updated editor to preserve it as a deliberate override.
 
 > **Screenshot placeholder — Chevron and Status tabs**
 >
-> Capture one chevron style, accessible status colors, accent control, and inherited versus overridden thresholds.
+> Capture one chevron style, the Text picker with **Theme default**, accessible status colors, accent control, and inherited versus overridden thresholds. Include a light-theme example with automatic dark text and a dark-theme example with automatic light text.
 
 ## Rules
 

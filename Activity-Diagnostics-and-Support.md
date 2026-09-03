@@ -59,6 +59,8 @@ Docker lifecycle evidence records bounded counts for single-row and multi-row pr
 
 Hidden-folder diagnostics report hashed configured preference entries, explicit/effective/revealed counts, and stale preferences that no longer match a folder. They do not expose folder names or raw folder identifiers. Custom WebUI-profile diagnostics similarly report profile, selected-reference, unavailable-reference, duplicate-ID, and invalid-profile counts without profile names, container names, saved selections, or WebUI addresses.
 
+Folder-integrity diagnostics report status-text behavior as `textMode: theme` or `textMode: custom`. Theme mode omits a color value because the browser resolves it from the active Unraid theme. Custom mode includes only the normalized custom color; folder names and identities remain excluded from this privacy-safe summary.
+
 For protected-action failures, the sanitized bundle's `system.requestSecurity` section reports whether direct or validated forwarded authority was evaluated and whether Origin/Referer checks matched. It records only bounded status/reason categories; hostnames, addresses, ports, URLs, and raw forwarded-header values are excluded.
 
 Recommended visual-issue workflow:

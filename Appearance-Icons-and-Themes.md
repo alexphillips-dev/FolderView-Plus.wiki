@@ -115,9 +115,9 @@ Legacy custom override roots from folder.view generations remain supported. Stab
 
 ## Folder status palette
 
-The modern folder editor's **Status** tab controls four independent colors: Started, Paused, Stopped, and Text. By default the Started indicator matches Unraid's native green while the status text remains white. The saved palette applies to folder rows, collapsed previews, Dashboard cards, inherited folder defaults, and starter folders. Pending Start, Resume, and Restart feedback uses the Started color; Pause and Stop use their matching destination colors.
+The modern folder editor's **Status** tab controls four independent colors: Started, Paused, Stopped, and Text. By default the Started indicator matches Unraid's native green and **Theme default** keeps the status text synchronized with the active Unraid theme: dark text on light themes and light text on dark themes. The saved palette applies to folder rows, collapsed previews, Dashboard cards, inherited folder defaults, and starter folders. Pending Start, Resume, and Restart feedback uses the Started color; Pause and Stop use their matching destination colors.
 
-Upgrades change only the previous unmodified white Started default to green. An explicitly saved white Started color remains white. Use the separate Text picker when a custom indicator color needs a different readable label color, and verify the combination in each theme you support.
+Choosing a Text color disables **Theme default** and saves that color as an explicit override. Resetting the status palette restores automatic theme text. **Lock status colors** keeps explicitly selected colors authoritative, but does not replace automatic theme text with white. Upgrades migrate an unmarked white Text value from the previous default to **Theme default**, preserve existing non-white custom Text colors, and continue preserving an explicitly saved white override after it is selected with the updated editor. Verify custom combinations in every theme you support.
 
 ## Custom JavaScript
 

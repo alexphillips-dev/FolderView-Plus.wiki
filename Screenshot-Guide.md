@@ -49,7 +49,7 @@ Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Adva
 | High | Folder Editor | WebUI Profiles editor with fictional selected and unavailable members. |
 | Medium | Docker | Hide quick action, immediate Undo notice, and hidden-folder recovery controls. |
 | Medium | Folder Management | Tree scan with repairable/advisory findings. |
-| Medium | Folder Editor | Chevron/Status composite showing Started, Paused, Stopped, and independent Text colors, plus the Advanced tab. |
+| Medium | Folder Editor | Chevron/Status composite showing Started, Paused, Stopped, the Text picker, and **Theme default**, plus light/dark examples demonstrating automatic readable text and one explicit custom override. |
 | Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |
 | Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
 
