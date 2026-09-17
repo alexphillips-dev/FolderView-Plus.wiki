@@ -8,6 +8,8 @@ The latest tagged release on `main` is supported. `dev` is best-effort prereleas
 
 The plugin manifest publishes MD5 for compatibility and SHA-256 as the security boundary for the core archive and icon pack. Packages include build metadata and an installed-runtime integrity manifest.
 
+Release builds use an explicit compression mode so the same package contents produce identical archive bytes on Windows and Linux. Release validation compares the published archive with independent rebuilds.
+
 Diagnostics can report missing files, modified content, unexpected executable/runtime files, unreadable files, and changed modes. Integrity checking is detection-only: FolderView Plus does not silently overwrite findings.
 
 ## GitHub attestations and SBOM
