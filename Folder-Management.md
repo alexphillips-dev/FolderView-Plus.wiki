@@ -13,7 +13,7 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the Docker folder list and Edit folder defaults link in stable 2026.09.17.02 or newer. The previous image showed a runtime table rather than these Settings controls.
+> Capture the Docker folder list and Edit folder defaults link in stable 2026.09.17.03 or newer. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 

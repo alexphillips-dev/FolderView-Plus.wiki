@@ -55,7 +55,7 @@ The Wiki retains the banner and representative Setup Assistant, Advanced Setting
 
 ## Replacement procedure
 
-Additional captures for stable 2026.09.17.02 remain explicitly pending: the defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and a Fullwidth Dashboard example at desktop and smartphone widths. Existing screenshots illustrate their named surfaces, while written instructions describe the current controls.
+Additional captures for stable 2026.09.17.03 remain explicitly pending: the defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and a Fullwidth Dashboard example at desktop and smartphone widths. Existing screenshots illustrate their named surfaces, while written instructions describe the current controls.
 
 1. Capture and privacy-review the image.
 2. Add it under `docs/images/screenshots/` in the source repository through a normal reviewed change.
