@@ -57,6 +57,8 @@ See the authoritative [translation guide](https://github.com/alexphillips-dev/Fo
 
 ## Accessibility expectations
 
+Labels rendered on Docker or VMs before language catalogs finish loading update when translations become available, preserving existing controls and keyboard focus. Health summaries, repairs, activity, navigation, privacy, Recovery, Operations, Start Order, Appearance, migration, defaults, and support-preview wording are localized. Saved user names and configuration values are not translated. Health cards and Appearance/support action groups wrap at narrow widths; report clipping with the language and viewport used.
+
 - All primary tasks must be keyboard reachable.
 - Managed dialogs trap focus, support Escape/backdrop policy where safe, restore focus, and announce status.
 - Focus indicators must remain visible in supported themes.

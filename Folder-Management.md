@@ -11,7 +11,9 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 5. Select direct members.
 6. Review the preview and save.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/docker-basic.png" alt="Docker folders in Basic settings"></p>
+> **Screenshot placeholder — current Basic folder management**
+>
+> Capture the Docker folder list and Edit folder defaults link in stable 2026.09.17.02 or newer. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 
@@ -31,6 +33,8 @@ Nested pinning promotes the root branch when visible order is calculated; it doe
 Available sort modes are Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, and Name Z–A. Quick filters such as Pinned, Stopped, Empty, No rules, and Has updates change the current Settings view without deleting or reordering data.
 
 On small/touch screens, use **Mobile reorder** instead of relying on desktop drag behavior. Inline hierarchy undo/redo can reverse recent local tree moves before a broader restore is needed.
+
+On the Docker runtime page, saved folder positions can be mixed with standalone containers. Refresh preserves those slots, and folder sorting rearranges folders within them. New folders without a saved slot initially appear at the top. This native-page arrangement is separate from the folder-only Settings list and from FolderView3 migration, which does not import unassigned native-item positions.
 
 ## Collapsed previews
 
@@ -55,6 +59,12 @@ Review destructive confirmations. Deleting a branch can affect nested folders, a
 ## Folder defaults
 
 Docker and VM view settings can save defaults for newly created folders. **Save as defaults** changes the starting values for future folders and does not rewrite existing folders. **Apply to all** is a separate explicit bulk operation that intentionally applies supported defaults to existing folders after review. **Clear defaults** returns future folders to the normal plugin baseline.
+
+Use **Edit folder defaults** directly below the Docker or VM summary in Settings to open the saved profile, including imported FolderView3 defaults. Change its icon, appearance, preview, or transferable actions and choose **Save as defaults**. The defaults editor does not create a folder, assign members, or change existing folders. Docker and VM defaults remain separate. Name, parent, membership, and member-specific WebUI profiles are not part of the saved default profile.
+
+> **Screenshot placeholder — defaults editor**
+>
+> Capture the Edit folder defaults link and the defaults editor with Save as defaults visible, using a fictional profile.
 
 ## Scan and repair hierarchy integrity
 

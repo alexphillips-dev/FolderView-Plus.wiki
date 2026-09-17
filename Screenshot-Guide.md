@@ -15,7 +15,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 ## Existing screenshots
 
-Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Advanced Settings, Docker runtime folders, Folder Editor, Rules, Start Order, Recovery, Activity Center, and dark theme images from the source repository.
+The Wiki retains the banner and representative Setup Assistant, Advanced Settings, Docker runtime, Folder Editor, Rules, Recovery, Activity Center, and dark-theme images. Docker/VM Basic Settings images that showed runtime rows and the older Start Order enable-checkbox image have been replaced with explicit placeholders in their guides. Their original files remain as historical assets; they are not current UI references.
 
 ## Placeholder inventory
 
@@ -54,6 +54,8 @@ Home/setup pages already reference Docker Basic, VM Basic, Setup Assistant, Adva
 | Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
 
 ## Replacement procedure
+
+Additional captures for stable 2026.09.17.02 remain explicitly pending: the defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and a Fullwidth Dashboard example at desktop and smartphone widths. Existing screenshots illustrate their named surfaces, while written instructions describe the current controls.
 
 1. Capture and privacy-review the image.
 2. Add it under `docs/images/screenshots/` in the source repository through a normal reviewed change.

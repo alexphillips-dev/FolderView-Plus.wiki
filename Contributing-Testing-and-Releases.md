@@ -46,9 +46,9 @@ The Docker API fixture matrix includes compatible full and targeted reads, an ab
 ## Scheduled and upstream monitoring
 
 - Cross-browser fixtures run every Monday in Chromium, Firefox, and WebKit.
-- The Unraid compatibility monitor checks public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts daily.
+- Compatibility review uses the explicit manual tools for public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts; its former daily workflow is retired.
 - CodeQL and the generated-SBOM OSV scan run weekly. OpenSSF Scorecard runs on every `main` push and weekly so code-scanning posture stays current after maintenance and release changes.
-- The scheduled-workflow watchdog opens or updates one recovery issue when an expected successful run is missing, failed, or stale, and closes it after recovery.
+- The scheduled-workflow watchdog is retired. Review failures or stale runs directly in GitHub Actions; there is no recovery-issue automation.
 - Manual CodeQL dispatch performs a lightweight preflight before the expensive analysis jobs, and the alert guard evaluates only results from the expected CodeQL tool for the analyzed commit/ref.
 
 Compatibility baseline updates are always human-reviewed. Scheduled jobs must stay deterministic and isolated; do not add live-Unraid targets or secrets to make a monitor pass.
@@ -78,6 +78,8 @@ Versions use `YYYY.MM.DD.UU`, with a zero-padded update counter. The package bui
 Runtime changes require curated release notes, relevant full validation, a dev package build, release/install guards, archive review, commit/push to `dev`, and remote publication verification under maintainer workflow.
 
 Stable releases are prepared from `main` and publish package/checksum assets, attestations, and SBOM evidence. See [Security and Package Trust](Security-and-Package-Trust).
+
+Stable preparation inventories the full difference from the previous stable release, writes curated notes for the final behavior, audits the Wiki, and runs `bash scripts/simulate_main_release.sh` before promotion. From clean current `main`, `bash scripts/release_prepare.sh --push-main` controls package creation, validation, commit, and publication. Verify the remote raw package, monitor required main-triggered workflows and the GitHub release to completion, and synchronize `dev` afterward. Documentation-only changes do not require a plugin package.
 
 ## Documentation changes
 

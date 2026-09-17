@@ -16,6 +16,8 @@ Saving uses the current configuration revision. If another browser or operation 
 
 ## General
 
+To edit a starting profile instead of a folder, open **Edit folder defaults** under Docker or VMs in Settings. The editor shows the saved defaults and **Save as defaults**, while hiding folder identity and membership controls. Saving affects future folders only; see [Folder defaults](Folder-Management#folder-defaults).
+
 | Control | Behavior |
 | --- | --- |
 | Name | Must be valid and unique among siblings. Control characters are rejected. |
@@ -52,6 +54,10 @@ Preview selections do not change membership. If a member is unavailable, check i
 | Advanced graph | None, Combined, Split, CPU only, or memory only, with time window in seconds. |
 
 Preview WebUI and console are Docker-only where the host supports them. Logs remain subject to current runtime capability.
+
+For an advanced Docker popup without clicking, select **Preview Context -> Advanced** and **Activation mode -> Hover**, then hover a member's preview icon/name. Mouse hover works on computers with both a touchscreen and a fine pointer; touch-only devices use tap/click. **Show preview only on hover** controls preview visibility and is a separate option.
+
+**Preview status -> Grayscale stopped icons** works in both **Icon and label** and **Only icon (clean)** modes. Keep **Preview icon grayscale** off to leave running members colored; that separate switch makes every preview icon gray. These controls apply to member preview icons, not the folder icon itself.
 
 > **Screenshot placeholder — Preview tab**
 >

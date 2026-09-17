@@ -34,6 +34,8 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
+Stable **2026.09.17.02** consolidates changes since **2026.09.03.02**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so the new scripts, styles, and language catalogs load. Verify defaults inheritance, mixed Docker order, previews, Dashboard sizing, and custom icons. Normal updates preserve configuration; this release does not require a configuration reset.
+
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.
 3. Install the available FolderView Plus update.

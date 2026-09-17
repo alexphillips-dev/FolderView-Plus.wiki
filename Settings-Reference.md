@@ -28,7 +28,7 @@ Each type has its own folder map and preferences.
 - **Quick filters:** Pinned, Stopped, Empty, No rules, and Has updates where supported. These filter Settings temporarily; they do not delete or reorder folders.
 - **Order controls:** desktop drag handles/arrows in Manual mode plus Mobile reorder for touch/small screens.
 - **Hierarchy controls:** Tree scan, Tree repair, and inline tree undo/redo.
-- **Folder defaults:** Save as defaults for future folders, explicit Apply to all for existing folders, and Clear defaults.
+- **Folder defaults:** Edit folder defaults opens the saved Docker/VM starting profile directly. Save as defaults changes future folders; Apply to all explicitly updates existing folders; Clear removes the saved starting profile.
 
 The **Activity** surface records recent operations. **What Changed** displays categorized notes for the installed version and can be dismissed without changing settings or update state.
 
@@ -84,6 +84,8 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | Start Order | Docker autostart order from folders or custom batches. |
 | Appearance | Named profiles with Global/Docker/VM/Dashboard scopes, managed themes, token editing, imports/updates, preview, and custom CSS. |
 | Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
+
+Appearance also provides color preset previews, **Undo preset preview**, and **Save as new profile**. Preview changes are not persisted until saved. See [Appearance profiles](Appearance-Icons-and-Themes#appearance-profiles).
 
 ## Recovery schedule reference
 

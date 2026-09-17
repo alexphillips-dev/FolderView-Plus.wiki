@@ -22,6 +22,8 @@ Open `Advanced -> Diagnostics` to:
 
 ### Recommended repairs
 
+System Health shows affected folder names and missing Docker/VM member references in **Technical details** on initial load and after a health check. Details list up to 30 missing members per folder and report any additional references. History refreshes preserve newer health-check or repair results. Named on-screen findings are separate from sanitized support previews and exports.
+
 Diagnostics may attach a narrowly scoped repair to a finding:
 
 | Repair | Purpose |
@@ -31,7 +33,7 @@ Diagnostics may attach a narrowly scoped repair to a finding:
 | Repair configuration metadata | Restore missing/inconsistent revision metadata. |
 | Repair paths | Correct supported plugin storage/runtime path problems. |
 | Repair missing custom-icon references | Remove or replace saved references to unavailable uploaded icons. |
-| Repair orphaned member references | Remove saved member references that no longer resolve. |
+| Remove missing Docker references / Remove missing VM references | Remove unresolved saved references only from the selected type, backing up changed configuration first; containers and VMs themselves are not deleted. |
 
 Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Activity event.
 
@@ -62,6 +64,10 @@ Hidden-folder diagnostics report hashed configured preference entries, explicit/
 Folder-integrity diagnostics report status-text behavior as `textMode: theme` or `textMode: custom`. Theme mode omits a color value because the browser resolves it from the active Unraid theme. Custom mode includes only the normalized custom color; folder names and identities remain excluded from this privacy-safe summary.
 
 For protected-action failures, the sanitized bundle's `system.requestSecurity` section reports whether direct or validated forwarded authority was evaluated and whether Origin/Referer checks matched. It records only bounded status/reason categories; hostnames, addresses, ports, URLs, and raw forwarded-header values are excluded.
+
+Protected-save errors now distinguish missing page security information, nonce preparation failures, Unraid session rejection, and proxy origin mismatches. Follow the localized recovery guidance and include the copyable support code. A bounded sanitized request-failure history survives navigation to Diagnostics in the same browser tab; it reports the failure phase and reason without submitted values, raw responses, addresses, or credentials.
+
+Individual folder rendering failures produce a localized warning with links to review the affected folders. Other folders and native controls remain available. Saved configuration and expansion preferences are preserved; reload after correcting the problem to clear the warning.
 
 Recommended visual-issue workflow:
 

@@ -29,7 +29,7 @@ Repository security checks run without connecting to an Unraid server:
 - Dependency Review blocks pull requests that introduce high/critical known vulnerabilities or unapproved licenses.
 - OpenSSF Scorecard publishes a supply-chain posture report to GitHub code scanning on every `main` push and on its weekly schedule.
 - OSV Scanner checks the generated CycloneDX inventory every Wednesday, retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
-- A scheduled-workflow watchdog maintains one recovery issue if CodeQL, Scorecard, OSV, or another expected scheduled validation stops producing timely successful runs.
+- Review scheduled results directly in GitHub Actions. The separate workflow-health watchdog and its recovery-issue automation are retired; security scans continue.
 - Manually dispatched CodeQL recovery runs validate their requested ref and prerequisites before starting analysis; release alert checks filter for the repository's expected CodeQL tool and exact analyzed commit/ref.
 
 OSV can evaluate versioned components with supported package identifiers. Host-provided or vendored snapshots without a reliable package identifier remain in the inventory for manual upstream review; they are not silently described as scanned. These workflows use isolated runners and public upstream inputs. They do not store live-Unraid URLs, sessions, cookies, credentials, or API keys.
@@ -37,6 +37,8 @@ OSV can evaluate versioned components with supported package identifiers. Host-p
 ## Request protection
 
 Plugin-owned mutations use POST, an install-specific request marker/token, same-origin checks, a short-lived endpoint/action-bound nonce, a unique transaction ID, and rate limits. Mutation retries remain disabled; uncertain results are reconciled from current state instead of replaying a write.
+
+Custom-icon upload has a specific recovery path: an empty or unparseable multipart response may trigger one inline upload attempt, with existing validation, request guards, and duplicate handling preserved. This is not a general retry policy for configuration mutations.
 
 FolderView Plus supports a TLS-terminating reverse proxy without disabling those controls. The proxy must provide one coherent `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Port` authority. The forwarded hostname must match the browser-facing host, the protocol must be `http` or `https`, and any explicit forwarded-host port must match the forwarded port. Partial, repeated, malformed, conflicting, or spoofed values fail closed.
 

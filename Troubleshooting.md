@@ -24,13 +24,17 @@ FolderView Plus automatically prefers supported local GraphQL reads and falls ba
 - **Unavailable/legacy:** the endpoint or required query is absent; PHP fallback is expected.
 - **Permission/capability:** the host declined the read or does not provide its shape; the API path stays disabled for that page lifecycle.
 - **Cooldown:** a partial response, rate limit, or service error triggered a bounded retry delay; fallback remains active.
-- **Structural fallback:** API identities no longer match the native inventory; FolderView Plus requests one native refresh instead of creating unknown rows.
+- **Identity mismatch:** API identities no longer match the native inventory; native/PHP structure remains authoritative. The mismatch alone does not create rows or request a host reload. A genuine native structural change is handled through the normal host reconciliation path.
 
 If native rows and folders remain current, no repair is required. If state is stale, capture page diagnostics before refreshing, confirm Host list still shows the containers, hard-refresh once, and include the sanitized aggregate provider state in a report. Never paste tokens, cookies, raw GraphQL responses, or private container identifiers into a public issue.
 
 ## Folder editor opens blank
 
 Copy the editor bootstrap diagnostics, then check the browser console and network request for the folder. Confirm the folder still appears in Basic Settings. Do not repeatedly submit when a stale-revision conflict is reported; reload current state first.
+
+## One folder fails to display
+
+A failed folder render should leave other folders and native container/VM controls usable. Read the localized warning and follow its link to the affected folder's settings. Saved configuration and expansion preferences are retained. On Dashboard, healthy children can appear at the top level while their parent cannot render. Reload after correcting the problem; do not recreate every folder or clear the configuration.
 
 ## Safe-mode banner
 
@@ -82,6 +86,10 @@ Do not add `X-FV-Request` at the proxy, remove `Origin` or `Referer`, or disable
 
 If it still fails, export a sanitized support bundle while using the failing proxy URL. `system.requestSecurity` reports bounded authority, Origin, and Referer reason codes without recording hostnames, IP addresses, ports, or raw header values. Include that sanitized bundle with the Unraid version, FolderView Plus version, and whether direct access worked.
 
+## A protected save fails
+
+Copy the support code and follow the message for missing page security information, nonce preparation, rejected Unraid session checks, or proxy origin mismatches. Refresh and sign back into Unraid if needed. For proxy-only failures, use the header checks above; never disable request protections. Reproduce once, then open Diagnostics in the same browser tab to retain the bounded sanitized request-failure history.
+
 ## Import fails validation
 
 Confirm the file is a FolderView Plus/eligible legacy export and matches Docker versus VM. Re-open the preview, use Merge safely for normal migration, and resolve reported hierarchy or identity conflicts. Never remove schema/type fields simply to bypass validation.
@@ -97,6 +105,10 @@ Confirm the file is a FolderView Plus/eligible legacy export and matches Docker 
 7. If Diagnostics recommends **Repair missing custom-icon references**, review the backup notice and run it once.
 
 See [Installation and Upgrades](Installation-and-Upgrades#icon-asset-pack) for paths.
+
+## Custom icon upload returns empty JSON
+
+The uploader attempts the existing inline path once when the multipart response is empty or cannot be parsed. A successful retry completes the upload normally; an unsuccessful retry still shows an error. Ordinary validation and permission errors are not automatically retried. Test a small PNG and the originally failing image, then confirm the selected icon survives saving and refresh. If it still fails, capture the exact message and upload request's HTTP status/response, excluding cookies and authentication headers. A green storage-health card alone does not prove the upload request worked.
 
 ## Collapsed folders are blank
 
@@ -121,6 +133,13 @@ An explanatory empty preview can be correct when every member is intentionally e
 8. Navigate to Settings and export a sanitized support bundle.
 
 Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful record shows the row mode/position, binding and handler-integrity counts, activation category, input method, and dispatch outcome. If it reports `available: false`, return to Docker, reproduce once after the hard refresh, and export again without changing the Unraid hostname or access method.
+
+## Defaults, hover, grayscale, and mixed ordering
+
+- **Defaults:** open **Edit folder defaults** under Docker or VMs in Settings, save the profile, and create a new folder to verify inheritance. Existing folders change only through the separate **Apply to all** action.
+- **Advanced hover:** select **Preview Context -> Advanced** and **Activation mode -> Hover**. Mouse hover works on computers with a touchscreen and a fine pointer; touch-only devices use tap/click. **Show preview only on hover** is a separate visibility option.
+- **Stopped icons:** set **Preview status -> Grayscale stopped icons** and turn **Preview icon grayscale** off to keep running members colored. Verify both **Icon and label** and **Only icon (clean)**.
+- **Mixed Docker order:** saved folder and standalone-container slots survive refresh. Folder sorting operates within those slots; newly created folders begin at the top until positioned. Native unassigned-item positions are not imported from FolderView3.
 
 ## Native rows briefly appear
 
@@ -157,6 +176,8 @@ Edit the folder and open **WebUI Profiles** to inspect unavailable selections. I
 ## Dashboard cards or names are clipped
 
 Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics before navigating to Settings Diagnostics. Add a Privacy-reviewed screenshot if it materially shows the issue.
+
+Fullwidth, Accordion, Inset, and Embossed cards should fill the widget's available width; Compact Matrix cards should fill their grid slot. Classic and Legacy retain native tile styling. Space outside the Docker/VM widget belongs to Unraid's Dashboard layout and is not evidence of a narrow folder card.
 
 ## Hierarchy scan reports problems
 

@@ -65,9 +65,9 @@ Docker actions on the legacy host surface continue through native `eventControl`
 
 The repository treats upstream compatibility and supply-chain health as reviewed contracts:
 
-- `docs/unraid-compatibility-baseline.json` records reviewed public Unraid OS/PHP, webGUI, plugin-manager, API, and Community Applications identities. Daily automation reports drift but cannot rewrite or approve the baseline.
+- `docs/unraid-compatibility-baseline.json` records reviewed public Unraid OS/PHP, webGUI, plugin-manager, API, and Community Applications identities. Explicit manual tools report drift but cannot rewrite or approve the baseline; the scheduled compatibility workflow is retired.
 - `docs/sbom.cdx.json` is the generated CycloneDX inventory for shipped libraries, host runtime contracts, development dependencies, and pinned GitHub Actions. Weekly OSV scanning evaluates supported package identities and publishes SARIF.
-- CodeQL, OpenSSF Scorecard, OSV, cross-browser fixtures, upstream compatibility, and traffic-metric jobs are covered by a scheduled-workflow health check so silent schedule failures create a deduplicated recovery issue.
+- CodeQL, OpenSSF Scorecard, OSV, cross-browser fixtures, and traffic-metric jobs are reviewed directly in GitHub Actions. The scheduled-workflow health watchdog and its recurring recovery issues are retired. Repository guards reject restoration of the two retired monitor workflows.
 
 All tracked automated validation uses isolated fixtures, public upstream inputs, or disposable runner profiles. Live Unraid systems and their credentials are outside repository automation.
 

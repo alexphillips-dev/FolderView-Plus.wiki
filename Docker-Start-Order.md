@@ -2,7 +2,9 @@
 
 `Advanced -> Start Order` previews and manages Unraid's native Docker autostart sequence. It is separate from starting or stopping containers on the current Docker page: saved changes take effect the next time the Docker service starts, such as during a server reboot.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced-start-order.png" alt="Docker start order workspace"></p>
+> **Screenshot placeholder — current Start Order workspace**
+>
+> Capture the current three-mode selector and sequence preview. The previous screenshot used an older enable-checkbox interface and has been retired from this guide.
 
 ## Start-order modes
 

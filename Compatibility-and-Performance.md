@@ -22,7 +22,7 @@ Docker runtime reads use capability detection instead of assuming a particular U
 | Introspection denied but supported operations work | Uses operation probing and only enables confirmed capabilities. |
 | Permission denied or required query unavailable | Disables the unsupported API read path for the page lifecycle and falls back. |
 | Partial data, rate limit, or service outage | Preserves known metadata, applies a bounded retry cooldown, and uses fallback. |
-| Schema drift or structural container mismatch | Does not invent rows; requests one native structural refresh when needed. |
+| Schema drift or API identity mismatch | Keeps native/PHP structure authoritative; a mismatch alone does not invent rows or request a host reload. Genuine host structural changes use normal reconciliation. |
 | Unknown/future native Docker surface | Leaves the host UI untouched and reports safe-mode compatibility evidence. |
 
 ### Virtual machines
@@ -35,11 +35,11 @@ Dashboard integration consumes the same normalized Docker/VM folder maps but ren
 
 ## Upstream compatibility monitoring
 
-The repository checks public official upstream contracts every day. The reviewed baseline covers stable/prerelease Unraid versions, PHP runtimes, Docker/VM/Dashboard webGUI files, Docker API/native-page signals, Community Applications publication, and plugin-manager install, update, downgrade, removal, pre/post-check, and change-display paths.
+Upstream compatibility review is manual. The scheduled compatibility monitor and workflow-health watchdog have been retired and no longer create or update GitHub issues. Explicit review tools remain available for public Unraid OS/PHP, Docker/VM/Dashboard webGUI, Docker API/native-page, Community Applications, and plugin-manager contracts.
 
-The current reviewed Docker API reference baseline acknowledges Unraid API `v4.37.3`. This is a monitoring reference, not a hard-coded runtime requirement: the plugin still discovers supported operations and permissions locally, and a newer API version or changed schema creates a maintainer-review signal instead of silently enabling new behavior.
+The reviewed Docker API reference baseline acknowledges Unraid API `v4.37.3`. This is a reference for manual review, not a runtime version requirement: the plugin discovers supported operations and permissions locally. Consult the repository's current baseline before comparing upstream changes.
 
-Upstream drift opens or updates one deduplicated review issue. Automation never approves a new baseline or changes runtime behavior automatically; a maintainer must inspect the upstream difference, update isolated fixtures where needed, and complete prerelease qualification. The monitor uses public repositories and synthetic PHP/runtime profiles—not a live Unraid server or stored server credentials.
+Maintainers inspect upstream differences, update isolated fixtures where needed, and complete prerelease qualification. Review tools never approve or rewrite the baseline automatically. PHP profile checks are run explicitly in isolated environments; no live Unraid server or stored server credentials are used. Weekly isolated browser fixtures and scheduled security scans continue, and their results are reviewed directly in GitHub Actions.
 
 ## Optional integrations
 

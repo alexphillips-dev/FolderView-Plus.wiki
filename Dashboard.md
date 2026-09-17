@@ -14,6 +14,8 @@ The Dashboard renders Docker and VM folders as cards using the same saved folder
 
 Choose layouts independently for Docker and VM widgets. Expansion state is remembered across normal refreshes and tab changes where supported.
 
+Fullwidth, Accordion, Inset, and Embossed cards fill their available widget width, including nested cards. Compact Matrix fills each grid slot instead of stretching every card across the widget. Classic and Legacy retain native tile presentation. Judge card width against the Docker/VM widget, not the entire Dashboard page.
+
 > **Screenshot placeholder — Dashboard layout comparison**
 >
 > Capture Classic, Accordion, and Compact Matrix with identical fictional folders at desktop width. Enable Privacy and exclude server-identifying widgets.
@@ -33,6 +35,8 @@ Open the widget's **View options** and choose **Capture layout diagnostics** whi
 ## Nested folders and previews
 
 Top-level cards can expose nested trays and configured child previews. If direct members vanish while children remain, compare the Docker/VM runtime page and the folder editor's Members versus Preview selections.
+
+If an individual folder fails to render, other folders and native controls remain accessible. A warning links to the affected folder's settings. Healthy child folders may appear at the top level while a parent cannot render. Saved hierarchy and expansion preferences are preserved; a successful reload clears the warning.
 
 ## Privacy
 

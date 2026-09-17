@@ -2,7 +2,9 @@
 
 FolderView Plus applies the same folder model to Unraid VMs while respecting VM-specific actions, autostart state, and resource information.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/vm-basic.png" alt="VM folders in FolderView Plus settings"></p>
+> **Screenshot placeholder — current VM Basic settings**
+>
+> Capture the VM folder list and Edit folder defaults link using fictional folders. The previous image illustrated a runtime row rather than Basic Settings.
 
 ## What is shared with Docker
 

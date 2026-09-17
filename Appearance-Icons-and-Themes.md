@@ -55,6 +55,8 @@ SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe exte
 
 Custom-icon binaries are not included in an environment export. Copy the full persistent plugin directory before uninstall or flash-device replacement. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration#choose-the-right-protection).
 
+If a custom-icon multipart upload returns an empty JSON response, FolderView Plus tries the supported inline upload path once. Normal validation or permission errors are not automatically retried. If the retry fails, capture the visible error and the upload request's HTTP status, then export sanitized diagnostics; do not include authentication headers or cookies. A healthy storage check alone does not prove an upload request succeeded.
+
 ## Theme compatibility modes
 
 | Mode | Use |
@@ -82,6 +84,12 @@ For a scoped page, global variables/CSS are applied first and the page-specific 
 You can create, activate, preview, save scoped layers, and delete profiles. Preview validates the selected profile and scope without persisting it; Save writes the normalized variables and custom CSS atomically. Keep an alternate known-good profile before a large redesign. The final remaining profile cannot be deleted.
 
 The normalized profile store accepts up to 32 profiles. Profile identifiers and names are bounded, duplicate identifiers are removed during normalization, and one valid active profile is always selected.
+
+Color presets **Inherited**, **Orange**, **Blue**, **Green**, and **Muted** preview accent and graph colors in the selected scope. They retain status colors and other customizations. Inherited removes the preset's color overrides so the parent scope or surrounding theme supplies them. **Undo preset preview** restores the previous layer. **Save customization layer** updates the selected profile; enter a profile name and choose **Save as new profile** to activate a copy while retaining the original. Merely previewing a preset does not save it.
+
+> **Screenshot placeholder — appearance preset preview**
+>
+> Capture the preset choices, selected scope, Undo preset preview, and Save as new profile with a fictional profile name at desktop and smartphone widths.
 
 > **Screenshot placeholder — appearance profile scopes**
 >
