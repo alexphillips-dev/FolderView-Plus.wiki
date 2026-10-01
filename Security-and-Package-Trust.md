@@ -25,7 +25,7 @@ Unraid installation does not require GitHub CLI; it uses manifest checksum verif
 
 ## Continuous security monitoring
 
-Stable 2026.10.01.10 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
+Stable 2026.10.01.11 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
 
 Repository security checks run without connecting to an Unraid server:
 

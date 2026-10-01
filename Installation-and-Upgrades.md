@@ -34,7 +34,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Stable **2026.10.01.10** consolidates changes since **2026.09.17.03**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so scripts, styles, and all locale catalogs load together. Verify the compact Settings workflows, snapshot comparison, Dashboard nesting, downloaded backups, and saved schedule. Existing schedules are preserved; only new/missing schedule settings use the hourly enabled default. Normal updates preserve configuration; no configuration reset is required.
+Stable **2026.10.01.11** consolidates changes since **2026.09.17.03**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so scripts, styles, and all locale catalogs load together. Verify the compact Settings workflows, snapshot comparison, Dashboard nesting, downloaded backups, and saved schedule. Existing schedules are preserved; only new/missing schedule settings use the hourly enabled default. Normal updates preserve configuration; no configuration reset is required.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.

@@ -13,7 +13,7 @@ Start with the least destructive check. Copy visible diagnostics before refreshi
 
 Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy its report before navigating away.
 
-Stable 2026.10.01.10 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
+Stable 2026.10.01.11 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
 
 ## Persistent installation warnings
 
@@ -21,7 +21,7 @@ Record the exact warning and whether it comes from Apps, Plugins, Fix Common Pro
 
 ## Backup download or export is missing
 
-Stable 2026.10.01.10 fixes snapshot downloads failing with HTTP 200 and `[object Blob]`. Update and hard-refresh, then retry Download for the intended Docker/VM snapshot. Check the browser downloads list and saved JSON. A download-started notice means handoff, not proof of a saved file. Use **File missing? Get help** for retry/support guidance. Do not restore or delete a snapshot to work around a download problem.
+Stable 2026.10.01.11 fixes snapshot downloads failing with HTTP 200 and `[object Blob]`. Update and hard-refresh, then retry Download for the intended Docker/VM snapshot. Check the browser downloads list and saved JSON. A download-started notice means handoff, not proof of a saved file. Use **File missing? Get help** for retry/support guidance. Do not restore or delete a snapshot to work around a download problem.
 
 ## Backup readiness or runtime connectivity needs attention
 
