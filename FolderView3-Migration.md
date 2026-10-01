@@ -1,6 +1,6 @@
 # FolderView3 Migration
 
-FolderView Plus can convert a complete FolderView3 configuration through a read-only preview followed by one reviewed transaction. This workflow is broader than importing a Docker or VM folder file because it can include both types, rules, defaults, start order, and appearance.
+Earlier releases exposed a coordinated FolderView3 preview for converting folders, rules, defaults, start order, and appearance in one reviewed transaction. The current release uses the per-type import paths below; the older coordinated-preview instructions are retained for historical support reference.
 
 ## Current release paths and limitation
 
