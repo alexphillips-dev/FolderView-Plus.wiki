@@ -4,7 +4,7 @@ FolderView Plus can convert a complete FolderView3 configuration through a read-
 
 ## Current release paths and limitation
 
-Stable **2026.10.01.09** no longer exposes **Detect installed FolderView3** or **Preview FolderView3 export** in the redesigned Recovery tab. Use Basic's matching Docker/VM **Import** or the [Setup Assistant](Setup-Assistant#imports) for per-type folder exports. These do not promise the full coordinated start-order/appearance conversion described below. Preserve the entire legacy configuration directory and review those settings separately. Ask for maintainer guidance when you need a full-environment conversion; do not downgrade or call endpoints manually to bypass preview and transaction safeguards.
+Stable **2026.10.01.10** no longer exposes **Detect installed FolderView3** or **Preview FolderView3 export** in the redesigned Recovery tab. Use Basic's matching Docker/VM **Import** or the [Setup Assistant](Setup-Assistant#imports) for per-type folder exports. These do not promise the full coordinated start-order/appearance conversion described below. Preserve the entire legacy configuration directory and review those settings separately. Ask for maintainer guidance when you need a full-environment conversion; do not downgrade or call endpoints manually to bypass preview and transaction safeguards.
 
 **Historical reference:** the remaining dedicated-preview instructions describe earlier releases that exposed those controls. They are retained for interpreting old migration reports, not as current click instructions.
 

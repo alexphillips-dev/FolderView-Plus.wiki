@@ -13,7 +13,7 @@ Preferences save automatically. Operations that can replace or delete configurat
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.01.09 with fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.01.10 with fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 

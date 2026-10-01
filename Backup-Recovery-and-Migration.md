@@ -2,7 +2,7 @@
 
 FolderView Plus provides Docker/VM snapshots, portable environment exports, import previews, comparisons, restore, undo, and migration tools. These tools have different scopes. Use the matrix below before assuming one file protects everything.
 
-> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.10.01.09. The older Recovery screenshot is retained only as a historical asset.
+> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.10.01.10. The older Recovery screenshot is retained only as a historical asset.
 
 ## Choose the right protection
 

@@ -30,7 +30,7 @@ Do not edit only one generated locale file. Source changes require catalog regen
 
 ## Message rules
 
-Stable 2026.10.01.09 completes reviewed wording across all 27 locales for initial/delayed runtime content, dynamic counts, prompts, server recovery guidance, migration, and the redesigned Settings workflows. Complete count messages avoid English plural suffixes; dates and selected numeric displays follow the configured language. User-entered names, paths, stored values, confirmation tokens, and technical diagnostics retain their contents. Hard-refresh after updating to load catalogs together with scripts.
+Stable 2026.10.01.10 completes reviewed wording across all 27 locales for initial/delayed runtime content, dynamic counts, prompts, server recovery guidance, migration, and the redesigned Settings workflows. Complete count messages avoid English plural suffixes; dates and selected numeric displays follow the configured language. User-entered names, paths, stored values, confirmation tokens, and technical diagnostics retain their contents. Hard-refresh after updating to load catalogs together with scripts.
 
 - Preserve `$1`, `$2`, and other parameters exactly.
 - Preserve HTML/attribute intent and do not add unsafe markup.
