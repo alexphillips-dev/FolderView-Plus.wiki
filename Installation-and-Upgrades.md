@@ -34,7 +34,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Stable **2026.09.17.03** consolidates changes since **2026.09.03.02**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so the new scripts, styles, and language catalogs load. Verify defaults inheritance, mixed Docker order, previews, Dashboard sizing, and custom icons. Normal updates preserve configuration; this release does not require a configuration reset.
+Stable **2026.10.01.09** consolidates changes since **2026.09.17.03**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so scripts, styles, and all locale catalogs load together. Verify the compact Settings workflows, snapshot comparison, Dashboard nesting, downloaded backups, and saved schedule. Existing schedules are preserved; only new/missing schedule settings use the hourly enabled default. Normal updates preserve configuration; no configuration reset is required.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.
@@ -63,6 +63,18 @@ plugin install https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plu
 ```
 
 Return to the normal branch URL afterward. The package referenced by that commit must still exist.
+
+## Move from manual/dev installation to Community Applications
+
+Community Applications lists the stable `main` manifest. A manual install from that same URL is the same plugin and needs no separate configuration migration. A `dev` install follows dev until stable installation succeeds.
+
+1. Record the installed version and manifest URL in Plugins or the support bundle's build identity.
+2. Export configuration and keep a full off-server copy of `/boot/config/plugins/folderview.plus`.
+3. Compare stable with the installed version. Returning to an older stable version is a downgrade; review the downgrade guidance first.
+4. Install the stable URL shown above without uninstalling. A same-version refusal does not prove the channel switched; verify the installed manifest URL after a successful install.
+5. Refresh Apps/Plugins, hard-refresh the webGUI, and confirm the version, `main` update URL, folders, settings, and backups.
+
+Do not uninstall or edit version files to clear an installation warning. If CA or Fix Common Problems still warns, rerun that application's check and record its exact wording. A healthy FolderView Plus check does not dismiss an external warning. See [Troubleshooting](Troubleshooting#persistent-installation-warnings).
 
 ## Icon asset pack
 

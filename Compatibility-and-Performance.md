@@ -78,6 +78,8 @@ Deterministic performance fixtures cover:
 
 Benchmarks measure native-row visibility, grouping, Settings bootstrap, editor opening, lifecycle reconciliation, Update All, DOM size, observer callbacks, retained heap after navigation, and bootstrap requests.
 
+Full production-script startup fixtures also cover Settings and Docker cold/warm loads, German/Arabic, zero missing translation keys, rendering completeness, and a representative 23-folder/51-container library alongside small/normal/extreme cases. Docker centers the completed tree once to reduce repeated measurements. Normal editor opens use cached versioned scripts; explicit recovery retries request fresh scripts. Support bundles expose aggregate startup timings without workload identities. Synthetic results do not measure a real server's PHP or network latency.
+
 ## Tune a large installation
 
 1. Select Adaptive.

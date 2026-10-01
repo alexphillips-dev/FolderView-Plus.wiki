@@ -15,7 +15,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 ## Existing screenshots
 
-The Wiki retains the banner and representative Setup Assistant, Advanced Settings, Docker runtime, Folder Editor, Rules, Recovery, Activity Center, and dark-theme images. Docker/VM Basic Settings images that showed runtime rows and the older Start Order enable-checkbox image have been replaced with explicit placeholders in their guides. Their original files remain as historical assets; they are not current UI references.
+The Wiki retains the banner and representative Setup Assistant, Docker runtime, Folder Editor, Rules, and dark-theme images. The redesigned Advanced navigation, Recovery, and Logs replace their obsolete screenshots with explicit placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image also remain historical assets rather than current UI references.
 
 ## Placeholder inventory
 
@@ -55,7 +55,7 @@ The Wiki retains the banner and representative Setup Assistant, Advanced Setting
 
 ## Replacement procedure
 
-Additional captures for stable 2026.09.17.03 remain explicitly pending: the defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and a Fullwidth Dashboard example at desktop and smartphone widths. Existing screenshots illustrate their named surfaces, while written instructions describe the current controls.
+Additional captures for stable 2026.10.01.09 remain explicitly pending: grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and current Dashboard layouts. Written task instructions describe the released controls; placeholders identify images still needed.
 
 1. Capture and privacy-review the image.
 2. Add it under `docs/images/screenshots/` in the source repository through a normal reviewed change.

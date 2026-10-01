@@ -22,7 +22,7 @@
 - [FolderView3 Migration](FolderView3-Migration)
 - [Appearance, Icons, and Themes](Appearance-Icons-and-Themes)
 - [Privacy](Privacy)
-- [Activity, Diagnostics, and Support](Activity-Diagnostics-and-Support)
+- [Logs, Diagnostics, and Support](Activity-Diagnostics-and-Support)
 
 ### Help and reference
 

@@ -9,7 +9,7 @@ Go to `Settings -> FolderView Plus` in the Unraid webGUI.
 The Settings page has two modes:
 
 - **Basic** is for creating, finding, ordering, importing, exporting, and deleting Docker and VM folders.
-- **Advanced** opens the Automation, Rules, Recovery, Operations, Start Order, Appearance, and Diagnostics workspaces.
+- **Advanced** groups Operations, Bulk assignment, Rules, and Docker start order under Workflows; Appearance separately; and Recovery, Diagnostics, and Logs under Support. Use the left navigation rail on desktop or section picker on a phone.
 
 Everyday preference changes save automatically. Imports, restores, bulk changes, and destructive operations provide previews or confirmations because they can replace or remove data.
 

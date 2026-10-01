@@ -1,6 +1,6 @@
 # Docker Start Order
 
-`Advanced -> Start Order` previews and manages Unraid's native Docker autostart sequence. It is separate from starting or stopping containers on the current Docker page: saved changes take effect the next time the Docker service starts, such as during a server reboot.
+`Advanced -> Docker start order` previews and manages Unraid's native Docker autostart sequence. It is separate from starting or stopping containers on the current Docker page: saved changes take effect the next time the Docker service starts, such as during a server reboot.
 
 > **Screenshot placeholder — current Start Order workspace**
 >

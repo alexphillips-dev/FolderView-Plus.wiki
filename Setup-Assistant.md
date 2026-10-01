@@ -28,7 +28,7 @@ Smart detection uses current inventory and configuration scale to suggest a star
 
 Fresh setup does not require an import. Migration routes can include Docker and VM files independently. The assistant validates type and schema before allowing inclusion. Guided mode uses Merge for safer imports; Expert mode exposes additional behavior.
 
-For a complete installed FolderView3 conversion, use the dedicated [FolderView3 Migration](FolderView3-Migration) preview so defaults, rules, start order, and appearance are reviewed together.
+For FolderView3 exports, review [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). The current Recovery UI does not expose the older full-environment preview; per-type imports should not be assumed to convert all start-order and appearance settings.
 
 ## Review and safety modes
 

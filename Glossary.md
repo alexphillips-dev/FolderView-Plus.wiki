@@ -3,7 +3,7 @@
 | Term | Meaning |
 | --- | --- |
 | Basic | Everyday Settings mode for Docker/VM folders and display preferences. |
-| Advanced | Settings mode containing seven specialized workspaces. |
+| Advanced | Settings mode containing eight workspaces grouped under Workflows, Appearance, and Support. |
 | Folder map | Saved Docker or VM hierarchy, membership, and folder configuration. |
 | Direct member | Container/VM assigned to a folder itself, not through a child folder. |
 | Effective folder | The final folder selected after saved membership, labels, and rule evaluation. |
@@ -23,7 +23,7 @@
 | Snapshot | Stored Docker/VM recovery point under persistent plugin configuration. |
 | Environment export | Portable JSON containing Docker/VM folders and preferences plus Theme Workspace. It excludes custom-icon binaries, saved folder templates, and history. Sensitive by design. |
 | Safety snapshot | Backup created before a supported destructive mutation. |
-| Activity Center | Recent user-visible operation/event feed. |
+| Logs | Advanced browser-local action and selected recovery-event feed: up to 100 entries for 30 days. Replaces the former Settings Activity Center. |
 | Sanitized bundle | Public-support-oriented diagnostic export with sensitive values removed/summarized. |
 | Full bundle | More detailed diagnostic export requiring private handling and careful review. |
 | Runtime integrity | Detection of missing, modified, unexpected, unreadable, or wrong-mode installed files. |

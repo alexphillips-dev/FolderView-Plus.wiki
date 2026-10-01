@@ -1,12 +1,14 @@
-# Activity, Diagnostics, and Support
+# Logs, Diagnostics, and Support
 
-FolderView Plus provides three complementary evidence surfaces: Activity Center for recent user-visible events, focused runtime/editor banners for local failures, and Advanced Diagnostics for system-wide checks and support exports.
+FolderView Plus provides three complementary evidence surfaces: Advanced Logs for recent user-visible events, focused runtime/editor banners for local failures, and Advanced Diagnostics for system-wide checks and support exports.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/activity-center.png" alt="FolderView Plus Activity Center"></p>
+> **Screenshot placeholder — current Logs:** capture neutral compact rows with colored status icons/labels and fictional recovery change counts. The old Activity Center image no longer represents the Settings feed.
 
-## Activity Center
+## Logs
 
-Activity records recent imports, exports, backups, restores, deletes, clears, undo operations, diagnostics exports, and related success/warning/failure events. It helps answer “what just changed?” without reading raw logs.
+Open **Advanced -> Logs** for recent imports, exports, backups, restores, deletes, clears, undo operations, diagnostics exports, and related success/warning/failure events. Selected server-recorded Docker/VM recovery events join the browser feed, newest first, with change counts and partial outcomes where available. Status labels and icons distinguish complete, attention, issue, and information; rows stay neutral. Routine informational notices and successful background diagnostics are omitted.
+
+The current browser retains up to 100 entries for 30 days across navigation and refresh. History is not shared between browsers/devices and clearing browser site data removes it. **Refresh** loads current server events; **Clear** removes the saved feed and prevents cleared events from reappearing. Clearing the feed does not erase server recovery history or undo configuration changes. Captured browser event details avoid raw names and paths.
 
 An export event confirms that a browser download was requested; it cannot prove the user completed the browser save dialog. Clearing the visible activity feed does not undo configuration changes.
 
@@ -19,6 +21,8 @@ Open `Advanced -> Diagnostics` to:
 - Inspect Docker, VM, storage, custom icon, update, localization, theme, and runtime-integrity results.
 - Copy a compact issue report.
 - Preview and export a support bundle.
+
+**Backup readiness** summarizes Docker/VM snapshot metadata and age. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 
 ### Recommended repairs
 
@@ -35,13 +39,13 @@ Diagnostics may attach a narrowly scoped repair to a finding:
 | Repair missing custom-icon references | Remove or replace saved references to unavailable uploaded icons. |
 | Remove missing Docker references / Remove missing VM references | Remove unresolved saved references only from the selected type, backing up changed configuration first; containers and VMs themselves are not deleted. |
 
-Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Activity event.
+Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Logs event.
 
 > **Screenshot placeholder — recommended diagnostic repair**
 >
 > Capture one fictional warning card, its reason, confirmation, and post-repair healthy result.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced.png" alt="Advanced settings containing Diagnostics"></p>
+Docker support bundles include aggregate startup-stage timings for provider preparation, runtime loading, data preparation, folder rendering, and deferred details. Container/folder identities are excluded. Cold/warm classification reflects the actual runtime load; synthetic performance benchmarks do not measure the server's PHP/network latency.
 
 > **Screenshot placeholder — Diagnostics health summary**
 >
@@ -112,7 +116,7 @@ Do not open a public issue for an unpatched vulnerability. Use the repository Se
 2. Hard-refresh the affected page.
 3. Disable custom overrides.
 4. Compare the native/Host list surface.
-5. Run Diagnostics and review the Activity Center.
+5. Run Diagnostics and review Advanced Logs.
 6. Search existing issues.
 
 Next: [Troubleshooting](Troubleshooting) · [Privacy](Privacy)

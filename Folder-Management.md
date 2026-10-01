@@ -13,7 +13,7 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the Docker folder list and Edit folder defaults link in stable 2026.09.17.03 or newer. The previous image showed a runtime table rather than these Settings controls.
+> Capture the compact Docker folder list, direct-member/child counts, toolbar, centered Alerts, and Edit folder defaults link in stable 2026.10.01.09. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 
@@ -33,6 +33,10 @@ Nested pinning promotes the root branch when visible order is calculated; it doe
 Available sort modes are Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, and Name Z–A. Quick filters such as Pinned, Stopped, Empty, No rules, and Has updates change the current Settings view without deleting or reordering data.
 
 On small/touch screens, use **Mobile reorder** instead of relying on desktop drag behavior. Inline hierarchy undo/redo can reverse recent local tree moves before a broader restore is needed.
+
+Use highlighted **Before**, **Inside**, and **After** targets to move a branch immediately, or choose **Move folder** for keyboard use. Before/After sets Manual sorting; Inside/root keeps the current sort mode. Parent and position save together with revision protection. A failed save restores the previous row position; successful saves do not scroll back to it.
+
+Routine moves/reorders and pin/preference changes no longer create a backup for every adjustment. Tree **Undo/Redo** is current-session history; Recovery's safety-snapshot undo is separate. Create a manual snapshot before a large reorganization if you need recovery after closing this session.
 
 On the Docker runtime page, saved folder positions can be mixed with standalone containers. Refresh preserves those slots, and folder sorting rearranges folders within them. New folders without a saved slot initially appear at the top. This native-page arrangement is separate from the folder-only Settings list and from FolderView3 migration, which does not import unassigned native-item positions.
 

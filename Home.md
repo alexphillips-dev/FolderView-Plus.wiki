@@ -4,7 +4,7 @@
 
 FolderView Plus is a folder-first organization and management plugin for Unraid. It groups Docker containers, virtual machines, and Dashboard items into readable nested folders while adding guided setup, automation, runtime actions, backups, privacy controls, diagnostics, and recovery tools.
 
-> **Documentation scope:** this wiki documents stable **2026.09.17.03**, including all changes since **2026.09.03.02**. If an older installed version does not show a documented control, update the plugin before troubleshooting the missing control. Release notes remain the record of when each feature was introduced.
+> **Documentation scope:** this wiki documents stable **2026.10.01.09**, including the Settings, recovery, Dashboard, localization, and reliability changes promoted since **2026.09.17.03**. If an older installed version does not show a documented control, update the plugin before troubleshooting the missing control. Release notes remain the record of when each feature was introduced.
 
 This wiki is written for users first. Start with the path that matches what you are trying to do:
 
@@ -19,7 +19,7 @@ This wiki is written for users first. Start with the path that matches what you 
 | Protect or move my configuration | [Backup, Recovery, and Migration](Backup-Recovery-and-Migration) |
 | Move from FolderView3 | [FolderView3 Migration](FolderView3-Migration) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |
-| Prepare a useful support request | [Activity, Diagnostics, and Support](Activity-Diagnostics-and-Support) |
+| Prepare a useful support request | [Logs, Diagnostics, and Support](Activity-Diagnostics-and-Support) |
 | Contribute code or translations | [Development and Architecture](Development-and-Architecture) |
 
 ## What FolderView Plus can organize
@@ -27,7 +27,7 @@ This wiki is written for users first. Start with the path that matches what you 
 - **Docker:** FolderView, Host list, and Command views; folder-level actions; health summaries; privacy masking; Docker start order.
 - **Virtual machines:** nested organization, actions, health/resource summaries, autostart visibility, and Dashboard grouping.
 - **Dashboard:** saved Docker and VM folders rendered as cards with multiple layouts, previews, expansion memory, and quick controls.
-- **Settings:** Basic folder management plus Advanced Automation, Rules, Recovery, Operations, Start Order, Appearance, and Diagnostics workspaces.
+- **Settings:** Basic folder management plus grouped Advanced Operations, Bulk assignment, Rules, Docker start order, Appearance, Recovery, Diagnostics, and Logs workspaces.
 
 ## Recommended first session
 

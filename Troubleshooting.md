@@ -13,6 +13,20 @@ Start with the least destructive check. Copy visible diagnostics before refreshi
 
 Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy its report before navigating away.
 
+Stable 2026.10.01.09 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
+
+## Persistent installation warnings
+
+Record the exact warning and whether it comes from Apps, Plugins, Fix Common Problems, or FolderView Plus. Compare the installed manifest URL and version with the stable CA listing. A dev/main difference needs investigation; it does not prove every warning harmless. Use the [channel-switching guide](Installation-and-Upgrades#move-from-manualdev-installation-to-community-applications), preserve external backups, and do not uninstall or edit version files just to clear a warning. After a successful channel change, rerun the original check. Healthy FolderView Plus diagnostics do not clear another application's warning.
+
+## Backup download or export is missing
+
+Stable 2026.10.01.09 fixes snapshot downloads failing with HTTP 200 and `[object Blob]`. Update and hard-refresh, then retry Download for the intended Docker/VM snapshot. Check the browser downloads list and saved JSON. A download-started notice means handoff, not proof of a saved file. Use **File missing? Get help** for retry/support guidance. Do not restore or delete a snapshot to work around a download problem.
+
+## Backup readiness or runtime connectivity needs attention
+
+Check **Advanced -> Diagnostics** and **Recovery** for the selected source. Review readable/non-empty snapshots, their age, and whether the saved schedule is enabled and due. Readiness examines metadata without a test restore. For connectivity, confirm the relevant Docker/VM service is enabled, rerun health, and compare the native host page. Disabled services and insufficient evidence are informational. Export a sanitized bundle for persistent failures.
+
 ## Runtime banner on Docker or VMs
 
 Copy the banner diagnostics before refreshing. Compare Docker Host list or the native VM page to confirm Unraid inventory exists. A runtime error does not necessarily mean saved folders are gone.

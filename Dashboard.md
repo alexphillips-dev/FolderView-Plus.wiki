@@ -14,7 +14,9 @@ The Dashboard renders Docker and VM folders as cards using the same saved folder
 
 Choose layouts independently for Docker and VM widgets. Expansion state is remembered across normal refreshes and tab changes where supported.
 
-Fullwidth, Accordion, Inset, and Embossed cards fill their available widget width, including nested cards. Compact Matrix fills each grid slot instead of stretching every card across the widget. Classic and Legacy retain native tile presentation. Judge card width against the Docker/VM widget, not the entire Dashboard page.
+Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanded folders occupy a full row with responsive member columns. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
+
+Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Started Only** reclaims hidden space in Compact Matrix and adjusts as runtime status changes. Hard-refresh after updating to load the new layouts.
 
 > **Screenshot placeholder — Dashboard layout comparison**
 >

@@ -2,7 +2,7 @@
 
 FolderView Plus provides Docker/VM snapshots, portable environment exports, import previews, comparisons, restore, undo, and migration tools. These tools have different scopes. Use the matrix below before assuming one file protects everything.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced-recovery.png" alt="Recovery workspace"></p>
+> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.10.01.09. The older Recovery screenshot is retained only as a historical asset.
 
 ## Choose the right protection
 
@@ -18,7 +18,7 @@ An environment export is a portable configuration export, not a byte-for-byte ba
 
 ## Create and manage snapshots
 
-Open `Advanced -> Recovery`, choose Docker or VM, and use **Create backup**. Snapshot history supports:
+Open `Advanced -> Recovery`, choose Docker or VM, and use **Create Backup Now**. Readiness and policy are shown above a history table separating date, reason, folder count, and filename. Select a row for restore/download/delete, or show all history. Snapshot history supports:
 
 - Restore a selected snapshot.
 - Restore Latest.
@@ -37,10 +37,13 @@ Schedules are stored separately for Docker and VMs.
 
 | Setting | Default | Allowed range |
 | --- | ---: | ---: |
-| Interval | 24 hours | 1–168 hours |
+| Enabled | Yes for a new setup | On/off |
+| Interval | 1 hour for a new setup | 1–168 hours |
 | Retention | 25 snapshots | 1–200 snapshots |
 
 The installer registers a cron poll that runs every five minutes. That poll does not create a snapshot every five minutes; it checks whether the selected type's configured interval is due. **Run scheduler now** invokes the same due-check immediately. Retention is applied per type after a new snapshot is written.
+
+Existing saved schedules retain their enabled state and interval. Change or disable scheduling deliberately in Recovery. Switching Docker/VM loads that source's values. Scheduling runs independently of opening Settings or reading folders.
 
 ## Safety snapshots, checkpoints, and undo
 
@@ -52,9 +55,19 @@ Supported imports, restores, bulk assignments, template applications, repairs, d
 
 Undo is not unlimited history. If retention pruning or manual deletion removed the required snapshot—or the entire plugin directory was lost—use an external export or full directory copy.
 
+Routine folder moves, reorders, preference changes, and pins do not create a separate snapshot. Tree move/reorder **Undo/Redo** uses the current browser session's history. **Undo latest change** beside Recovery's restore controls uses an eligible safety snapshot and is a separate recovery mechanism. Review server-recorded changes in [Logs](Activity-Diagnostics-and-Support#logs).
+
 ## Compare before restoring
 
-Select current state and a snapshot, or two snapshots, to review folder and preference differences. The comparison identifies creates, updates, deletes, and changed fields without writing anything. A restore creates a fresh safety backup first when the current folder map is non-empty.
+Choose **Compare Snapshots** to open a dialog for the current Docker/VM source. Select **From snapshot**, then **Compare with** another snapshot or **Current live folders**. Enable **Include preference changes** when preferences matter, then compare.
+
+Results describe changes from the first source to the second: **Added**, **Changed**, **Removed**, and **Unchanged**, with source cards and folder totals. Folder and preference differences have separate sections. Expand **View changed values** for before/after values. **Compare again** reopens the chooser with the same selections. No-difference messages mean those sources match, not that a restore occurred.
+
+Comparison never writes configuration. Escape, Cancel, or Close dismisses the dialog; delayed responses from cancelled comparisons are ignored. Titles and footer actions remain reachable while long results scroll, including mobile and RTL layouts.
+
+Restore selects the intended snapshot before making a fresh safety backup, waits for pending preference saves, and restores preferences alongside folders when present. Old folder-only snapshots keep current preferences. Retention after a successful restore preserves the new safety snapshot, even at a limit of one. Failed writes attempt rollback. **Restore Latest Backup** stays unavailable until a restorable non-empty snapshot exists.
+
+> **Screenshot placeholder — snapshot chooser and results:** capture a fictional changed-folder example with source cards, counts, expanded values, and mobile footer controls.
 
 ## Import modes
 
@@ -74,6 +87,8 @@ Changing mode recalculates the preview. **Preview only** performs no write. A li
 
 Environment export moves both folder types and Theme Workspace customization in one JSON file. Preview displays counts, source/current plugin versions, active managed-theme information, and warnings before import. It intentionally does not package arbitrary persistent files.
 
+Downloads hand the file to the browser. Check the browser downloads list and inspect the saved JSON before relying on it. A calm download-started notice is dismissible and provides **File missing? Get help**; it does not certify a completed save. Downloading a snapshot does not restore or delete it.
+
 If you depend on uploaded icons or saved folder templates, copy these with the full plugin directory:
 
 - Custom icons: `/boot/config/plugins/folderview.plus/images/custom`
@@ -84,7 +99,7 @@ If you depend on uploaded icons or saved folder templates, copy these with the f
 
 FolderView Plus accepts eligible data from `folder.view`, `folder.view2`, and `folder.view3`, including legacy labels, nested identities, regex values, and supported custom override roots. Simple type imports use the normal import preview and mode choices.
 
-For a complete installed FolderView3 conversion—including defaults, start order, and appearance—use the dedicated [FolderView3 Migration](FolderView3-Migration) workflow.
+For complete installed FolderView3 conversion, read [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). Recovery no longer exposes the older dedicated full-environment preview; use supported per-type imports and preserve/review start order and appearance separately.
 
 Recommended general migration:
 

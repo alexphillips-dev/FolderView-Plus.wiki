@@ -2,6 +2,12 @@
 
 FolderView Plus can convert a complete FolderView3 configuration through a read-only preview followed by one reviewed transaction. This workflow is broader than importing a Docker or VM folder file because it can include both types, rules, defaults, start order, and appearance.
 
+## Current release paths and limitation
+
+Stable **2026.10.01.09** no longer exposes **Detect installed FolderView3** or **Preview FolderView3 export** in the redesigned Recovery tab. Use Basic's matching Docker/VM **Import** or the [Setup Assistant](Setup-Assistant#imports) for per-type folder exports. These do not promise the full coordinated start-order/appearance conversion described below. Preserve the entire legacy configuration directory and review those settings separately. Ask for maintainer guidance when you need a full-environment conversion; do not downgrade or call endpoints manually to bypass preview and transaction safeguards.
+
+**Historical reference:** the remaining dedicated-preview instructions describe earlier releases that exposed those controls. They are retained for interpreting old migration reports, not as current click instructions.
+
 ## Before you begin
 
 1. Copy the entire FolderView3 configuration directory off-server.

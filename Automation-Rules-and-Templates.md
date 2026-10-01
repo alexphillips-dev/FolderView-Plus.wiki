@@ -15,11 +15,14 @@ These systems are not interchangeable. Saved folder templates and browser preset
 
 ## Bulk assignment
 
-`Advanced -> Automation` builds a one-time Docker or VM assignment plan.
+`Advanced -> Bulk assignment` builds a one-time Docker or VM move plan in a compact workspace.
 
-1. Select type, members, and destination folders.
-2. Review the staged plan and conflicts.
-3. Apply only after the complete preview is correct.
+1. Select **Docker** or **VM**, then choose the destination folder in the sidebar.
+2. Search by name, filter by current folder/status, and sort the member table. Both search fields stay synchronized. **Select all**, **Clear**, and **Invert** affect displayed rows.
+3. Review selected and planned counts in the footer. Hidden selections remain selected and are counted; clear filters to see them. Members already in the destination do not add a move. **Unknown** means no runtime inventory entry is available for that saved member.
+4. Expand **Review planned changes** when needed, then choose **Move containers** or **Move VMs** and confirm.
+
+Destination and selection are retained independently for Docker and VMs during this page visit. Confirmation and saving lock the controls to prevent a changed target or duplicate submission. On phones, destination/filters sit above the table and the move button spans the footer.
 
 The full batch is validated before commit. An invalid target blocks the operation instead of intentionally leaving a partial layout. Supported live changes create a safety backup, and failed items remain visible for review or retry.
 
@@ -97,6 +100,10 @@ Balanced, Minimal, Power, and Media Stack are Setup Assistant quick presets. Use
 ## Operations workspace
 
 `Advanced -> Operations` combines deliberate folder runtime actions with saved folder templates. Runtime eligibility remains authoritative: a template can describe an action, but current host state decides whether it can run.
+
+Choose a source, folder, and action in the folder-action card, then **Preview**. **Apply action** is visible but requires a current preview with eligible items. Changing the folder/action or an updated action plan requires another preview. The separate template card supports name search, a visible save-from-folder form, and automatic selection of a newly saved template.
+
+> **Screenshot placeholder — current Operations:** capture the folder-action preview and searchable template library with fictional data in stable 2026.10.01.09.
 
 ## Safe automation checklist
 

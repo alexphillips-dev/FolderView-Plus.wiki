@@ -7,11 +7,13 @@ Open `Settings -> FolderView Plus`. Settings search matches visible labels and c
 | Mode | Purpose |
 | --- | --- |
 | Basic | Everyday Docker/VM folder lists, search, filters, sorting, add, import, export, clear, folder defaults, view/display preferences, and Setup Assistant. |
-| Advanced | Automation, Rules, Recovery, Operations, Start Order, Appearance, and Diagnostics. |
+| Advanced | Workflows: Operations, Bulk assignment, Rules, Docker start order. Appearance: Appearance. Support: Recovery, Diagnostics, Logs. |
 
 Preferences save automatically. Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced.png" alt="FolderView Plus Advanced settings"></p>
+On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
+
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.01.09 with fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 
@@ -30,7 +32,9 @@ Each type has its own folder map and preferences.
 - **Hierarchy controls:** Tree scan, Tree repair, and inline tree undo/redo.
 - **Folder defaults:** Edit folder defaults opens the saved Docker/VM starting profile directly. Save as defaults changes future folders; Apply to all explicitly updates existing folders; Clear removes the saved starting profile.
 
-The **Activity** surface records recent operations. **What Changed** displays categorized notes for the installed version and can be dismissed without changing settings or update state.
+Each Basic source has a responsive toolbar with search, sort, Add Folder Group, Export all, Import, Restore, and Clear. Folder names include direct-member and immediate-child counts. The former Path bar and redundant Filters button are removed; **Filters and view settings** remains available from its heading.
+
+**Advanced -> Logs** records recent operations. **What Changed** displays categorized notes for the installed version and can be dismissed without changing settings or update state.
 
 ## Shared view settings
 
@@ -65,6 +69,8 @@ Docker and VM widgets support Classic, Legacy, Full Width, Accordion, Inset, Com
 - Docker offers strict, balanced, and lenient scoring presets, stopped thresholds, update handling, and all-stopped handling.
 - VM health uses warning/critical vCPU and memory thresholds. Defaults are 16/32 vCPU and 32/64 GiB.
 
+The centered Docker **Alerts** group shows the update button only when the folder has available updates. **Health details** opens readable member/update/score cards with an inline score such as 85/100, policy thresholds, and reasons. Status color supplements the written health label. The footer includes the matching health filter and Close; long details scroll inside the dialog.
+
 ## Privacy settings
 
 Docker can mask names/icons, LAN IPs, ports, volume paths, image registries, public IPs, network interfaces, and external URLs. VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network interfaces, and external URLs. See [Privacy](Privacy).
@@ -77,19 +83,20 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 
 | Workspace | Contains |
 | --- | --- |
-| Automation | Docker and VM bulk assignment plans and previews. |
+| Bulk assignment | Docker/VM destination, member table, folder/status filters, move preview, confirmation, and retry/undo. |
 | Rules | Ordered auto-assignment rules, simulator, conflicts, and troubleshooting. |
-| Recovery | Manual/scheduled snapshots, compare, restore, download/delete, environment import/export, FolderView3 migration preview, undo, and recent changes. |
+| Recovery | Readiness summary, manual/scheduled snapshots, chooser-based compare, restore, download/delete, environment import/export, and Undo latest change. Server-recorded events appear in Logs; dedicated legacy migration is documented separately. |
 | Operations | Folder runtime actions and reusable templates. |
-| Start Order | Docker autostart order from folders or custom batches. |
+| Docker start order | Docker autostart order from folders or custom batches. |
 | Appearance | Named profiles with Global/Docker/VM/Dashboard scopes, managed themes, token editing, imports/updates, preview, and custom CSS. |
 | Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
+| Logs | Up to 100 browser-local actions and selected server-recorded events for 30 days, with clear and refresh controls. |
 
 Appearance also provides color preset previews, **Undo preset preview**, and **Save as new profile**. Preview changes are not persisted until saved. See [Appearance profiles](Appearance-Icons-and-Themes#appearance-profiles).
 
 ## Recovery schedule reference
 
-Docker and VM schedules default to every 24 hours with retention of 25 snapshots. Interval accepts 1–168 hours and retention accepts 1–200. The five-minute cron poll only checks whether a type is due. **Run scheduler now** runs that due-check; it does not override the configured interval.
+New Docker and VM schedules are enabled every hour with retention of 25 snapshots. Existing saved schedules keep their enabled state and interval. Interval accepts 1–168 hours and retention accepts 1–200. The five-minute cron poll only checks whether a type is due. **Run scheduler now** runs that due-check; it does not override the configured interval. Routine moves, reorders, preference changes, and pins do not create one snapshot per action.
 
 Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 
@@ -97,7 +104,7 @@ Restore Latest skips zero-folder snapshots. Direct restore remains available whe
 
 1. Wait for the operation or progress surface to finish.
 2. Reload Settings and confirm the normalized value.
-3. Check Activity Center for a failure.
+3. Check Advanced Logs for a failure.
 4. Look for a stale-page or conflict banner.
 5. Run Diagnostics before retrying destructive operations.
 
