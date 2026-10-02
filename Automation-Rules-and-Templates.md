@@ -103,7 +103,7 @@ Balanced, Minimal, Power, and Media Stack are Setup Assistant quick presets. Use
 
 Choose a source, folder, and action in the folder-action card, then **Preview**. **Apply action** is visible but requires a current preview with eligible items. Changing the folder/action or an updated action plan requires another preview. The separate template card supports name search, a visible save-from-folder form, and automatic selection of a newly saved template.
 
-> **Screenshot placeholder — current Operations:** capture the folder-action preview and searchable template library with fictional data in stable 2026.10.01.11.
+> **Screenshot placeholder — current Operations:** capture the folder-action preview and searchable template library with fictional data in stable 2026.10.02.01.
 
 ## Safe automation checklist
 
