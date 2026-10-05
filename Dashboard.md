@@ -14,13 +14,13 @@ The Dashboard renders Docker and VM folders as cards using the same saved folder
 
 Choose layouts independently for Docker and VM widgets. Expansion state is remembered across normal refreshes and tab changes where supported.
 
-Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanded folders occupy a full row with responsive member columns. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
+Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanding a folder keeps its header in the original row and column; only the member preview spans the full width below that header row. Multiple expanded previews remain separate, and columns adapt when the widget resizes. Classic, Fullwidth, and Inset use matching vertical spacing for collapsed folder headers and ordinary container/VM tiles, including compact density. Embossed keeps its distinctive styling. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
 
 Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Started Only** reclaims hidden space in Compact Matrix and adjusts as runtime status changes. Hard-refresh after updating to load the new layouts.
 
 > **Screenshot placeholder — Dashboard layout comparison**
 >
-> Capture Classic, Accordion, and Compact Matrix with identical fictional folders at desktop width. Enable Privacy and exclude server-identifying widgets.
+> Capture Classic with a second-column folder expanded and its header still in the same row, then Accordion and Compact Matrix with identical fictional folders. Enable Privacy and exclude server-identifying widgets.
 
 ## Folder-card controls
 
@@ -28,7 +28,9 @@ Dashboard preferences can show an expand toggle, dim collapsed cards, show folde
 
 The quick-action rail can provide layout cycling, expand/collapse all, running-only filtering, health emphasis, compact density, reset view, and a Settings shortcut. Available controls depend on the widget and current state.
 
-Open the widget's **View options** and choose **Capture layout diagnostics** while a clipping, overflow, or missing-card problem is visible. The capture records bounded aggregate geometry and state for the current widget/viewport; it does not store folder names, IDs, URLs, selectors, CSS, or raw DOM.
+Open the widget's **View options** and choose **Capture layout diagnostics** while a clipping, overflow, spacing, or expansion problem is visible. The menu closes and the affected widget displays **Layout diagnostics captured** with support-bundle export guidance. The control gives pressed feedback; keyboard activation returns focus to View options. Dismissing the notice keeps the saved capture. If browser storage blocks saving, a warning asks you to allow storage for the Unraid site and retry.
+
+The capture records bounded aggregate geometry and state for the current widget/viewport, including header/native-tile heights, row spacing, expanded-preview sizes, and before/after movement. Resize or layout changes invalidate the movement comparison rather than producing a false expansion warning. Captures do not store folder names, IDs, URLs, selectors, CSS, or raw DOM. Capture again after changing viewport, layout, or plugin version; confirm freshness in Settings Diagnostics before exporting.
 
 > **Screenshot placeholder — Dashboard diagnostic capture**
 >

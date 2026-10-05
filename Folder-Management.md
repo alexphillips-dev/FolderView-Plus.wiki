@@ -13,7 +13,7 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the compact Docker folder list, direct-member/child counts, toolbar, centered Alerts, and Edit folder defaults link in stable 2026.10.02.01. The previous image showed a runtime table rather than these Settings controls.
+> Capture the compact Docker folder list, direct-member/child counts, toolbar, centered Alerts, and Edit folder defaults link in stable 2026.10.05.03. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 
@@ -25,6 +25,14 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 - The maximum hierarchy depth is six levels. Shallow, purpose-driven branches are easier to operate.
 
 ## Ordering
+
+### Hide empty folders
+
+In Manage Folders, **Hide Empty Folders** includes effective members in child folders and deeper descendants. A parent with no directly assigned containers or VMs remains visible whenever a descendant contains members, including regex or rule matches. An entirely empty branch remains hidden. While runtime membership is still loading, Settings preserves the configured rows rather than temporarily hiding a valid branch. The setting changes visibility without removing folders or assignments.
+
+If a populated parent disappears, update to stable **2026.10.05.03** or newer and hard-refresh. Toggle Hide Empty Folders off/on, then refresh Manage Folders and verify the parent/child arrangement. See [Troubleshooting](Troubleshooting#populated-parent-disappears-with-hide-empty-folders).
+
+### Sort and move folders
 
 Manual order uses the six-dot handles and one-step arrow controls. Name/timestamp modes calculate order automatically. Pinned folders are resolved before the selected sort mode. Switch to manual before expecting a drag or arrow operation to define the full order.
 

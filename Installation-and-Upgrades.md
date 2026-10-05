@@ -34,7 +34,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Stable **2026.10.02.01** consolidates changes since **2026.09.17.03**. After updating, hard-refresh Settings, Docker, VMs, Dashboard, and the folder editor so scripts, styles, and all locale catalogs load together. Verify the compact Settings workflows, snapshot comparison, Dashboard nesting, downloaded backups, and saved schedule. Existing schedules are preserved; only new/missing schedule settings use the hourly enabled default. Normal updates preserve configuration; no configuration reset is required.
+Stable **2026.10.05.03** includes the security, nested-folder visibility, Dashboard spacing/expansion, and diagnostic improvements since **2026.10.02.01**. After updating, hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. Check a parent with populated descendants while Hide Empty Folders is enabled, expand a folder in the second or third Dashboard column, and try Capture layout diagnostics. Normal updates preserve configuration, preferences, and backup schedules; no configuration reset is required. If returning from dev, reinstall the stable main manifest and verify its update URL after the newer stable version installs.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.

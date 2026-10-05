@@ -189,9 +189,21 @@ Edit the folder and open **WebUI Profiles** to inspect unavailable selections. I
 
 ## Dashboard cards or names are clipped
 
-Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics before navigating to Settings Diagnostics. Add a Privacy-reviewed screenshot if it materially shows the issue.
+Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics. The menu closes and the widget confirms a saved capture; a storage warning requires allowing browser storage and retrying. Navigate to Settings Diagnostics, confirm freshness, and export a sanitized bundle with a Privacy-reviewed screenshot. Dismissing the notice does not delete the capture.
 
 Fullwidth, Accordion, Inset, and Embossed cards should fill the widget's available width; Compact Matrix cards should fill their grid slot. Classic and Legacy retain native tile styling. Space outside the Docker/VM widget belongs to Unraid's Dashboard layout and is not evidence of a narrow folder card.
+
+## Populated parent disappears with Hide Empty Folders
+
+Stable **2026.10.05.03** fixes Manage Folders treating a parent with no direct members as empty even when its descendants contain containers or VMs. Update from main, confirm the installed version, hard-refresh, and repeat the original hierarchy with Hide Empty Folders enabled. Populated ancestors should remain visible and entirely empty branches should remain hidden. Toggle the setting and reload to verify persistence; do not recreate folders or reset configuration. If it persists, include the selected filters, screenshot, plugin/browser versions, and a fresh sanitized bundle.
+
+## Dashboard folder drops to a new row when expanded
+
+In Classic, Fullwidth, Inset, and Embossed, an expanded folder header should remain in its original row/column while its member preview opens across the width below that row. Classic, Fullwidth, and Inset should also have matching collapsed folder/native-tile spacing. Update, hard-refresh, and expand a folder in the second or third column. If it still moves, capture layout diagnostics on the affected Dashboard after reproducing it, before navigating away. Include a screenshot and describe layout, density, widget width, and whether a resize changes the result.
+
+## Settings, Bulk assignment, or comparison layout looks wrong
+
+Reproduce in the affected browser, then export a fresh sanitized bundle from Advanced -> Diagnostics. Recent UI evidence records visibility/filter counts, selected and planned-change counts, and snapshot comparison state/geometry without raw names or selections. Histories retain at most three records per feature/type for 30 minutes. Report the workflow, browser's full version, theme, filters, and whether navigation/refresh changes it; a screenshot is still needed to show appearance. See [Logs, Diagnostics, and Support](Activity-Diagnostics-and-Support#recent-ui-evidence).
 
 ## Hierarchy scan reports problems
 

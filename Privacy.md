@@ -49,6 +49,10 @@ Docker API diagnostics follow the same boundary. A sanitized bundle may include 
 
 Docker preview-context diagnostics retain only bounded row-mode/position counters, handler-integrity and dispatch outcomes, activation category, input method, timestamp, and allowlisted failure reasons. They do not retain folder or container names/IDs, DOM selectors, URLs, or click coordinates.
 
+Recent Settings, Bulk assignment, and snapshot-comparison UI histories contain only allowlisted counts, fixed state labels, and measurements. Each feature and Docker/VM type keeps at most three recent records for 30 minutes; expired records are excluded and records from another plugin version are marked. Dashboard geometry adds row/header/preview measurements and valid before/after movement comparisons. These new UI records exclude names, identifiers, snapshot filenames, search text, paths, URLs, and raw user-agent strings in both sanitized and full exports.
+
+Browser metadata includes a normalized browser family and reported numeric version, rather than the raw user-agent string. A beta/build label may be more detailed than the exported numeric version. Restricted storage can prevent evidence from surviving navigation; it does not block normal operations. Dashboard capture reports a save warning when storage is unavailable, and dismissing a successful capture notice does not delete its evidence.
+
 Review the preview before export. Sanitization is allowlist-based, but no automated process can understand every value a user may consider sensitive.
 
 ## Full support exports

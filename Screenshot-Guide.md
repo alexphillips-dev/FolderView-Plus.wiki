@@ -22,9 +22,9 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | Priority | Page | Needed capture |
 | --- | --- | --- |
 | High | Installation and Upgrades | Successful final installation report. |
-| High | Dashboard | Classic, Accordion, and Compact Matrix comparison. |
+| High | Dashboard | Classic with a second/third-column folder expanded while its header remains in the row, then Accordion and Compact Matrix comparison. |
 | High | Privacy | Privacy option menu plus masked test row. |
-| High | Activity, Diagnostics, and Support | Healthy Diagnostics summary and sanitized bundle preview. |
+| High | Logs, Diagnostics, and Support | Healthy Diagnostics summary and sanitized bundle preview. |
 | High | Backup, Recovery, and Migration | Import mode and row-diff preview. |
 | Medium | Docker | View menu with FolderView, Host list, and Command. |
 | Medium | Folder Editor | Preview tab with member/child inclusion. |
@@ -41,8 +41,8 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | High | Docker Start Order | Autostart-disabled disclosure. |
 | High | FolderView3 Migration | Migration preview, digest, optional native autostart, and verification. |
 | High | Installation and Upgrades | Folder View 2/3 conflict pause and resolved banner. |
-| High | Activity, Diagnostics, and Support | Recommended repair confirmation and healthy recheck. |
-| High | Dashboard | Capture layout diagnostics control and success state. |
+| High | Logs, Diagnostics, and Support | Recommended repair confirmation and healthy recheck. |
+| High | Dashboard | Capture layout diagnostics control, closed-menu success notice, and storage-unavailable warning on desktop and mobile. |
 | Medium | Docker | Responsive Action Bar filters and Tools menu. |
 | Medium | Docker | Command View branch card and commands. |
 | High | Docker | Custom WebUI profile submenu with ready counts and Manage WebUI profiles. |
@@ -55,7 +55,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 
 ## Replacement procedure
 
-Additional captures for stable 2026.10.02.01 remain explicitly pending: grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, type-specific missing-reference repairs, and current Dashboard layouts. Written task instructions describe the released controls; placeholders identify images still needed.
+Additional captures for stable 2026.10.05.03 remain explicitly pending: Dashboard header-preserving expansion and capture feedback, populated ancestors with Hide Empty Folders, recent diagnostic evidence, grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, and type-specific missing-reference repairs. Written task instructions describe the released controls; placeholders identify images still needed.
 
 1. Capture and privacy-review the image.
 2. Add it under `docs/images/screenshots/` in the source repository through a normal reviewed change.

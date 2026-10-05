@@ -27,12 +27,14 @@ Unraid installation does not require GitHub CLI; it uses manifest checksum verif
 
 Stable 2026.10.02.01 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
 
+Stable **2026.10.05.03** updates the bundled browser-side Moment.js library to **2.31.0**, resolving **CVE-2026-17495** and protecting against prototype locale names. Docker/Dashboard date parsing remains compatible. The filesystem-loading aspect of the advisory applies to server-side use; this plugin loads Moment in the browser. The inventory now identifies the patched runtime and npm package names/scoped identifiers accurately. The already-patched brace-expansion development dependency remains at **5.0.12**.
+
 Repository security checks run without connecting to an Unraid server:
 
 - CodeQL analyzes `dev` and `main` changes and performs a weekly scan.
 - Dependency Review blocks pull requests that introduce high/critical known vulnerabilities or unapproved licenses.
 - OpenSSF Scorecard publishes a supply-chain posture report to GitHub code scanning on every `main` push and on its weekly schedule.
-- OSV Scanner checks the generated CycloneDX inventory every Wednesday, retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
+- OSV Scanner checks the generated CycloneDX inventory every Wednesday, on main pushes that change the inventory or dependency metadata, and on manual dispatch. It retains SARIF evidence, publishes supported findings to code scanning, and fails when it reports a known vulnerability.
 - Review scheduled results directly in GitHub Actions. The separate workflow-health watchdog and its recovery-issue automation are retired; security scans continue.
 - Manually dispatched CodeQL recovery runs validate their requested ref and prerequisites before starting analysis; release alert checks filter for the repository's expected CodeQL tool and exact analyzed commit/ref.
 

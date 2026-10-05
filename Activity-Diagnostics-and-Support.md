@@ -57,6 +57,21 @@ When Docker, VMs, Dashboard, Settings, or the folder editor displays an error ba
 
 Docker/VM Tools and Dashboard View options can also capture page/layout diagnostics. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface retains only a small set of fresh captures and expires old data; it cannot reconstruct a previous viewport after you leave the page.
 
+Dashboard **Capture layout diagnostics** closes View options and shows a dismissible success notice in the affected Docker/VM widget. If a warning says the capture could not be saved, allow browser storage for the Unraid site and retry before navigating away. Capture after reproducing the defect; dismissing the success notice keeps the evidence.
+
+### Recent UI evidence
+
+Reproduce a Settings, Bulk assignment, or snapshot-comparison problem before exporting. Support bundles now include normalized browser family/numeric version plus a short history of counts and geometry:
+
+| Surface | Evidence recorded |
+| --- | --- |
+| Manage Folders | Total/displayed folders, runtime readiness, the first filter hiding each row, retained populated parents, and rendered visibility/clipping. |
+| Dashboard | Header/native-tile heights, row spacing, preview sizes, and valid before/after movement of an expanded header and its row peers. |
+| Bulk assignment | Available/displayed/selected/hidden-selected/planned-change counts, confirmation/application state, and aggregate outcomes. |
+| Snapshot comparison | Snapshot/current-state target kinds, preference inclusion, difference totals, elapsed time, cancellation/discarded responses, and dialog/button measurements. |
+
+New UI histories retain at most three records per feature and Docker/VM type for 30 minutes, exclude expired entries, and mark another plugin version. Storage restrictions may prevent navigation persistence without preventing normal operation. No names, identifiers, filenames, search text, paths, URLs, or raw user-agent strings enter these new records. Include a reviewed screenshot too: aggregate evidence cannot reconstruct the exact appearance.
+
 Docker captures can also report an aggregate API provider mode, supported capability booleans, retry/cooldown state, and whether reconciliation was targeted, full, or structural. This evidence helps distinguish healthy API-first reads from automatic PHP fallback without exposing container names, IDs, response payloads, credentials, or raw server errors.
 
 For a collapsed Docker preview whose Default or Advanced context menu does not open, the sanitized bundle can include `uiTelemetry.dockerDiagnostics.previewContextBridge`. This short-lived record distinguishes Preview Rows `1`, `2`, `3`, `4`, and `Unlimited`, numeric row-position buckets, bridge binding and post-layout handler integrity, mouse or keyboard input, icon/name/status/card activation, native-menu dispatch outcomes, and bounded failure reasons. It persists briefly so you can move from Docker to Settings to export the bundle. It excludes folder and container identities, selectors, URLs, and pointer coordinates. `available: false` means no current preview-context record was available; reproduce once on Docker after updating and hard-refreshing, then export again.

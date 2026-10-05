@@ -47,7 +47,7 @@ The Docker API fixture matrix includes compatible full and targeted reads, an ab
 
 - Cross-browser fixtures run every Monday in Chromium, Firefox, and WebKit.
 - Compatibility review uses the explicit manual tools for public OS, PHP, webGUI, plugin-manager, API, and Community Applications contracts; its former daily workflow is retired.
-- CodeQL and the generated-SBOM OSV scan run weekly. OpenSSF Scorecard runs on every `main` push and weekly so code-scanning posture stays current after maintenance and release changes.
+- CodeQL and the generated-SBOM OSV scan run weekly. OSV also runs when main's inventory or dependency metadata changes and supports manual dispatch. OpenSSF Scorecard runs on every `main` push and weekly so code-scanning posture stays current after maintenance and release changes.
 - The scheduled-workflow watchdog is retired. Review failures or stale runs directly in GitHub Actions; there is no recovery-issue automation.
 - Manual CodeQL dispatch performs a lightweight preflight before the expensive analysis jobs, and the alert guard evaluates only results from the expected CodeQL tool for the analyzed commit/ref.
 

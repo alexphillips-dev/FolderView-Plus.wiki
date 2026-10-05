@@ -13,7 +13,7 @@ Preferences save automatically. Operations that can replace or delete configurat
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.02.01 with fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.05.03 with fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 
@@ -41,7 +41,7 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | Group | Setting | Default / choices | What it changes |
 | --- | --- | --- | --- |
 | Layout | Application/name width | Compact, Standard, Wide | Space reserved for names on runtime pages. |
-| Layout | Hide empty folders | Off | Hides folders with no effective runtime members. |
+| Layout | Hide empty folders | Off | In Manage Folders, hides a folder only when it and every descendant have no effective containers or VMs. Populated child branches keep their ancestors visible. |
 | Status | Calculation | Summary or Dominant | How member state becomes a folder state. |
 | Status | Display detail | Simple, Balanced, Detailed | Amount of status information shown. |
 | Status | Trend and attention accent | On | Adds state-change context and visual attention. |
