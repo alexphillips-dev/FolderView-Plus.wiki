@@ -48,6 +48,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | High | Docker | Custom WebUI profile submenu with ready counts and Manage WebUI profiles. |
 | High | Folder Editor | WebUI Profiles editor with fictional selected and unavailable members. |
 | Medium | Docker | Hide quick action, immediate Undo notice, and hidden-folder recovery controls. |
+| Medium | Docker | Populated ancestors with Hide Empty Folders enabled, plus Move to root before/after without a refresh. |
 | Medium | Folder Management | Tree scan with repairable/advisory findings. |
 | Medium | Folder Editor | Chevron/Status composite showing Started, Paused, Stopped, the Text picker, and **Theme default**, plus light/dark examples demonstrating automatic readable text and one explicit custom override. |
 | Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |
@@ -55,7 +56,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 
 ## Replacement procedure
 
-Additional captures for stable 2026.10.05.03 remain explicitly pending: Dashboard header-preserving expansion and capture feedback, populated ancestors with Hide Empty Folders, recent diagnostic evidence, grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, and type-specific missing-reference repairs. Written task instructions describe the released controls; placeholders identify images still needed.
+Additional captures for stable 2026.10.05.06 remain explicitly pending: immediate Docker folder moves and populated Docker ancestors with Hide Empty Folders, Dashboard header-preserving expansion and capture feedback, recent diagnostic evidence, grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, and type-specific missing-reference repairs. Written task instructions describe the released controls; placeholders identify images still needed.
 
 1. Capture and privacy-review the image.
 2. Add it under `docs/images/screenshots/` in the source repository through a normal reviewed change.

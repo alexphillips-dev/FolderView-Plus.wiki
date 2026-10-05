@@ -30,7 +30,7 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 
 In Manage Folders, **Hide Empty Folders** includes effective members in child folders and deeper descendants. A parent with no directly assigned containers or VMs remains visible whenever a descendant contains members, including regex or rule matches. An entirely empty branch remains hidden. While runtime membership is still loading, Settings preserves the configured rows rather than temporarily hiding a valid branch. The setting changes visibility without removing folders or assignments.
 
-If a populated parent disappears, update to stable **2026.10.05.03** or newer and hard-refresh. Toggle Hide Empty Folders off/on, then refresh Manage Folders and verify the parent/child arrangement. See [Troubleshooting](Troubleshooting#populated-parent-disappears-with-hide-empty-folders).
+The Docker runtime page follows the same populated-ancestor rule in stable **2026.10.05.06** or newer, using containers actually grouped into the branch. If a populated parent disappears, update to that version or newer and hard-refresh. Toggle Hide Empty Folders off/on, refresh folder state, and verify the parent/child arrangement in both Settings and Docker. See [Troubleshooting](Troubleshooting#populated-parent-disappears-with-hide-empty-folders).
 
 ### Sort and move folders
 
@@ -47,6 +47,8 @@ Use highlighted **Before**, **Inside**, and **After** targets to move a branch i
 Routine moves/reorders and pin/preference changes no longer create a backup for every adjustment. Tree **Undo/Redo** is current-session history; Recovery's safety-snapshot undo is separate. Create a manual snapshot before a large reorganization if you need recovery after closing this session.
 
 On the Docker runtime page, saved folder positions can be mixed with standalone containers. Refresh preserves those slots, and folder sorting rearranges folders within them. New folders without a saved slot initially appear at the top. This native-page arrangement is separate from the folder-only Settings list and from FolderView3 migration, which does not import unassigned native-item positions.
+
+The Docker folder menu's **Move to root** action updates the hierarchy immediately and keeps an expanded branch open. The former parent's member totals and preview update at the same time; collapsing it no longer hides the moved root. A failed save restores the previous on-screen hierarchy. See [Docker folder moves](Docker#move-a-folder-to-root).
 
 ## Collapsed previews
 

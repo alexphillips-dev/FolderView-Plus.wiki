@@ -34,7 +34,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Stable **2026.10.05.03** includes the security, nested-folder visibility, Dashboard spacing/expansion, and diagnostic improvements since **2026.10.02.01**. After updating, hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. Check a parent with populated descendants while Hide Empty Folders is enabled, expand a folder in the second or third Dashboard column, and try Capture layout diagnostics. Normal updates preserve configuration, preferences, and backup schedules; no configuration reset is required. If returning from dev, reinstall the stable main manifest and verify its update URL after the newer stable version installs.
+Stable **2026.10.05.06** extends Hide Empty Folders to retain populated ancestors on the Docker page and makes **Move to root** update immediately. After updating, hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. On Docker, check a parent with populated descendants while Hide Empty Folders is enabled, move a nested folder to root, and collapse its former parent. The moved folder should remain visible without a refresh. Normal updates preserve configuration, preferences, and backup schedules; no configuration reset is required. If returning from dev, reinstall the stable main manifest and verify its update URL after the newer stable version installs.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.

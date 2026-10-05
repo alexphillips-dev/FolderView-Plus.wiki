@@ -25,6 +25,16 @@ FolderView leaves native rows available during startup, obtains a coherent inven
 - Direct members and child folders remain distinct.
 - Host list is the fastest comparison when investigating grouping behavior.
 
+### Move a folder to root
+
+Open the nested folder's menu and choose **Move to root**. The folder and its descendants move together; indentation, visibility, previews, and the former parent's totals update immediately. Expanded branches remain open. Collapsing the former parent must not hide the moved root. A rejected save restores the previous on-screen hierarchy and expansion state.
+
+This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upgrading, then repeat the move without refreshing the page to verify it. Moving folders changes organization only; it does not stop or relocate containers or application data.
+
+> **Screenshot placeholder — immediate Docker folder move**
+>
+> Capture a populated nested branch before and after Move to root, including the former parent's updated preview. Use fictional workloads and enable Privacy.
+
 ## API-first runtime state
 
 On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL API for Docker runtime-state reads. This requires no FolderView Plus setting, API key, remote connection, or GitHub secret. Capability detection happens locally each time the runtime is prepared.
@@ -92,6 +102,8 @@ The responsive Action Bar provides:
 - Show/hide empty folders, clear folder focus, refresh folder state, Bulk Assignment, Rules, Reset view, and Capture page diagnostics under Tools.
 
 Unassigned/update/health filters are temporary and do not rewrite saved folder order or visibility. **Show/Hide empty folders** changes the persisted `hideEmptyFolders` preference. Reset view clears the temporary filter/focus state and returns all eligible rows.
+
+With **Hide Empty Folders** enabled, a parent remains visible when a child or deeper descendant contains an effectively grouped container, including regex matches. Entirely empty branches remain hidden. Toggles, folder-state refreshes, page reloads, and folder moves preserve that rule; a parent that loses its last populated child becomes hidden. Temporary filters and explicitly hidden folders still apply separately.
 
 > **Screenshot placeholder — Docker Action Bar**
 >

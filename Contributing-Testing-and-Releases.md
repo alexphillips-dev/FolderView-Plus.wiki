@@ -11,7 +11,7 @@ Development happens on `dev`; `main` is the stable release branch. Normal pull r
 
 ## Local setup
 
-Required baseline tools include Node.js 20+, PHP, Bash, and shellcheck. Clone/fork the repository, create a branch from `dev`, install dependencies as documented, and enable repository hooks:
+Release and validation tooling uses Node.js **24 LTS**, PHP, Bash, and shellcheck. Clone/fork the repository, create a branch from `dev`, install dependencies as documented, and enable repository hooks:
 
 ```bash
 bash scripts/install_git_hooks.sh
@@ -79,9 +79,13 @@ Runtime changes require curated release notes, relevant full validation, a dev p
 
 Stable releases are prepared from `main` and publish package/checksum assets, attestations, and SBOM evidence. See [Security and Package Trust](Security-and-Package-Trust).
 
-Stable preparation inventories the full difference from the previous stable release, writes curated notes for the final behavior, audits the Wiki, and runs `bash scripts/simulate_main_release.sh` before promotion. From clean current `main`, `bash scripts/release_prepare.sh --push-main` controls package creation, validation, commit, and publication. Verify the remote raw package, monitor required main-triggered workflows and the GitHub release to completion, and synchronize `dev` afterward. Documentation-only changes do not require a plugin package.
+Stable preparation inventories the full difference from the previous stable release, writes curated notes for the final behavior, and audits the Wiki. Run `bash scripts/simulate_main_release.sh` when packaging, installation, versioning, or release tooling changes; the isolated rehearsal checks packaging rather than repeating the full functional suite. From clean current `main`, `bash scripts/release_prepare.sh --push-main` builds and commits the final package, qualifies that exact candidate, and performs the guarded main push only after required checks pass.
 
-An explicitly authorized release exception may temporarily set the repository variables `FVPLUS_SKIP_THEME_MATRIX` or `FVPLUS_SKIP_DOCKER_BENCHMARK` to `1`. The theme job is reported as skipped; the Docker exception omits Docker startup measurements while retaining Settings startup checks. Other checks remain required. Delete the variables after the release to restore the defaults; skipped checks are not passing results.
+The release profile runs the full Chromium, Firefox, and WebKit fixtures once in parallel, plus focused light/dark desktop/mobile layout checks. CodeQL and OSV start alongside functional validation. Candidate dependency review retains high/critical vulnerability and approved-license checks. Main CI and the publisher reuse evidence only when the commit, tree, archive, dependencies, validation inputs, comparison baseline, trusted run, and original validation age match. Evidence expires after 24 hours; missing, changed, failed, cancelled, or expired evidence requires fresh qualification.
+
+The exhaustive theme matrix runs on schedule or with the explicit exhaustive profile. Performance-sensitive changes run component benchmarks and the affected Settings/Docker production startup surfaces; an explicit benchmark request retains full coverage. Browser smoke is an optional local subset, not another required release suite. Do not treat skipped checks as passes or relax budgets to make qualification pass.
+
+Verify the remote raw package and monitor every main-triggered workflow and GitHub release to completion. Then run `bash scripts/release_sync.sh --push-dev` from current main and return to a clean, aligned dev checkout. The Back-Merge workflow provides a read-only plan; it creates no remote branch or PR. The only remote branches are `main`, `dev`, and `metrics`. Temporary qualification tags are removed after successful publication; failed candidates remain available for diagnosis. Documentation-only changes do not require a plugin package. See the [stable release workflow](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/release-workflow.md) for retries and recovery.
 
 ## Documentation changes
 

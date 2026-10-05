@@ -71,6 +71,8 @@ The repository treats upstream compatibility and supply-chain health as reviewed
 
 All tracked automated validation uses isolated fixtures, public upstream inputs, or disposable runner profiles. Live Unraid systems and their credentials are outside repository automation.
 
+Stable qualification uses Node 24 LTS and an exact-commit temporary tag rather than a release branch. Functional browser engines and security scans run in parallel; trusted evidence binds the candidate tree, archive, lockfile, validation inputs, and comparison baseline. Main publication reuses that evidence only while it remains valid. Main OSV can reuse a fresh, clean candidate report bound to the committed inventory and scanner inputs, uploads the results to main code scanning, and scans fresh if validation fails. Scheduled/manual OSV always scans fresh. See [Contributing, Testing, and Releases](Contributing-Testing-and-Releases).
+
 ## Durable configuration
 
 Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions; last-good mirrors support recovery from malformed current JSON. Batch operations validate the plan before a single guarded commit.

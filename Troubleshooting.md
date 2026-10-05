@@ -195,7 +195,11 @@ Fullwidth, Accordion, Inset, and Embossed cards should fill the widget's availab
 
 ## Populated parent disappears with Hide Empty Folders
 
-Stable **2026.10.05.03** fixes Manage Folders treating a parent with no direct members as empty even when its descendants contain containers or VMs. Update from main, confirm the installed version, hard-refresh, and repeat the original hierarchy with Hide Empty Folders enabled. Populated ancestors should remain visible and entirely empty branches should remain hidden. Toggle the setting and reload to verify persistence; do not recreate folders or reset configuration. If it persists, include the selected filters, screenshot, plugin/browser versions, and a fresh sanitized bundle.
+Stable **2026.10.05.03** corrected this behavior in Settings Manage Folders; stable **2026.10.05.06** also corrects Docker runtime grouping, including deeper descendants and regex matches. Update from main, confirm **2026.10.05.06** or newer, hard-refresh, and repeat the original hierarchy with Hide Empty Folders enabled. Populated ancestors should remain visible and entirely empty branches should remain hidden. Toggle the setting, refresh folder state, and reload to verify persistence; do not recreate folders or reset configuration. If it persists, capture Docker page diagnostics before refreshing and include the selected filters, screenshot, plugin/browser versions, and a fresh sanitized bundle.
+
+## Move to root saves but the Docker view does not update
+
+Stable **2026.10.05.06** corrects stale Docker hierarchy rendering after **Move to root**. Update from main, confirm the installed version, and hard-refresh. Expand a nested branch, choose Move to root, then collapse its former parent. The moved folder should appear at root immediately and remain visible; its descendants and expanded state should stay with it. Repeat with Hide Empty Folders enabled and disabled, then navigate away and return to verify persistence. If it still needs a refresh, capture Docker page diagnostics before refreshing and attach a fresh sanitized bundle plus a privacy-reviewed screenshot. No folder recreation or configuration reset is required.
 
 ## Dashboard folder drops to a new row when expanded
 
