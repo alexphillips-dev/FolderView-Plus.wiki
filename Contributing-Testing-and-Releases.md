@@ -81,7 +81,7 @@ Stable releases are prepared from `main` and publish package/checksum assets, at
 
 Stable preparation inventories the full difference from the previous stable release, writes curated notes for the final behavior, audits the Wiki, and runs `bash scripts/simulate_main_release.sh` before promotion. From clean current `main`, `bash scripts/release_prepare.sh --push-main` controls package creation, validation, commit, and publication. Verify the remote raw package, monitor required main-triggered workflows and the GitHub release to completion, and synchronize `dev` afterward. Documentation-only changes do not require a plugin package.
 
-An explicitly authorized release exception may temporarily set the repository variable `FVPLUS_SKIP_THEME_MATRIX` to `1`. CI reports the theme job as skipped, and release/back-merge validation omits only that lane. Other checks remain required. Delete the variable after the release to restore the default full matrix; a skipped matrix is not a passing result.
+An explicitly authorized release exception may temporarily set the repository variables `FVPLUS_SKIP_THEME_MATRIX` or `FVPLUS_SKIP_DOCKER_BENCHMARK` to `1`. The theme job is reported as skipped; the Docker exception omits Docker startup measurements while retaining Settings startup checks. Other checks remain required. Delete the variables after the release to restore the defaults; skipped checks are not passing results.
 
 ## Documentation changes
 
