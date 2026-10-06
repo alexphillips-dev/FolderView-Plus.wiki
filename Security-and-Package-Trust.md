@@ -25,6 +25,8 @@ Unraid installation does not require GitHub CLI; it uses manifest checksum verif
 
 Stable publication requires successful exact-candidate functional, vulnerability, license, CodeQL, and OSV checks. Reused validation is bound to the source tree, package digest, dependency and validation inputs, comparison baseline, trusted repository/run, and original validation age, with a 24-hour maximum. Main publication refreshes CodeQL and OSV code-scanning results; OSV reuses a clean candidate report only when its inventory, scanner inputs, report digest, run, and freshness match, otherwise it scans again. Scheduled/manual OSV always scans fresh. Evidence reuse does not waive security checks or renew an old validation timestamp.
 
+The main-to-dev planning workflow has read-only permissions and checks out trusted main. It accepts only successful same-repository main push or manual publication events and rejects a stale triggering commit before running repository scripts; event-provided commits are never used as checkout targets.
+
 ## Continuous security monitoring
 
 Stable 2026.10.02.01 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.

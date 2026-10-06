@@ -81,11 +81,15 @@ Stable releases are prepared from `main` and publish package/checksum assets, at
 
 Stable preparation inventories the full difference from the previous stable release, writes curated notes for the final behavior, and audits the Wiki. Run `bash scripts/simulate_main_release.sh` when packaging, installation, versioning, or release tooling changes; the isolated rehearsal checks packaging rather than repeating the full functional suite. From clean current `main`, `bash scripts/release_prepare.sh --push-main` builds and commits the final package, qualifies that exact candidate, and performs the guarded main push only after required checks pass.
 
+For a reviewed workflow, script, test, or documentation correction that changes no installed plugin files or package metadata, `bash scripts/release_prepare.sh --workflow-only --push-main` keeps the stable version and archive unchanged. It rejects runtime/package/SBOM changes and retains exact-candidate qualification and main push guards. Implement and validate the correction on dev before applying it to main.
+
 The release profile runs the full Chromium, Firefox, and WebKit fixtures once in parallel, plus focused light/dark desktop/mobile layout checks. CodeQL and OSV start alongside functional validation. Candidate dependency review retains high/critical vulnerability and approved-license checks. Main CI and the publisher reuse evidence only when the commit, tree, archive, dependencies, validation inputs, comparison baseline, trusted run, and original validation age match. Evidence expires after 24 hours; missing, changed, failed, cancelled, or expired evidence requires fresh qualification.
 
 The exhaustive theme matrix runs on schedule or with the explicit exhaustive profile. Performance-sensitive changes run component benchmarks and the affected Settings/Docker production startup surfaces; an explicit benchmark request retains full coverage. Browser smoke is an optional local subset, not another required release suite. Do not treat skipped checks as passes or relax budgets to make qualification pass.
 
 Verify the remote raw package and monitor every main-triggered workflow and GitHub release to completion. Then run `bash scripts/release_sync.sh --push-dev` from current main and return to a clean, aligned dev checkout. The Back-Merge workflow provides a read-only plan; it creates no remote branch or PR. The only remote branches are `main`, `dev`, and `metrics`. Temporary qualification tags are removed after successful publication; failed candidates remain available for diagnosis. Documentation-only changes do not require a plugin package. See the [stable release workflow](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/release-workflow.md) for retries and recovery.
+
+The planner checks out trusted main, accepts successful same-repository main push or manual publication events, and verifies the triggering commit before executing repository scripts. Fork, pull-request, failed, and stale publication events cannot select code for execution.
 
 ## Documentation changes
 
