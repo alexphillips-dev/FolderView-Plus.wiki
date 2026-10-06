@@ -70,7 +70,7 @@ Settings stays available during the pause. See [FolderView3 Migration](FolderVie
 
 - Run `Plugins -> Check for Updates`.
 - Confirm the installed manifest tracks `main` or `dev` as intended.
-- Unraid will not reinstall an identical version.
+- Without Force Install, Unraid refuses the same or an older plugin version. A refusal leaves the installed update channel unchanged, even if the popup says Finished. For an intentional channel switch or reinstall, follow [Install a same or older version](Installation-and-Upgrades#install-a-same-or-older-version), including external backups and version/URL verification.
 - Hard-refresh after a successful update.
 - Do not manually edit the installed version file.
 - Use the in-plugin update check to confirm remote version, manifest URL, and request result.

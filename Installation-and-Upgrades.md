@@ -4,17 +4,29 @@ FolderView Plus supports Unraid 7.0.0 or newer. Use the stable branch for normal
 
 ## Install the stable release
 
-Open `Plugins -> Install Plugin` and enter:
+Open `Plugins -> Install Plugin` and paste only this URL:
+
+```text
+https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/main/folderview.plus.plg
+```
+
+Alternatively, run this complete command in an Unraid terminal:
 
 ```bash
 plugin install https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/main/folderview.plus.plg
 ```
 
-The command can also run in an Unraid terminal. After installation, open `Settings -> FolderView Plus`.
+After installation, open `Settings -> FolderView Plus`.
 
 ## Install the development build
 
-Use this only for directed testing:
+Use this only for directed testing. Paste this URL into `Plugins -> Install Plugin`:
+
+```text
+https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/dev/folderview.plus.plg
+```
+
+Alternatively, run this complete command in an Unraid terminal:
 
 ```bash
 plugin install https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/dev/folderview.plus.plg
@@ -54,7 +66,9 @@ This is not a routine update path. Use it only when a maintainer is diagnosing a
 
 ## “Not reinstalling same version”
 
-Unraid does not reinstall a manifest with the same version as the installed plugin. Confirm the installed version and whether its manifest tracks `main` or `dev`, then check for an actually newer manifest. Do not edit the installed version file to bypass comparison.
+Without a forced installation, Unraid refuses a manifest with the same version as the installed plugin. `plugin: not installing older version` means the selected manifest is older. Both refusals leave the installed manifest and update channel unchanged; the popup's Finished heading does not confirm an installation succeeded.
+
+For routine updates, check for a newer manifest. For an intentional channel switch or reinstall, follow [Install a same or older version](#install-a-same-or-older-version). Do not edit the installed version file to bypass comparison.
 
 For a maintainer-directed commit test:
 
@@ -62,7 +76,7 @@ For a maintainer-directed commit test:
 plugin install https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/<commit>/folderview.plus.plg
 ```
 
-Return to the normal branch URL afterward. The package referenced by that commit must still exist.
+Return to the normal branch URL afterward. The package referenced by that commit must still exist. If the test or return manifest has the same or an older version, the forced-install guidance below applies.
 
 ## Move from manual/dev installation to Community Applications
 
@@ -71,10 +85,36 @@ Community Applications lists the stable `main` manifest. A manual install from t
 1. Record the installed version and manifest URL in Plugins or the support bundle's build identity.
 2. Export configuration and keep a full off-server copy of `/boot/config/plugins/folderview.plus`.
 3. Compare stable with the installed version. Returning to an older stable version is a downgrade; review the downgrade guidance first.
-4. Install the stable URL shown above without uninstalling. A same-version refusal does not prove the channel switched; verify the installed manifest URL after a successful install.
+4. Install the stable URL shown above without uninstalling. If stable is newer, use a normal installation. If stable is the same version or older, follow [Install a same or older version](#install-a-same-or-older-version). A refused installation does not switch channels.
 5. Refresh Apps/Plugins, hard-refresh the webGUI, and confirm the version, `main` update URL, folders, settings, and backups.
 
 Do not uninstall or edit version files to clear an installation warning. If CA or Fix Common Problems still warns, rerun that application's check and record its exact wording. A healthy FolderView Plus check does not dismiss an external warning. See [Troubleshooting](Troubleshooting#persistent-installation-warnings).
+
+## Install a same or older version
+
+Use this for an intentional channel switch or reinstall after comparing versions and release notes. If stable is older, this is a downgrade: newer fixes may be absent and older code may ignore or normalize newer settings. You can remain on dev until a suitable newer stable release is available instead.
+
+1. Export configuration and keep a full off-server copy of `/boot/config/plugins/folderview.plus`, including local backups, uploaded icons, and custom overrides. An environment export alone is not a complete backup. Read [Downgrades](#downgrades) before installing older code.
+2. On **Unraid 7.2 or newer**, open **Plugins -> Install Plugin**, paste the stable URL from above, select **Force Install**, and install. Paste only the URL into the webGUI field. The checkbox permits the same or an older plugin version.
+3. If the checkbox is unavailable, use the Unraid terminal command below. The final `force` argument is required to bypass the plugin version check:
+
+   ```bash
+   plugin install https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/main/folderview.plus.plg force
+   ```
+
+4. Wait for successful installation, then verify the installed version and update URL with these read-only terminal commands:
+
+   ```bash
+   plugin version /boot/config/plugins/folderview.plus.plg
+   plugin pluginURL /boot/config/plugins/folderview.plus.plg
+   ```
+
+   For stable tracking, the URL must be `https://raw.githubusercontent.com/alexphillips-dev/FolderView-Plus/main/folderview.plus.plg`. Compare the version with the selected manifest; a version or description alone does not confirm the update channel.
+5. Refresh Apps/Plugins and hard-refresh the webGUI with `Ctrl+F5`. Check Settings, Docker, VMs, Dashboard, saved folders, custom icons, and backups. Rerun any CA/Fix Common Problems check that originally reported a warning. If installation is refused or fails, preserve its exact output, installed version/channel, and Unraid version for support.
+
+The forced installation uses the plugin installation path and does not run its uninstall action. **Do not remove the plugin or edit version files to switch channels.** Uninstall deletes persistent configuration and local recovery data. Force Install permits installation; it does not guarantee older code can read newer configuration.
+
+Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
 ## Icon asset pack
 
