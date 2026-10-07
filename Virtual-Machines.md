@@ -19,7 +19,7 @@ Docker and VM data remain separate. A Docker export cannot be applied to VMs and
 
 ## Quick finder
 
-The magnifying glass immediately left of Basic/Advanced searches **VM folders and virtual machines only**. Click it or press Ctrl+K (Command+K on macOS), then type a VM name or containing folder path. Empty queries show no results. All/Folders/VMs filters, counted collapsible sections, configured icons, keyboard selection, and compact mobile layouts follow the [Docker Quick finder workflow](Docker#quick-finder).
+The magnifying glass immediately left of Basic/Advanced searches **VM folders and virtual machines only**. Click it or press Ctrl+K (Command+K on macOS), then type a VM name or containing folder path. Empty queries show no results. **All**, **Folders**, and **Virtual machines** filters, counted collapsible sections, configured icons, keyboard selection, and compact mobile layouts follow the [Docker Quick finder workflow](Docker#quick-finder).
 
 Click a result or select it with arrow keys and press Enter to expand the containing branch and reveal its native row. Folder cards offer Focus folder and Edit folder. VM results offer View logs when Unraid provides a log location, plus Actions for the native VM menu when available; console and power controls remain owned by Unraid. Unavailable operations stay disabled rather than borrowing Docker actions.
 
