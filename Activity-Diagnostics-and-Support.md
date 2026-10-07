@@ -21,6 +21,9 @@ Open `Advanced -> Diagnostics` to:
 - Inspect Docker, VM, storage, custom icon, update, localization, theme, and runtime-integrity results.
 - Copy a compact issue report.
 - Preview and export a support bundle.
+- Open the GitHub issue forms with **Report issue on GitHub** beside **Export support bundle**.
+
+The GitHub shortcut uses a subtle theme-aware burgundy accent matching the Export button's treatment. It opens a separate tab and leaves Diagnostics available. Review the sanitized preview and export a bundle before attaching it to a report; the shortcut does not submit an issue or upload diagnostics automatically. Include the reproduction steps, installed version/channel, browser, and a privacy-reviewed screenshot for visual defects. Clear identifying Quick finder query text before capturing a screenshot.
 
 **Backup readiness** summarizes Docker/VM snapshot metadata and age. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 

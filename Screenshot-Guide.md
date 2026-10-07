@@ -6,6 +6,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 - Use an isolated test Unraid system and fictional workloads.
 - Enable FolderView Plus Privacy where applicable.
+- Quick finder query text remains readable under Privacy; use a fictional query or clear it before publishing.
 - Remove server names, usernames, IP/MAC addresses, paths, URLs, serials, license details, terminal history, notifications, and unrelated widgets.
 - Never include tokens, cookies, CSRF values, credentials, private repositories, or raw bundles.
 - Capture the latest implemented interface documented by this Wiki and record the plugin version used.
@@ -25,6 +26,8 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | High | Dashboard | Classic with a second/third-column folder expanded while its header remains in the row, then Accordion and Compact Matrix comparison. |
 | High | Privacy | Privacy option menu plus masked test row. |
 | High | Logs, Diagnostics, and Support | Healthy Diagnostics summary and sanitized bundle preview. |
+| High | Docker / Virtual Machines | Compact Quick finder grouped cards, configured test icons, available shortcuts, and privacy masks in desktop/mobile light/dark views. |
+| Medium | Logs, Diagnostics, and Support | Report issue on GitHub beside Export support bundle, plus the issue chooser in its separate tab. |
 | High | Backup, Recovery, and Migration | Import mode and row-diff preview. |
 | Medium | Docker | View menu with FolderView, Host list, and Command. |
 | Medium | Folder Editor | Preview tab with member/child inclusion. |

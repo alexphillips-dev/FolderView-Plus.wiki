@@ -10,6 +10,7 @@
 - [Folder Management](Folder-Management)
 - [Folder Editor](Folder-Editor)
 - [Docker](Docker)
+- [Quick finder](Docker#quick-finder)
 - [Virtual Machines](Virtual-Machines)
 - [Dashboard](Dashboard)
 - [Setup Assistant](Setup-Assistant)

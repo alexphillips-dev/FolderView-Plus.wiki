@@ -16,6 +16,22 @@ Changing views does not delete folder configuration. **Reset view** clears tempo
 >
 > Capture the View menu with FolderView, Host list, and Command choices. Use test container names and enable Privacy before capture.
 
+## Quick finder
+
+Click the borderless magnifying glass to the left of Basic/Advanced, or press **Ctrl+K** (**Command+K** on macOS). The search field expands with the toolbar; results appear only after you type. Clearing the query hides the results, and closing search clears the query. Escape or clicking outside closes it. If native view controls are unavailable, search appears above the table.
+
+Docker searches Docker folders and containers by name or containing folder path, including collapsed nested branches. Use **All**, **Folders**, or **Containers** to narrow the counted, collapsible sections. Up to 40 matches are shown at once; refine broad queries. Results use configured icons with safe fallback images and compact cards consistent with folder previews.
+
+- Click a result's name or icon, or select it with arrow keys and press Enter, to reveal its native row. This clears temporary folder focus and Docker filters, returns to FolderView when needed, expands the containing branch, and highlights the row. A temporarily revealed hidden branch keeps its saved hidden state.
+- Folder cards offer **Focus folder** and **Edit folder**. A folder suppressed by visibility settings can offer editing without a reveal target. Three-dot **Actions** controls open the existing folder or container menu when available.
+- Container cards show running/stopped/paused state and the familiar globe, terminal, and list icons for **Open WebUI**, **Open console**, and **View logs**. WebUI requires a running container with a safe available address; console requires a running container and the host terminal handler. Unavailable shortcuts are disabled. Logs can remain available for stopped containers when Unraid supplies the handler.
+
+Typing and navigating search do not change assignments or start/stop members. **Mask names and icons** masks result names, identifying icons, and folder paths, including selected and fallback icons. The typed query remains readable and is not saved or included in diagnostics; clear identifying text before sharing a screenshot. Search respects keyboard navigation, reduced motion, RTL text, and smartphone layouts; the panel opens above the field when needed and follows scrolling/resizing. Ctrl+K preserves focus in open dialogs and text composition does not trigger result actions.
+
+> **Screenshot placeholder — Docker Quick finder**
+>
+> Capture the compact grouped results, configured test icons, folder actions, container shortcuts, and Privacy masking in light/dark desktop and smartphone layouts. Use fictional queries or clear the field before publishing.
+
 ## Folder rendering
 
 FolderView leaves native rows available during startup, obtains a coherent inventory snapshot, and then groups visible rows. Later start/stop/update changes reconcile incrementally when structural configuration has not changed.

@@ -17,6 +17,18 @@ FolderView Plus applies the same folder model to Unraid VMs while respecting VM-
 
 Docker and VM data remain separate. A Docker export cannot be applied to VMs and a VM export cannot be applied to Docker.
 
+## Quick finder
+
+The magnifying glass immediately left of Basic/Advanced searches **VM folders and virtual machines only**. Click it or press Ctrl+K (Command+K on macOS), then type a VM name or containing folder path. Empty queries show no results. All/Folders/VMs filters, counted collapsible sections, configured icons, keyboard selection, and compact mobile layouts follow the [Docker Quick finder workflow](Docker#quick-finder).
+
+Click a result or select it with arrow keys and press Enter to expand the containing branch and reveal its native row. Folder cards offer Focus folder and Edit folder. VM results offer View logs when Unraid provides a log location, plus Actions for the native VM menu when available; console and power controls remain owned by Unraid. Unavailable operations stay disabled rather than borrowing Docker actions.
+
+Names, icons, and containing paths follow the VM **Mask names and icons** choice. The typed query remains readable, temporary, and absent from diagnostics. Clear identifying text before sharing a screenshot. Escape or clicking outside closes search, and the keyboard shortcut preserves open-dialog focus and input-method composition.
+
+> **Screenshot placeholder — VM Quick finder**
+>
+> Capture VM-only results and native Actions/log availability using fictional names, in desktop and smartphone layouts.
+
 ## VM-specific information
 
 The Settings table can show Autostart and Resources columns. VM health uses configurable warning and critical thresholds for vCPU and memory. These summaries flag unusual allocations; they do not change VM definitions.

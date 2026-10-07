@@ -12,6 +12,10 @@ A member should normally have one effective folder. Overlapping rules and legacy
 
 No. They use consistent concepts but separate data. Dashboard displays both maps in their corresponding widgets.
 
+## How can I find a container or VM without opening every folder?
+
+Use the magnifying glass left of Basic/Advanced, or Ctrl+K (Command+K on macOS), and type a name or folder path. Docker searches containers and Docker folders; VMs searches virtual machines and VM folders. Empty queries intentionally show no results. Click a result or use arrow keys and Enter to reveal it. See [Docker Quick finder](Docker#quick-finder) and [VM Quick finder](Virtual-Machines#quick-finder).
+
 ## Why is a member missing from a collapsed preview?
 
 Preview inclusion is separate from membership. Expand the folder and check the editor Preview tab.

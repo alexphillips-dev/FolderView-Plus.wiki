@@ -46,7 +46,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Stable **2026.10.05.06** extends Hide Empty Folders to retain populated ancestors on the Docker page and makes **Move to root** update immediately. After updating, hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. On Docker, check a parent with populated descendants while Hide Empty Folders is enabled, move a nested folder to root, and collapse its former parent. The moved folder should remain visible without a refresh. Normal updates preserve configuration, preferences, and backup schedules; no configuration reset is required. If returning from dev, reinstall the stable main manifest and verify its update URL after the newer stable version installs.
+Version **2026.10.07.13** adds Quick finder on Docker and VMs plus Report issue on GitHub in Advanced Diagnostics. After updating, confirm the installed version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. Open the magnifying glass to the left of Basic/Advanced and type a fictional name or folder path; an empty query intentionally shows no results. Verify that names/icons/paths mask under Privacy while the typed query stays readable. Earlier fixes for populated ancestors and immediate Move to root remain included. Normal updates preserve configuration, assignments, preferences, and backup schedules; no configuration reset or migration is required. If returning from dev, reinstall the stable main manifest and verify its main update URL after the newer stable version installs.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.

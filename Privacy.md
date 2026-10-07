@@ -30,6 +30,12 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, interfac
 
 When enabled, FolderView Plus applies masking to supported rendered text, copied text, labels, tooltips, action/menu content, link targets, and rows observed after initial load. It does not rewrite Docker or VM configuration.
 
+## Quick finder
+
+Docker and VM search result names, identifying icons, and containing folder paths follow **Mask names and icons**, including selected results and fallback icons. The search field, placeholder, and typed query remain readable so searching works while Privacy is enabled.
+
+Queries are temporary and are not saved or included in diagnostics. Clear the query or close search before sharing a screenshot or recording when its text identifies a private workload. This presentation behavior does not replace sanitized support-bundle export.
+
 ## What runtime privacy does not cover
 
 - Browser developer tools, network traffic, or other plugins.

@@ -27,6 +27,14 @@ Stable 2026.10.02.01 fixes snapshot downloads failing with HTTP 200 and `[object
 
 Check **Advanced -> Diagnostics** and **Recovery** for the selected source. Review readable/non-empty snapshots, their age, and whether the saved schedule is enabled and due. Readiness examines metadata without a test restore. For connectivity, confirm the relevant Docker/VM service is enabled, rerun health, and compare the native host page. Disabled services and insufficient evidence are informational. Export a sanitized bundle for persistent failures.
 
+## Quick finder has no results or a disabled action
+
+Confirm the installed version and hard-refresh after updating. Click the magnifying glass left of Basic/Advanced or press Ctrl+K (Command+K on macOS), then type a name or folder path. An empty query intentionally shows no results. Check All/Folders/member filters and remember Docker and VM inventories are separate. At most 40 matches are displayed, so refine a broad query.
+
+The keyboard shortcut preserves an open dialog's focus and does not interrupt input-method composition. Stopped Docker containers cannot use WebUI/console; logs require the host terminal handler. VM Actions and logs depend on native controls and metadata. A folder suppressed by visibility settings can offer editing without a visible row to reveal.
+
+If a problem persists, record the tab, browser, theme, viewport, and exact interaction sequence, capture page diagnostics while it is visible, and export a sanitized support bundle. Include a reviewed screenshot and clear identifying query text first. **Report issue on GitHub** in Advanced Diagnostics opens the issue forms without uploading your bundle automatically.
+
 ## Runtime banner on Docker or VMs
 
 Copy the banner diagnostics before refreshing. Compare Docker Host list or the native VM page to confirm Unraid inventory exists. A runtime error does not necessarily mean saved folders are gone.
