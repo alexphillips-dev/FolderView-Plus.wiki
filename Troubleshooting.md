@@ -130,7 +130,7 @@ See [Installation and Upgrades](Installation-and-Upgrades#icon-asset-pack) for p
 
 ## Custom icon upload returns empty JSON
 
-Update to stable 2026.10.13.04 or newer and hard-refresh. Custom icons use ordinary form requests instead of multipart, with a 16 MiB file cap and small authorized parts for larger files. No PHP or Nginx limit change is needed. Empty responses, timeouts, and authorization failures stop without automatically replaying the upload. Test a small PNG and the original image, then save and refresh. If it still fails, record the exact message and HTTP status, excluding cookies and authentication headers, and export a sanitized bundle. Storage health alone does not prove an upload succeeded.
+Update to stable 2026.10.13.05 or newer and hard-refresh. Custom icons use ordinary form requests instead of multipart, with a 16 MiB file cap and small authorized parts for larger files. No PHP or Nginx limit change is needed. Empty responses, timeouts, and authorization failures stop without automatically replaying the upload. Test a small PNG and the original image, then save and refresh. If it still fails, record the exact message and HTTP status, excluding cookies and authentication headers, and export a sanitized bundle. Storage health alone does not prove an upload succeeded.
 
 Deleting an unused icon selected in the editor resets the field and all previews to the default icon. Failed or cancelled deletion preserves the selection. Renaming requires clearing references from saved folders, defaults, saved groups, and the current editor first. See [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager).
 
