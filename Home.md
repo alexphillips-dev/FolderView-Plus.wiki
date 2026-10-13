@@ -4,7 +4,7 @@
 
 FolderView Plus is a folder-first organization and management plugin for Unraid. It groups Docker containers, virtual machines, and Dashboard items into readable nested folders while adding guided setup, automation, runtime actions, backups, privacy controls, diagnostics, and recovery tools.
 
-> **Documentation scope:** this wiki documents **2026.10.07.16**, including Docker/VM Quick finder, privacy-aware search results, and the Diagnostics GitHub reporting shortcut. It also covers nested-folder visibility, immediate folder moves, security, Dashboard layout, and the guarded stable-release workflow from earlier updates. If an older installed version does not show a documented control, update the plugin before troubleshooting the missing control. Release notes remain the record of when each feature was introduced.
+> **Documentation scope:** this wiki documents **2026.10.13.04**, including folder/group creation, the guided Rules workspace, Docker folder action feedback, Dashboard expansion fixes, 16 MiB custom icons, Unraid CSRF compatibility, and safer storage and recovery. Quick finder, privacy-aware results, and the Diagnostics GitHub shortcut remain covered. If an older installed version does not show a documented control, update before troubleshooting the missing control. Release notes record when each feature was introduced.
 
 This wiki is written for users first. Start with the path that matches what you are trying to do:
 

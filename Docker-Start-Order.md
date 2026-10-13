@@ -76,6 +76,8 @@ Changing autostart is a real host configuration change, not a display-only filte
 
 Stale entries reference containers no longer present in current inventory. Preview identifies them, and a managed synchronization removes them from the saved order.
 
+Inventory refreshes, runtime snapshots, and diagnostics are observational: they preserve native autostart entries and waits. Only an explicit managed synchronization can clean stale entries, after verifying a fresh complete inventory. Unavailable services, incomplete inventory, or an independently changed native autostart record stop the write; refresh and review before retrying. Unmanaged mode retains Unraid ownership.
+
 ## Safety and recovery
 
 - Record or export the previous order before a large change.

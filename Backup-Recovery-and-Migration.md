@@ -126,6 +126,8 @@ Custom icons and saved folder templates can only be restored from a full plugin-
 
 ## Recovery checklist
 
+Imports, restores, migrations, and appearance changes stop before mutation when required rollback files cannot be captured safely. Failed writes attempt to restore captured configuration, revision metadata, and file permissions. An incomplete rollback keeps the original failure and reports recovery problems; preserve the directory and available recovery evidence before another destructive operation. These safeguards keep the existing export/configuration formats.
+
 - [ ] Stop making further destructive changes.
 - [ ] Record the plugin version and exact error.
 - [ ] Export current readable configuration.

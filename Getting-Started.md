@@ -24,7 +24,7 @@ Select **Setup Assistant**. It detects whether you already have folder data, off
 ### Manual route
 
 1. Stay in Basic mode.
-2. In Docker or VMs, select **Add folder**.
+2. In Docker or VMs, select **Add folder/group**, then **Single folder**. Create the folder and open its editor for membership and hierarchy settings. See [Folder Management](Folder-Management#create-a-folder) for preconfigured and saved groups.
 3. Enter a unique name, choose an icon, and select members.
 4. Review the editor preview and save.
 5. Repeat for your main groups.

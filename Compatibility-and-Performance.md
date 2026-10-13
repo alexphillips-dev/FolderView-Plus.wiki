@@ -2,6 +2,8 @@
 
 ## Supported platform
 
+Blocked or unavailable browser storage does not prevent Settings, Docker, VMs, or Dashboard from initializing or saving server preferences. Browser-local UI state and offline preference replay cannot survive reload when storage is blocked. Allow storage for the Unraid site if persistent expansion, picker history, or local diagnostics capture is required.
+
 - Unraid 7.0.0 or newer.
 - Current major Chrome, Edge, Firefox, and Safari/WebKit.
 - Latest stable FolderView Plus release is supported; `dev` is best-effort prerelease testing.

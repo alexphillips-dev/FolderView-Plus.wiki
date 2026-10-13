@@ -21,7 +21,7 @@ Each type has its own folder map and preferences.
 
 - **Search folders:** filters the visible Settings table without deleting anything.
 - **Filters/View settings:** opens layout, badges, runtime, defaults, Dashboard, health, privacy, and column controls.
-- **Add folder:** opens the modern editor.
+- **Add folder/group:** creates one folder, preconfigured groups, or your own saved group of folder names and icons. Open a created folder's editor for its hierarchy, membership, and other settings. See [Create a folder](Folder-Management#create-a-folder).
 - **Setup Assistant:** starts guided setup or migration.
 - **Export all:** downloads the selected type's configuration.
 - **Import:** validates and previews an import.

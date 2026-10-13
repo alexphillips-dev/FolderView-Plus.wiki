@@ -39,13 +39,15 @@ Uploaded icons live in `/boot/config/plugins/folderview.plus/images/custom` and 
 | Limit | Value |
 | --- | ---: |
 | Allowed extensions | PNG, JPG/JPEG, GIF, WebP, SVG, BMP, ICO, AVIF |
-| Maximum file size | 4 MiB |
+| Maximum file size | 16 MiB |
 | Maximum files | 2,000 |
 | Maximum total storage | 256 MiB |
 | Optimized maximum dimension | 1,024 px where optimization applies |
 | Upload rate | 24 uploads per minute |
 
-Identical-file deduplication normally reuses the existing icon. Replacement can overwrite the same target name after confirmation. Rename changes the stored file name; review the usage list and change existing folder references first so they do not become missing references. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
+Identical-file deduplication normally reuses the existing icon. Replacement can overwrite the same target name after confirmation. Renaming is refused while an icon is referenced by Docker or VM folders, saved folder defaults, custom folder groups, or the current editor selection. Remove or replace those references and choose another editor icon before renaming. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
+
+A successful upload selects the icon in the current editor. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
 
 SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe external/script-like content is not accepted. Still use icons from sources you trust.
 
@@ -55,7 +57,9 @@ SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe exte
 
 Custom-icon binaries are not included in an environment export. Copy the full persistent plugin directory before uninstall or flash-device replacement. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration#choose-the-right-protection).
 
-If a custom-icon multipart upload returns an empty JSON response, FolderView Plus tries the supported inline upload path once. Normal validation or permission errors are not automatically retried. If the retry fails, capture the visible error and the upload request's HTTP status, then export sanitized diagnostics; do not include authentication headers or cookies. A healthy storage check alone does not prove an upload request succeeded.
+Custom icons use ordinary form uploads, avoiding the reported multipart stall on Unraid 7.3.3. Larger files transfer in authorized parts below 1 MiB per request, so the 16 MiB file cap works with the normal PHP POST limit. Progress and Cancel remain available. Only a complete, validated image becomes an icon; abandoned parts remain private, expire after five minutes, and are removed on a subsequent chunked upload. No PHP or Nginx setting change is required.
+
+Empty responses, timeouts, and authorization failures stop the upload without automatically replaying it. If it fails, record the visible error and HTTP status, then export sanitized diagnostics. Do not include authentication headers or cookies. A healthy storage check alone does not prove an upload request succeeded.
 
 ## Theme compatibility modes
 

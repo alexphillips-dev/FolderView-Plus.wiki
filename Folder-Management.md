@@ -5,15 +5,17 @@ Docker and VM configurations are separate, but their folder concepts are intenti
 ## Create a folder
 
 1. Open Basic Settings and choose Docker or VMs.
-2. Select **Add folder**.
-3. Enter a name unique within the selected parent.
-4. Choose an icon or keep the default.
-5. Select direct members.
-6. Review the preview and save.
+2. Select **Add folder/group**, then **Single folder**.
+3. Enter the name, choose an icon or keep the default, and select **Create folder**.
+4. Open the folder editor to choose a parent, assign members, review the preview, and save.
+
+Use **Preconfigured groups** for the setup wizard's categories and Smart suggestions. Select the desired folders and choose **Create folders**; matching existing folder names are skipped.
+
+Use **My groups** to save your own named collection of folder names and icons. **Save group** stores the template without creating folders. Reopen it under **Saved groups** to edit or deploy it. Deleting a saved group leaves deployed folders intact. Docker and VM groups are stored separately on the server, with up to 30 groups per type and 50 folders per group. Groups create root folders using the existing creation defaults and do not copy member assignments.
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the compact Docker folder list, direct-member/child counts, toolbar, centered Alerts, and Edit folder defaults link in stable 2026.10.05.03. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
+> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.10.13.04. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 

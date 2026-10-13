@@ -14,6 +14,8 @@ The Dashboard renders Docker and VM folders as cards using the same saved folder
 
 Choose layouts independently for Docker and VM widgets. Expansion state is remembered across normal refreshes and tab changes where supported.
 
+Rapid expand/collapse changes, nested Accordion transitions, and navigation now preserve the latest expansion state. Clearing or resetting expansion memory cannot be undone by an older queued save. Docker and VM state remain independent. Browser storage is optional, but remembered local state cannot survive reload when the browser blocks it.
+
 Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanding a folder keeps its header in the original row and column; only the member preview spans the full width below that header row. Multiple expanded previews remain separate, and columns adapt when the widget resizes. Classic, Fullwidth, and Inset use matching vertical spacing for collapsed folder headers and ordinary container/VM tiles, including compact density. Embossed keeps its distinctive styling. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
 
 Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Started Only** reclaims hidden space in Compact Matrix and adjusts as runtime status changes. Hard-refresh after updating to load the new layouts.
@@ -23,6 +25,8 @@ Accordion keeps ancestors open when a nested folder expands while collapsing sib
 > Capture Classic with a second-column folder expanded and its header still in the same row, then Accordion and Compact Matrix with identical fictional folders. Enable Privacy and exclude server-identifying widgets.
 
 ## Folder-card controls
+
+Enabled accent bars have their own space beside the folder artwork in collapsed and expanded cards. Hover animations respond to the header, preserve the configured accent color, and respect reduced motion.
 
 Dashboard preferences can show an expand toggle, dim collapsed cards, show folder labels, and control previews. Docker can use native or advanced preview context, click or hover trigger, a selected graph, and a configurable graph time window.
 

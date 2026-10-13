@@ -26,6 +26,8 @@ To edit a starting profile instead of a folder, open **Edit folder defaults** un
 | Folder WebUI | Adds a folder-level WebUI action. |
 | WebUI URL | Optional explicit URL; blank inherits the normal folder WebUI behavior. |
 
+An uploaded custom icon is selected automatically. Deleting that unused selected icon returns all editor previews to the default icon, while preserving a different choice made during deletion. Files can be up to 16 MiB; see [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager) for upload, deduplication, replacement, and reference safeguards.
+
 ## Members
 
 Members are direct containers or VMs. Child folders are separate hierarchy nodes. Search, select, and manually order eligible members in this tab. A member normally has one effective folder after manual membership, labels, and ordered rules are evaluated.

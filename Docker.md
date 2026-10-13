@@ -68,6 +68,14 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 ## Docker actions
 
+Start, Stop, Pause, Resume, and Restart show a blue loading icon at the right of the affected folder's name cell. It disappears after success; partial failures or unconfirmed state leave a warning icon. Click it, or use Enter/Space while focused, to open progress or failure details. Dismiss a warning from its details; closing pending details leaves the action running. Duplicate actions on the same containers are blocked while pending. Start/Stop/Pause/Resume are confirmed against refreshed state; Restart reports accepted requests.
+
+Hover, focus, or tap a folder's running-count label for running, stopped, paused, and update counts, including whether descendants are included. Opening these details preserves expansion. Privacy masking applies to workload names.
+
+Activating a nested folder preview opens the regular folder menu without expanding its parent. Focus, Pin, Lock, and Hide show their active states; **Expand to folder** expands and scrolls only when selected. Applicable management actions, including Move to root, use the same guarded flow as other folder menus. Escape closes the menu and restores focus.
+
+> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.10.13.04.
+
 Eligible folder actions may start, stop, pause, resume, restart, or update members. Eligibility is calculated from current state and supported host actions; unsupported operations are hidden or disabled. Folder locks prevent accidental branch-level operations.
 
 Always review the selected scope. A folder action may operate on several containers.

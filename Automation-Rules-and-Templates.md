@@ -36,14 +36,14 @@ The full batch is validated before commit. An invalid target blocks the operatio
 
 Normal workflow:
 
-1. Create an Include or Exclude rule.
-2. Choose matcher and target folder where applicable.
-3. Preview against current inventory.
-4. Review matches, conflicts, already-controlled items, and manual members.
-5. Move the rule to the intended priority.
-6. Apply the reviewed assignment plan.
+1. Select Docker or VMs. Summary cards show total rules, active rules, exclude rules, and targeted folders.
+2. In **Create rule**, choose the target folder, Include or Exclude, match field, and Contains, Starts with, Ends with, or Exact. Review the live match count before saving.
+3. Open **Advanced options** for raw regular expressions or Docker label keys. Label rules support Contains, Starts with, and Exact; an empty Exact value matches any value for that key.
+4. Use **Scan suggestions** to find patterns, review them, and save only the checked suggestions.
+5. Search the table, select rules for bulk enable/disable/delete/export, or use the row Actions menu to edit and move. Drag the handle or focus it and press Up/Down to reorder. Failed drafts remain available for correction.
+6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Apply only after reviewing the plan; manual members remain protected.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/advanced-rules.png" alt="Advanced auto-assignment rules"></p>
+> **Screenshot placeholder — current Rules workspace:** capture Docker/VM tabs, summary cards, the guided builder, smart suggestions, and the searchable table in stable 2026.10.13.04. The previous Rules screenshot represents the older layout.
 
 ### Rule templates
 

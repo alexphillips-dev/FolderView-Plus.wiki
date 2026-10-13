@@ -48,7 +48,11 @@ OSV can evaluate versioned components with supported package identifiers. Host-p
 
 Plugin-owned mutations use POST, an install-specific request marker/token, same-origin checks, a short-lived endpoint/action-bound nonce, a unique transaction ID, and rate limits. Mutation retries remain disabled; uncertain results are reconciled from current state instead of replaying a write.
 
-Custom-icon upload has a specific recovery path: an empty or unparseable multipart response may trigger one inline upload attempt, with existing validation, request guards, and duplicate handling preserved. This is not a general retry policy for configuration mutations.
+Unraid's page CSRF token remains separate from the plugin token and one-time nonce. Missing page security information blocks writes and asks you to refresh the logged-in webGUI. Credentials are attached only to the current origin. Docker folder saves wait for protected order synchronization before leaving the editor.
+
+Custom icons use form requests with a 16 MiB file cap. Larger icons transfer as individually authorized parts into private, bounded staging; only a complete transfer enters image/SVG validation and atomic storage. Empty responses, timeouts, and security failures stop the operation without automatically replaying a write. Cancelled partial uploads expire after five minutes and are cleaned on a subsequent chunked upload.
+
+Durable-storage writes reject unsafe path components before creating directories or files. Imports, restores, and appearance changes stop before mutation if required rollback capture is unsafe. Failed configuration saves compensate configuration and revision writes; incomplete rollback is reported so recovery evidence can be preserved. These checks do not require a configuration migration.
 
 FolderView Plus supports a TLS-terminating reverse proxy without disabling those controls. The proxy must provide one coherent `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Port` authority. The forwarded hostname must match the browser-facing host, the protocol must be `http` or `https`, and any explicit forwarded-host port must match the forwarded port. Partial, repeated, malformed, conflicting, or spoofed values fail closed.
 

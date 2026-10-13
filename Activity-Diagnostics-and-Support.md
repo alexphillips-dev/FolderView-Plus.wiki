@@ -44,6 +44,8 @@ Diagnostics may attach a narrowly scoped repair to a finding:
 
 Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Logs event.
 
+Saved-member repair verifies a fresh, complete Docker or VM inventory before removing references. Unavailable services and incomplete responses leave membership unchanged; recognized renamed members remain protected while normal reconciliation completes. If repair is refused, check the service, refresh inventory, and review the result before retrying.
+
 > **Screenshot placeholder — recommended diagnostic repair**
 >
 > Capture one fictional warning card, its reason, confirmation, and post-repair healthy result.
