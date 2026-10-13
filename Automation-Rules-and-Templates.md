@@ -43,7 +43,7 @@ Normal workflow:
 5. Search the table, select rules for bulk enable/disable/delete/export, or use the row Actions menu to edit and move. Drag the handle or focus it and press Up/Down to reorder. Failed drafts remain available for correction.
 6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Apply only after reviewing the plan; manual members remain protected.
 
-> **Screenshot placeholder — current Rules workspace:** capture Docker/VM tabs, summary cards, the guided builder, smart suggestions, and the searchable table in stable 2026.10.13.05. The previous Rules screenshot represents the older layout.
+> **Screenshot placeholder — current Rules workspace:** capture Docker/VM tabs, summary cards, the guided builder, smart suggestions, and the searchable table in stable 2026.10.13.06. The previous Rules screenshot represents the older layout.
 
 ### Rule templates
 

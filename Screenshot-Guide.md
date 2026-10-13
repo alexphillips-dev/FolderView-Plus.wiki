@@ -59,7 +59,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 
 ## Replacement procedure
 
-Additional captures for stable 2026.10.13.05 are pending for Add folder/group and saved groups, the guided Rules builder/table, Docker nested-folder menus and row action feedback, and the Custom Icon Manager's 16 MiB cap and deletion fallback. Outdated Rules markup is replaced by a clearly labeled placeholder until a current privacy-reviewed capture is available.
+Additional captures for stable 2026.10.13.06 are pending for Add folder/group and saved groups, the guided Rules builder/table, Docker nested-folder menus and row action feedback, and the Custom Icon Manager's 16 MiB cap and deletion fallback. Outdated Rules markup is replaced by a clearly labeled placeholder until a current privacy-reviewed capture is available.
 
 Additional captures for stable 2026.10.05.06 remain explicitly pending: immediate Docker folder moves and populated Docker ancestors with Hide Empty Folders, Dashboard header-preserving expansion and capture feedback, recent diagnostic evidence, grouped Advanced navigation/mobile picker, compact Basic Alerts and Health details, Recovery summary/history, snapshot chooser/results, Bulk assignment desktop/mobile, Operations, Logs, defaults editor, appearance preset/undo/save-copy controls, and type-specific missing-reference repairs. Written task instructions describe the released controls; placeholders identify images still needed.
 
