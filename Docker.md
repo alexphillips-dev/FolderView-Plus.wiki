@@ -68,7 +68,7 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 ## Docker actions
 
-Version **2026.10.15.06** reconciles native and API-prefixed container identities after Start, Stop, Pause, Resume, and Restart. Standalone containers and folder members refresh their native status in place and clear settled loading indicators while retaining native menus and grouping. Ambiguous shortened identities are not assigned to an arbitrary container. Hard-refresh Docker and Dashboard after updating, then test the original action through the native menu and the folder flow.
+Version **2026.10.15.07** reconciles native and API-prefixed container identities after Start, Stop, Pause, Resume, and Restart. Standalone containers and folder members refresh their native status in place and clear settled loading indicators while retaining native menus and grouping. Ambiguous shortened identities are not assigned to an arbitrary container. Hard-refresh Docker and Dashboard after updating, then test the original action through the native menu and the folder flow.
 
 Start, Stop, Pause, Resume, and Restart show a blue loading icon at the right of the affected folder's name cell. It disappears after success; partial failures or unconfirmed state leave a warning icon. Click it, or use Enter/Space while focused, to open progress or failure details. Dismiss a warning from its details; closing pending details leaves the action running. Duplicate actions on the same containers are blocked while pending. Start/Stop/Pause/Resume are confirmed against refreshed state; Restart reports accepted requests.
 
