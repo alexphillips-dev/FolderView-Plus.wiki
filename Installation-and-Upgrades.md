@@ -46,7 +46,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Version **2026.10.13.06** adds folder/group creation, the guided Rules workspace, Docker folder action feedback, Dashboard state fixes, and 16 MiB custom-icon uploads with Unraid CSRF compatibility. It also improves browser-storage tolerance, inventory verification, UTF-8 handling, and recovery after failed writes. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and locale catalogs load together. Test an icon upload followed by deletion, a folder/group creation, a Rules preview, and Dashboard expansion across refresh. Normal updates preserve configuration, assignments, preferences, icons, and backup schedules; no reset or migration is required. If returning from dev, install the stable main manifest and verify its main update URL.
+Version **2026.10.15.04** restores full FolderView3 migration and refreshes folder editing, icon selection, nested Settings rows, and Docker action feedback. It adds sanitized editor evidence and migration outcomes to Logs and support diagnostics. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and all language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, and schedules; no reset or migration is required. FolderView3 migration is a separate optional replacement operation: back up both plugins and review its preview before applying. If returning from dev, install the stable main manifest and verify its main update URL.
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.

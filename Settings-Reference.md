@@ -85,7 +85,7 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | --- | --- |
 | Bulk assignment | Docker/VM destination, member table, folder/status filters, move preview, confirmation, and retry/undo. |
 | Rules | Ordered auto-assignment rules, simulator, conflicts, and troubleshooting. |
-| Recovery | Readiness summary, manual/scheduled snapshots, chooser-based compare, restore, download/delete, environment import/export, and Undo latest change. Server-recorded events appear in Logs; dedicated legacy migration is documented separately. |
+| Recovery | Readiness summary, manual/scheduled snapshots, chooser-based compare, restore, download/delete, environment import/export, and Undo latest change. Additional tools offers installed/full-export FolderView3 migration with replacement preview; server-recorded outcomes appear in Logs. |
 | Operations | Folder runtime actions and reusable templates. |
 | Docker start order | Docker autostart order from folders or custom batches. |
 | Appearance | Named profiles with Global/Docker/VM/Dashboard scopes, managed themes, token editing, imports/updates, preview, and custom CSS. |

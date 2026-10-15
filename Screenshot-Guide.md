@@ -16,7 +16,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 ## Existing screenshots
 
-The Wiki retains the banner and representative Setup Assistant, Docker runtime, Folder Editor, Rules, and dark-theme images. The redesigned Advanced navigation, Recovery, and Logs replace their obsolete screenshots with explicit placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image also remain historical assets rather than current UI references.
+The Wiki retains the banner and representative Setup Assistant, Docker runtime, and dark-theme images. The older folder-editor General image is historical; a placeholder describes the new inline picker. The redesigned Advanced navigation, Recovery, and Logs replace their obsolete screenshots with explicit placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image also remain historical assets rather than current UI references.
 
 ## Placeholder inventory
 
@@ -56,6 +56,10 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | Medium | Folder Editor | Chevron/Status composite showing Started, Paused, Stopped, the Text picker, and **Theme default**, plus light/dark examples demonstrating automatic readable text and one explicit custom override. |
 | Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |
 | Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
+
+## Current release captures
+
+For 2026.10.15.04, current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
 
 ## Replacement procedure
 

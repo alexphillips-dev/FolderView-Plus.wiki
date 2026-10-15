@@ -18,19 +18,15 @@ Clicking an eligible Docker/VM member icon in the picker can reuse it as the fol
 
 ## Third-party icon picker
 
-Basic mode emphasizes search and common results. Advanced mode adds pack, tag, and state filters. Available tools include:
+The folder editor has one inline browser in Basic and Advanced modes. Open **General -> Icon -> Icon Packs**. It starts at **Scope: all packs**. Search, **Filters**, **Scope**, and **Sort** form a compact toolbar; narrow screens wrap the controls. Tags appear inside the Filters dropdown, which closes on Escape, outside interaction, source changes, or editor navigation.
 
-- Text search and category/tag filters.
-- All, Favorites, Recent, Suggested, and Duplicates scopes.
-- Sort choices.
-- Pack pinning and hiding.
-- Active-filter badges and reset.
+Use scope choices for all packs, a selected pack, favorites, recent, suggested, or duplicate icons. The favorite star is a separate control on compact cards. Long filenames wrap and remain available in full on hover. **Pack actions** contains pack operations, including pinning and hiding; these change browsing preferences rather than installed pack contents.
 
-Pinning/hiding changes the picker experience, not the installed icon-pack contents.
+Select a thumbnail to preview it, choose **Use icon**, then save the folder. Picker **Cancel** can restore the previous applied icon. Search and browsing context remain available during the editor session; returning to General opens Built-in icons. The URL/path field stays beneath the current icon preview.
 
-> **Screenshot placeholder — third-party icon picker**
+> **Screenshot placeholder — inline icon browser**
 >
-> Capture Basic and Advanced states, Find, Pack, Filters, scope choices, active-filter badges, and one selected test icon. Exclude private filenames.
+> Capture Built-in icons, Icon Packs with its filter dropdown and favorite stars, and My uploads with references/actions. Include keyboard focus and desktop/mobile light/dark variants using fictional icons.
 
 ## Custom Icon Manager
 
@@ -45,9 +41,9 @@ Uploaded icons live in `/boot/config/plugins/folderview.plus/images/custom` and 
 | Optimized maximum dimension | 1,024 px where optimization applies |
 | Upload rate | 24 uploads per minute |
 
-Identical-file deduplication normally reuses the existing icon. Replacement can overwrite the same target name after confirmation. Renaming is refused while an icon is referenced by Docker or VM folders, saved folder defaults, custom folder groups, or the current editor selection. Remove or replace those references and choose another editor icon before renaming. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
+Identical-file deduplication normally reuses the existing icon. A matching filename offers **Keep both**, **Replace**, or **Cancel**. Replace updates that file for existing references. Renaming is refused while an icon is referenced by Docker or VM folders, saved folder defaults, custom folder groups, or the current editor selection. Remove or replace those references and choose another editor icon before renaming. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
 
-A successful upload selects the icon in the current editor. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
+Use **Upload** in **My uploads**. A successful upload previews the icon; choose **Use icon**, then save the folder to persist it. Picker cancellation keeps the uploaded file. Cards show file size/dimensions with reference count or unused status on a separate line, followed by reference, rename, and delete controls. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
 
 SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe external/script-like content is not accepted. Still use icons from sources you trust.
 

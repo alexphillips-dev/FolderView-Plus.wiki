@@ -12,6 +12,8 @@ The current browser retains up to 100 entries for 30 days across navigation and 
 
 An export event confirms that a browser download was requested; it cannot prove the user completed the browser save dialog. Clearing the visible activity feed does not undo configuration changes.
 
+FolderView3 preview/apply attempts also report localized validation, stale-preview, rollback capture, writing, verification, and restoration outcomes. A verified apply and an attempted restoration are distinct results; inspect the outcome before retrying.
+
 ## Diagnostics workspace
 
 Open `Advanced -> Diagnostics` to:
@@ -76,6 +78,8 @@ Reproduce a Settings, Bulk assignment, or snapshot-comparison problem before exp
 | Snapshot comparison | Snapshot/current-state target kinds, preference inclusion, difference totals, elapsed time, cancellation/discarded responses, and dialog/button measurements. |
 
 New UI histories retain at most three records per feature and Docker/VM type for 30 minutes, exclude expired entries, and mark another plugin version. Storage restrictions may prevent navigation persistence without preventing normal operation. No names, identifiers, filenames, search text, paths, URLs, or raw user-agent strings enter these new records. Include a reviewed screenshot too: aggregate evidence cannot reconstruct the exact appearance.
+
+Folder-editor evidence has a separate limit: up to eight recent snapshots per Docker/VM type for 30 minutes, sampling at most 32 icon cards. Reproduce icon staging/Use icon/Cancel, uploads, disabled-setting/help, or clipping problems, then return to Settings to export. Records contain bounded outcome/count/geometry fields and omit names, filenames, URLs, search text, form values, and tooltip contents. Storage restrictions can prevent retention without blocking editing.
 
 Docker captures can also report an aggregate API provider mode, supported capability booleans, retry/cooldown state, and whether reconciliation was targeted, full, or structural. This evidence helps distinguish healthy API-first reads from automatic PHP fallback without exposing container names, IDs, response payloads, credentials, or raw server errors.
 

@@ -2,7 +2,9 @@
 
 The modern editor creates and updates Docker and VM folders. Its live preview is a design aid; save and verify the actual Docker, VM, and Dashboard surfaces before considering a change complete.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/folder-editor-general.png" alt="Folder editor General tab"></p>
+> **Screenshot placeholder — current General tab**
+>
+> Capture the inline Icon browser beside Parent Folder, compact cards, source buttons, Use icon/Cancel, and information icons in desktop/mobile light/dark layouts. The older General screenshot is retained only as a historical asset.
 
 ## Editor actions and inheritance
 
@@ -26,7 +28,11 @@ To edit a starting profile instead of a folder, open **Edit folder defaults** un
 | Folder WebUI | Adds a folder-level WebUI action. |
 | WebUI URL | Optional explicit URL; blank inherits the normal folder WebUI behavior. |
 
-An uploaded custom icon is selected automatically. Deleting that unused selected icon returns all editor previews to the default icon, while preserving a different choice made during deletion. Files can be up to 16 MiB; see [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager) for upload, deduplication, replacement, and reference safeguards.
+The inline Icon module opens on **Built-in icons**, with **Icon Packs** and **My uploads** alongside **Use default icon**. Select a thumbnail to preview it, choose **Use icon** to update the editor, then save the folder. Picker **Cancel** discards a pending choice and can undo the most recent applied icon while leaving the picker open. Manual URL/default-icon changes remain authoritative; a renamed or deleted uploaded file is not restored. **Icon URL or path** stays beneath the current-icon preview. Upload is available only in **My uploads**; completed uploads are previewed and require **Use icon**, then folder Save. Cancelling selection retains uploaded files. Deleting that unused selected icon returns all editor previews to the default icon, while preserving a different choice made during deletion. Files can be up to 16 MiB; see [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager) for upload, deduplication, replacement, and reference safeguards.
+
+### Information and unavailable settings
+
+Hover or focus an information icon for setting help; tap to keep it open on touch screens. Escape or an outside tap dismisses it. Help remains available when a setting is disabled. Dependent controls stay visible and grayed out until their controlling option permits them, and retain their saved values. Docker-only controls remain hidden in VM editors. Panel headings carry shared help without duplicate inner headings.
 
 ## Members
 

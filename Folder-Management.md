@@ -28,6 +28,8 @@ Use **My groups** to save your own named collection of folder names and icons. *
 
 ## Ordering
 
+Basic Docker/VM nested rows use curved branches with circular endpoints and inset name panels. Drag and folder-action controls have separate spacing and a divider; branch guides follow the visible collapsed/filtered list. Mobile reorder remains available.
+
 ### Hide empty folders
 
 In Manage Folders, **Hide Empty Folders** includes effective members in child folders and deeper descendants. A parent with no directly assigned containers or VMs remains visible whenever a descendant contains members, including regex or rule matches. An entirely empty branch remains hidden. While runtime membership is still loading, Settings preserves the configured rows rather than temporarily hiding a valid branch. The setting changes visibility without removing folders or assignments.

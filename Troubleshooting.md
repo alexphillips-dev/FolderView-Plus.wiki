@@ -275,3 +275,9 @@ Compatibility roots for `folder.view`, `folder.view2`, and `folder.view3` can st
 ## Escalate with evidence
 
 If the issue remains, use [Activity, Diagnostics, and Support](Activity-Diagnostics-and-Support) to build a sanitized report.
+
+## Current editor and migration checks
+
+After updating to 2026.10.15.04, hard-refresh all affected pages. Missing migration controls require Advanced Recovery -> Additional tools. A full FolderView3 backup uses the dedicated replacement preview, while per-type files use normal import; see [FolderView3 Migration](FolderView3-Migration). Reopen a preview after changing source or destination. On apply failure, inspect Logs for validation/write/verification/restoration outcomes before retrying. Preserve private recovery data and use the pre-migration checkpoint after interruption.
+
+For icon selection, a thumbnail stages a preview, Use icon updates the editor, and folder Save persists it. Picker Cancel can restore the previous applied icon; it does not delete uploaded files. Reproduce editor problems before returning to Settings Diagnostics for a sanitized bundle. Information icons work by hover, focus, or touch even beside disabled controls.

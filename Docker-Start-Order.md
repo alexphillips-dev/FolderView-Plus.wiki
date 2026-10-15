@@ -40,7 +40,7 @@ Each batch can contain folder references and individual containers. You can:
 - Set a delay after the batch from 0–3600 seconds.
 - Mark the batch with the parallel note used by the planner.
 
-Folder references are resolved against the current folder hierarchy and inventory at preview time. Missing, duplicate, or stale identities appear as warnings instead of being guessed.
+Folder references are resolved against the current folder hierarchy and inventory at preview time. Folders imported through full FolderView3 migration retain explicit-member, label, then source-order regex ownership consistently with Docker, VM, and Dashboard membership. Missing, duplicate, or stale identities appear as warnings instead of being guessed.
 
 > **Screenshot placeholder — custom startup batches**
 >
