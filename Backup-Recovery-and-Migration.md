@@ -99,7 +99,7 @@ If you depend on uploaded icons or saved folder templates, copy these with the f
 
 FolderView Plus accepts eligible data from `folder.view`, `folder.view2`, and `folder.view3`, including legacy labels, nested identities, regex values, and supported custom override roots. Simple type imports use the normal import preview and mode choices.
 
-For complete installed FolderView3 conversion, read [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). Recovery **Additional tools** restores **Detect installed FolderView3** and **Preview FolderView3 export** in 2026.10.15.04. Complete backups use the dedicated replacement preview; per-type imports retain their scoped Merge/Add/Replace behavior. Back up both configurations, review all warnings, and retain the original until verification is complete.
+For complete installed FolderView3 conversion, read [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). Recovery **Additional tools** restores **Detect installed FolderView3** and **Preview FolderView3 export** in 2026.10.15.05. Complete backups use the dedicated replacement preview; per-type imports retain their scoped Merge/Add/Replace behavior. Back up both configurations, review all warnings, and retain the original until verification is complete.
 
 Recommended general migration:
 

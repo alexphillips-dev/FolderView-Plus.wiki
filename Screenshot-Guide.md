@@ -59,7 +59,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 
 ## Current release captures
 
-For 2026.10.15.04, current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
+For 2026.10.15.05, current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
 
 ## Replacement procedure
 
