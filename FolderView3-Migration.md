@@ -1,6 +1,6 @@
 # FolderView3 Migration
 
-Version **2026.10.15.05** restores the coordinated FolderView3 preview for folders, rules, defaults, startup settings, and appearance. Migration is optional and replaces both folder types and saved preferences after confirmation.
+Version **2026.10.15.06** restores the coordinated FolderView3 preview for folders, rules, defaults, startup settings, and appearance. Migration is optional and replaces both folder types and saved preferences after confirmation.
 
 ## Current release paths and limitation
 
