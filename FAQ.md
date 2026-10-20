@@ -74,7 +74,7 @@ A due-check found no changes to folders/saved preferences, or there were no fold
 
 ## Why did the Stopped badge turn on after updating?
 
-2026.10.20.03 enables Stopped once for existing Docker and VM configurations on the first preference load so the corrected badge behavior is visible. Turn it off again in Filters and view settings if desired; that choice remains saved. Existing Running and Docker Updates choices are preserved.
+2026.10.20.04 enables Stopped once for existing Docker and VM configurations on the first preference load so the corrected badge behavior is visible. Turn it off again in Filters and view settings if desired; that choice remains saved. Existing Running and Docker Updates choices are preserved.
 
 ## Why are there several kinds of templates?
 
