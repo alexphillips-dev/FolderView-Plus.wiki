@@ -59,7 +59,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 
 ## Current release captures
 
-For 2026.10.20.07, additional privacy-reviewed captures remain pending for the optional Docker title and font/formatting controls, selective Clone/Copy/Paste menus and clipboard review, enabled badge defaults, the readable Latest backup badge, and dated Logs with a Skipped scheduled-check reason. Existing written instructions cover these controls. Earlier current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
+For 2026.10.20.09, additional privacy-reviewed captures remain pending for the optional Docker title and font/formatting controls, selective Clone/Copy/Paste menus and clipboard review, enabled badge defaults, the readable Latest backup badge, and dated Logs with a Skipped scheduled-check reason. Existing written instructions cover these controls. Earlier current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
 
 ## Replacement procedure
 

@@ -83,6 +83,8 @@ Docker and VM widgets support Classic, Legacy, Full Width, Accordion, Inset, Com
 - Docker offers strict, balanced, and lenient scoring presets, stopped thresholds, update handling, and all-stopped handling. A warning threshold of 0 is valid. The critical threshold is normalized to at least warning + 5 percentage points, capped at 100; normalized values appear in Settings and remain consistent after reload. Per-folder overrides remain available.
 - VM health uses warning/critical vCPU and memory thresholds. Defaults are 16/32 vCPU and 32/64 GiB.
 
+Numeric entries in Filters and view settings keep your active edit if a background refresh or earlier save completes. Commit an entry by moving to the next field; validated or normalized values then appear in the control. Paired sliders stay synchronized with the entry.
+
 The centered Docker **Alerts** group shows the update button only when the folder has available updates. **Health details** opens readable member/update/score cards with an inline score such as 85/100, policy thresholds, and reasons. Status color supplements the written health label. The footer includes the matching health filter and Close; long details scroll inside the dialog.
 
 ## Privacy settings
