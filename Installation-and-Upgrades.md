@@ -116,7 +116,7 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.20.04
+## Upgrade notes for 2026.10.20.05
 
 Hard-refresh Settings, Docker, VMs, and Dashboard after updating. Running, Stopped, and Docker Updates badges default to on; Stopped is enabled once for existing Docker/VM configurations on the first preference load. You can disable it again afterward, and that choice stays saved. Existing Running and Updates choices remain unchanged.
 
