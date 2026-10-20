@@ -30,6 +30,10 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, interfac
 
 When enabled, FolderView Plus applies masking to supported rendered text, copied text, labels, tooltips, action/menu content, link targets, and rows observed after initial load. It does not rewrite Docker or VM configuration.
 
+## Custom Docker title and fonts
+
+The optional custom Docker page title is hidden while Privacy and **Mask names and icons** are enabled. Its 18 bundled fonts are served by the Unraid host; the font picker does not request external font services. Use fictional title text when capturing Settings, because configuration controls themselves are not a replacement for privacy review.
+
 ## Quick finder
 
 Docker and VM search result names, identifying icons, and containing folder paths follow **Mask names and icons**, including selected results and fallback icons. The search field, placeholder, and typed query remain readable so searching works while Privacy is enabled.

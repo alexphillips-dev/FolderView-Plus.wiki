@@ -6,7 +6,7 @@ FolderView Plus provides three complementary evidence surfaces: Advanced Logs fo
 
 ## Logs
 
-Open **Advanced -> Logs** for recent imports, exports, backups, restores, deletes, clears, undo operations, diagnostics exports, and related success/warning/failure events. Selected server-recorded Docker/VM recovery events join the browser feed, newest first, with change counts and partial outcomes where available. Status labels and icons distinguish complete, attention, issue, and information; rows stay neutral. Routine informational notices and successful background diagnostics are omitted.
+Open **Advanced -> Logs** for recent imports, exports, backups, restores, deletes, clears, undo operations, diagnostics exports, and related success/warning/failure events. Selected server-recorded Docker/VM recovery events join the browser feed, newest first, with change counts and partial outcomes where available. Larger text and localized dates plus times identify when events occurred. Status labels and icons distinguish Complete, Skipped, Attention, Issue, and Information; rows stay neutral. A skipped scheduled backup explains whether configuration was unchanged or empty, the configured interval, and the retained backup time when available. An unchanged check retains its recovery snapshot and does not mean a backup failed. Routine informational notices and successful background diagnostics are omitted.
 
 The current browser retains up to 100 entries for 30 days across navigation and refresh. History is not shared between browsers/devices and clearing browser site data removes it. **Refresh** loads current server events; **Clear** removes the saved feed and prevents cleared events from reappearing. Clearing the feed does not erase server recovery history or undo configuration changes. Captured browser event details avoid raw names and paths.
 
@@ -27,7 +27,9 @@ Open `Advanced -> Diagnostics` to:
 
 The GitHub shortcut uses a subtle theme-aware burgundy accent matching the Export button's treatment. It opens a separate tab and leaves Diagnostics available. Review the sanitized preview and export a bundle before attaching it to a report; the shortcut does not submit an issue or upload diagnostics automatically. Include the reproduction steps, installed version/channel, browser, and a privacy-reviewed screenshot for visual defects. Clear identifying Quick finder query text before capturing a screenshot.
 
-**Backup readiness** summarizes Docker/VM snapshot metadata and age. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
+Routine server scheduler check timestamps and history stay in memory and reset at server restart; actual backup files remain saved. The browser feed has its own 30-day retention and may retain previously loaded events.
+
+**Backup readiness** summarizes Docker/VM snapshot metadata and age. It recognizes a recent successful unchanged check without hiding a stopped scheduler. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 
 ### Recommended repairs
 

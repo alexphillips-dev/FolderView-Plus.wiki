@@ -74,9 +74,23 @@ The action sheet is context-sensitive. Depending on type, state, lock, hierarchy
 
 Review destructive confirmations. Deleting a branch can affect nested folders, and runtime actions can affect several workloads at once.
 
+## Clone and copy folder settings
+
+On Docker, open a folder's **Clone** menu:
+
+- **Clone folder** uses the existing full-folder clone workflow and suggests an unused copy name.
+- **Clone settings only** creates an empty folder with the source appearance, layout/previews, and behavior. It omits members, matching rules, custom actions, and member-specific WebUI profiles.
+- **Copy Folder Settings** copies all portable settings or only **Appearance**, **Layout and previews**, **Behavior**, or **Custom actions**.
+- **Paste settings from…** lets you apply all copied categories or one available category. Choices that were not copied explain why they are unavailable.
+- **View copied settings…** shows the source, copy date/time, included categories, and counts. **Clear copied settings** removes that copied profile.
+
+Copy uses a brief notification. Before a real paste, review the changed categories and source, then confirm. Other categories, membership, matching rules, WebUI profiles, and child order stay intact. Portable custom actions exclude actions tied to specific members. An identical paste reports that no change is needed and creates no backup; a real paste creates a safety snapshot. If the destination or clipboard changes during review, refresh and preview again.
+
+> **Screenshot placeholder — selective settings transfer:** capture Clone, Copy/Paste category submenus, clipboard details, and the confirmation with fictional folders.
+
 ## Folder defaults
 
-Docker and VM view settings can save defaults for newly created folders. **Save as defaults** changes the starting values for future folders and does not rewrite existing folders. **Apply to all** is a separate explicit bulk operation that intentionally applies supported defaults to existing folders after review. **Clear defaults** returns future folders to the normal plugin baseline.
+Docker and VM view settings can save defaults for newly created folders. **Save as defaults** changes the starting values for future folders and does not rewrite existing folders. **Apply to all** is a separate explicit bulk operation that intentionally applies supported defaults to existing folders after review. **Clear defaults** removes the complete saved starting profile and returns future folders to the normal plugin baseline. Saving another profile replaces the previous one, including removing omitted settings/actions. **Apply to all** reports separate Updated, Unchanged, and Skipped counts; matching folders are not falsely reported as updated.
 
 Use **Edit folder defaults** directly below the Docker or VM summary in Settings to open the saved profile, including imported FolderView3 defaults. Change its icon, appearance, preview, or transferable actions and choose **Save as defaults**. The defaults editor does not create a folder, assign members, or change existing folders. Docker and VM defaults remain separate. Name, parent, membership, and member-specific WebUI profiles are not part of the saved default profile.
 

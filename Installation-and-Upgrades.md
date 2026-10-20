@@ -116,6 +116,12 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
+## Upgrade notes for 2026.10.20.03
+
+Hard-refresh Settings, Docker, VMs, and Dashboard after updating. Running, Stopped, and Docker Updates badges default to on; Stopped is enabled once for existing Docker/VM configurations on the first preference load. You can disable it again afterward, and that choice stays saved. Existing Running and Updates choices remain unchanged.
+
+The Docker title is optional and disabled by default. Scheduled backups keep saved custom schedules and check for changes at the configured interval; a **Skipped** event with an unchanged configuration preserves the existing recovery point. Routine server check history resets at restart, but backup files remain saved. See [Settings Reference](Settings-Reference) and [Scheduled backups](Backup-Recovery-and-Migration#scheduled-backups).
+
 ## Icon asset pack
 
 The large third-party icon library is versioned separately from the core package.

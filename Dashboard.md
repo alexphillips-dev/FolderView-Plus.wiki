@@ -28,7 +28,7 @@ Accordion keeps ancestors open when a nested folder expands while collapsing sib
 
 Enabled accent bars have their own space beside the folder artwork in collapsed and expanded cards. Hover animations respond to the header, preserve the configured accent color, and respect reduced motion.
 
-Dashboard preferences can show an expand toggle, dim collapsed cards, show folder labels, and control previews. Docker can use native or advanced preview context, click or hover trigger, a selected graph, and a configurable graph time window.
+Dashboard preferences can show an expand toggle, dim collapsed cards, show folder labels, and control previews. Docker can use native or advanced preview context, click or hover trigger, a selected graph, and a configurable graph time window. Select **None** for no graph; that selection remains saved and displayed after reopening Settings.
 
 The quick-action rail can provide layout cycling, expand/collapse all, running-only filtering, health emphasis, compact density, reset view, and a Settings shortcut. Available controls depend on the widget and current state.
 

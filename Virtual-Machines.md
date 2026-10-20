@@ -29,6 +29,10 @@ Names, icons, and containing paths follow the VM **Mask names and icons** choice
 >
 > Capture VM-only results and native Actions/log availability using fictional names, in desktop and smartphone layouts.
 
+## Status badges and live view settings
+
+Running and Stopped badges are enabled by default. The first preference load after this update enables Stopped once for existing VM settings; turn it off again if desired, and the choice stays saved. Existing Running choices remain unchanged. The matching indicators remain consistent during initial rendering and live updates. Changes to badge or empty-folder visibility update an already-open VM page, including changes from another browser tab, without deleting folders or native rows.
+
 ## VM-specific information
 
 The Settings table can show Autostart and Resources columns. VM health uses configurable warning and critical thresholds for vCPU and memory. These summaries flag unusual allocations; they do not change VM definitions.

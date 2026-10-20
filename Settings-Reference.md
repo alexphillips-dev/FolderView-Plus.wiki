@@ -46,8 +46,8 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | Status | Display detail | Simple, Balanced, Detailed | Amount of status information shown. |
 | Status | Trend and attention accent | On | Adds state-change context and visual attention. |
 | Status | Stopped warning threshold | 60%, range 0–100 | Warning point for stopped-member summaries. |
-| Badges | Running | On | Shows running counts. |
-| Badges | Stopped | Off | Shows stopped counts. |
+| Badges | Running | On | Shows the running status indicator. |
+| Badges | Stopped | On | Shows the stopped status indicator. The first preference load after this update enables it once for existing Docker and VM configurations; you can turn it off again afterward. |
 | Badges | Updates | Docker only, on | Shows update availability. |
 | Runtime | Live refresh | Off | Periodically reconciles runtime state. |
 | Runtime | Refresh interval | 20 seconds, range 10–300 | Frequency when live refresh is enabled. |
@@ -56,17 +56,31 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | Runtime | Lazy threshold | 30, range 10–200 | Folder/member scale at which lazy preview begins. |
 | Runtime | Theme compatibility | Auto, Host, Safe, High contrast | How runtime colors/tokens are resolved. |
 
-Docker also provides `FolderView`, `Host list`, and `Command` page-view modes.
+Docker also provides `FolderView`, `Host list`, and `Command` page-view modes. The eight-card Docker grid keeps title appearance in **Layout** and status calculation/detail, attention, warning, empty-folder, and badge controls in **Status and badges**. Other cards remain Runtime, Folder defaults, Dashboard, Health summary & Docker scoring, Privacy masking, and Columns.
+
+All badge types are enabled for a new configuration. Existing Running and Docker Updates choices remain saved; the Stopped choice is enabled once on upgrade, after which user changes persist. Badge and empty-folder visibility changes update already-open Docker/VM pages, including from another tab. Docker page-view changes also refresh the open page. Global badge choices control the corresponding indicators; per-folder update-column overrides remain authoritative.
+
+## Custom Docker page title
+
+Open **Settings -> FolderView Plus -> Basic -> Docker -> Filters and view settings -> Layout** and enable the Docker page title. It is disabled by default; enabling it starts with **Change Me!**. Set the text, font, size, color, and any combination of **Bold**, **Italic**, **Underline**, and **Strikethrough**. Changes save automatically and the live preview shows the appearance. **Reset appearance** restores the title formatting defaults.
+
+The title appears at the far left above the Docker containers while the existing right-side controls keep their position. On narrow screens it sits above the controls. Disabling the title retains the saved text and formatting. Privacy with **Mask names and icons** hides the title.
+
+The font picker offers 22 choices, including 18 bundled fonts, and displays each font name in its typeface. Fonts are served from your Unraid host. Use arrows to navigate, type a font name to find it, Enter to select, or Escape to cancel. Text supports up to 100 characters; size accepts 14–48 px and defaults to 28 px.
+
+> **Screenshot placeholder — Docker title:** capture the Layout controls, compact font previews, all four formatting options, and the left-aligned Docker heading on desktop and phone using fictional text.
+
+
 
 ## Dashboard settings
 
-Docker and VM widgets support Classic, Legacy, Full Width, Accordion, Inset, Compact Matrix, and Embossed layouts. Controls also cover expand toggle, dimmed collapsed cards, folder labels, and privacy masks. Docker additionally supports native or advanced preview context, click or hover trigger, graph selection, and graph time window.
+Docker and VM widgets support Classic, Legacy, Full Width, Accordion, Inset, Compact Matrix, and Embossed layouts. Controls also cover expand toggle, dimmed collapsed cards, folder labels, and privacy masks. Docker additionally supports native or advanced preview context, click or hover trigger, graph selection, and graph time window. Choosing graph **None** stays selected after saving and reopening Settings.
 
 ## Health settings
 
 - Health cards are enabled by default.
 - Runtime summary badges are optional.
-- Docker offers strict, balanced, and lenient scoring presets, stopped thresholds, update handling, and all-stopped handling.
+- Docker offers strict, balanced, and lenient scoring presets, stopped thresholds, update handling, and all-stopped handling. A warning threshold of 0 is valid. The critical threshold is normalized to at least warning + 5 percentage points, capped at 100; normalized values appear in Settings and remain consistent after reload. Per-folder overrides remain available.
 - VM health uses warning/critical vCPU and memory thresholds. Defaults are 16/32 vCPU and 32/64 GiB.
 
 The centered Docker **Alerts** group shows the update button only when the folder has available updates. **Health details** opens readable member/update/score cards with an inline score such as 85/100, policy thresholds, and reasons. Status color supplements the written health label. The footer includes the matching health filter and Close; long details scroll inside the dialog.
@@ -97,6 +111,10 @@ Appearance also provides color preset previews, **Undo preset preview**, and **S
 ## Recovery schedule reference
 
 New Docker and VM schedules are enabled every hour with retention of 25 snapshots. Existing saved schedules keep their enabled state and interval. Interval accepts 1–168 hours and retention accepts 1–200. The five-minute cron poll only checks whether a type is due. **Run scheduler now** runs that due-check; it does not override the configured interval. Routine moves, reorders, preference changes, and pins do not create one snapshot per action.
+
+When due, a scheduled check saves only changed folders/preferences relative to the latest usable backup. Unchanged or empty configurations show **Skipped** and the reason in Logs. Existing snapshots are retained. Routine check timestamps and server history stay in memory and reset at restart, while saved backup files remain. Recent unchanged checks count toward backup health without treating a stopped scheduler as healthy.
+
+Saving defaults replaces the complete saved starting profile; clearing defaults removes it for future folders. **Apply to all** reports Updated, Unchanged, and Skipped counts, including a no-op with zero updates.
 
 Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 

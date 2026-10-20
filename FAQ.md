@@ -68,6 +68,14 @@ FolderView Plus detected an unknown or future host surface and chose not to inje
 
 Copy the entire `/boot/config/plugins/folderview.plus` directory off-server. Environment export is portable configuration, but it does not contain uploaded custom-icon binaries, saved folder-template files, or local history. Type-specific snapshots remain useful for quick Docker/VM rollback.
 
+## Why did a scheduled backup show Skipped?
+
+A due-check found no changes to folders/saved preferences, or there were no folders to snapshot. Read the reason, interval, and retained backup time in Advanced Logs. Unchanged checks retain existing recovery points; manual backups remain available. See [Scheduled backups](Backup-Recovery-and-Migration#scheduled-backups).
+
+## Why did the Stopped badge turn on after updating?
+
+2026.10.20.03 enables Stopped once for existing Docker and VM configurations on the first preference load so the corrected badge behavior is visible. Turn it off again in Filters and view settings if desired; that choice remains saved. Existing Running and Docker Updates choices are preserved.
+
 ## Why are there several kinds of templates?
 
 Starter folder templates create an initial layout, rule templates build common matchers, saved folder templates reuse folder settings, and Setup Assistant presets remember wizard choices in the browser. See [Automation, Rules, and Templates](Automation-Rules-and-Templates#know-the-four-reusable-systems).

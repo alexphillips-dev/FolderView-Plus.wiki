@@ -16,6 +16,16 @@ Changing views does not delete folder configuration. **Reset view** clears tempo
 >
 > Capture the View menu with FolderView, Host list, and Command choices. Use test container names and enable Privacy before capture.
 
+## Custom Docker page title
+
+Open **Settings -> FolderView Plus -> Basic -> Docker -> Filters and view settings -> Layout** and enable the Docker page title. It is disabled by default; enabling it starts with **Change Me!**. Set the text, font, size, color, and any combination of **Bold**, **Italic**, **Underline**, and **Strikethrough**. Changes save automatically and the live preview shows the appearance. **Reset appearance** restores the title formatting defaults.
+
+The title appears at the far left above the Docker containers while the existing right-side controls keep their position. On narrow screens it sits above the controls. Disabling the title retains the saved text and formatting. Privacy with **Mask names and icons** hides the title.
+
+The font picker offers 22 choices, including 18 bundled fonts, and displays each font name in its typeface. Fonts are served from your Unraid host. Use arrows to navigate, type a font name to find it, Enter to select, or Escape to cancel. Text supports up to 100 characters; size accepts 14–48 px and defaults to 28 px.
+
+> **Screenshot placeholder — Docker title:** capture the Layout controls, compact font previews, all four formatting options, and the left-aligned Docker heading on desktop and phone using fictional text.
+
 ## Quick finder
 
 Click the borderless magnifying glass to the left of Basic/Advanced, or press **Ctrl+K** (**Command+K** on macOS). The search field expands with the toolbar; results appear only after you type. Clearing the query hides the results, and closing search clears the query. Escape or clicking outside closes it. If native view controls are unavailable, search appears above the table.
@@ -92,6 +102,20 @@ The folder editor's **Context** setting controls what happens when the rest of a
 
 Preview Rows `2`, `3`, `4`, and `Unlimited` retain the same interaction in every visible row. WebUI, logs, console, and other quick actions remain separate and do not open the container menu.
 
+## Clone and copy folder settings
+
+On Docker, open a folder's **Clone** menu:
+
+- **Clone folder** uses the existing full-folder clone workflow and suggests an unused copy name.
+- **Clone settings only** creates an empty folder with the source appearance, layout/previews, and behavior. It omits members, matching rules, custom actions, and member-specific WebUI profiles.
+- **Copy Folder Settings** copies all portable settings or only **Appearance**, **Layout and previews**, **Behavior**, or **Custom actions**.
+- **Paste settings from…** lets you apply all copied categories or one available category. Choices that were not copied explain why they are unavailable.
+- **View copied settings…** shows the source, copy date/time, included categories, and counts. **Clear copied settings** removes that copied profile.
+
+Copy uses a brief notification. Before a real paste, review the changed categories and source, then confirm. Other categories, membership, matching rules, WebUI profiles, and child order stay intact. Portable custom actions exclude actions tied to specific members. An identical paste reports that no change is needed and creates no backup; a real paste creates a safety snapshot. If the destination or clipboard changes during review, refresh and preview again.
+
+> **Screenshot placeholder — selective settings transfer:** capture Clone, Copy/Paste category submenus, clipboard details, and the confirmation with fictional folders.
+
 ## Custom WebUI profiles
 
 Custom WebUI profiles let one Docker folder keep multiple named launch sets such as **Media Admin**, **Monitoring**, or **Daily Tools**. The original **Open all WebUIs** action remains available; a profile opens only the direct folder members selected for that profile.
@@ -152,6 +176,10 @@ Branch commands include descendants. Review displayed eligible counts before con
 > Capture one branch card with state counts and the five command buttons. Use disposable test containers.
 
 ## Status, health, and alerts
+
+Running, Stopped, and Updates badges are enabled by default. On the first preference load after this update, Stopped is enabled once for existing Docker and VM settings, and you may disable it again afterward; existing Running and Updates choices remain saved. These choices control the matching status indicators through initial rendering, nested aggregation, and live status changes.
+
+Badge visibility, empty-folder visibility, and page-view changes also refresh an already-open Docker page, including changes from another browser tab. Folder expansion and native rows are preserved.
 
 Folder summaries can show running/stopped/update badges, state details, trends, attention accents, and a runtime health badge. Docker health presets control how stopped percentages, updates, and all-stopped conditions affect severity. These are presentation and operator-awareness tools; they do not change container state.
 

@@ -43,6 +43,12 @@ Schedules are stored separately for Docker and VMs.
 
 The installer registers a cron poll that runs every five minutes. That poll does not create a snapshot every five minutes; it checks whether the selected type's configured interval is due. **Run scheduler now** invokes the same due-check immediately. Retention is applied per type after a new snapshot is written.
 
+At each due-check, folders and saved preferences are compared with the latest usable backup. If they match, the check is **Skipped** and the existing snapshot remains the recovery point. Empty configurations are skipped too. Missing or invalid recovery points are not treated as a valid unchanged backup. Skipping does not prune older backups, write a duplicate snapshot, or change configuration revisions. **Create Backup Now** and transactional safety snapshots retain their explicit behavior.
+
+**Advanced -> Logs** explains the skip reason, configured interval, and retained backup time when available. Check timestamps and routine server check history stay in RAM to reduce USB writes and reset at restart; saved backup files remain. Backup readiness recognizes recent unchanged checks without concealing a stopped scheduler.
+
+History uses readable **Latest** and **Empty** badges. Selecting a snapshot keeps Restore, Download, and Delete together, including on smaller screens.
+
 Existing saved schedules retain their enabled state and interval. Change or disable scheduling deliberately in Recovery. Switching Docker/VM loads that source's values. Scheduling runs independently of opening Settings or reading folders.
 
 ## Safety snapshots, checkpoints, and undo
