@@ -12,6 +12,8 @@ FolderView Plus enhances the Unraid Docker page without replacing container conf
 
 Changing views does not delete folder configuration. **Reset view** clears temporary toolbar filters and returns to the normal unfiltered state.
 
+Background status and preference refreshes preserve keyboard focus on the matching enabled toolbar control, including open View/Tools menu items. Use Arrow Down to open a focused menu, arrow keys to move, Enter to activate, and Escape to close it. Focus elsewhere on the page stays where you placed it.
+
 > **Screenshot placeholder — Docker view menu**
 >
 > Capture the View menu with FolderView, Host list, and Command choices. Use test container names and enable Privacy before capture.
