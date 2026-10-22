@@ -2,6 +2,18 @@
 
 FolderView Plus combines per-folder styling, built-in and custom icons, named appearance profiles, managed imported themes, compatibility modes, shared runtime tokens, and optional custom CSS.
 
+## Find the theme controls
+
+Open **Settings -> FolderView Plus -> Advanced -> Themes** for host-theme status, GitHub theme scanning/import, and managed-theme activation, updates, disabling, and removal. **Appearance**, immediately below Themes, contains the **Customization layer**: profiles, scopes, presets, token controls, preview, and custom CSS. Switching between the two tabs preserves the current customization draft. Save the layer in Appearance when ready.
+
+The **Active theme** card describes the detected host theme. Aurora Theme is detected from its enabled colors stylesheet, even with Aurora's Page enhancements disabled. If Aurora's colors are disabled or the theme is switched off for that browser, the card falls back to the native Unraid theme. Host themes are configured through Unraid, not imported into FolderView Plus automatically.
+
+**Active managed theme** and **Managed themes** describe only themes imported into FolderView Plus. Aurora can be the active host theme while the managed count is zero. **Disable managed theme** is unavailable when no imported theme is active.
+
+> **Screenshot placeholder — Themes and Appearance tabs**
+>
+> Capture Themes with Aurora as the active host theme and zero managed themes, then Appearance with its Customization layer. Use fictional profiles and capture light/dark desktop/mobile views.
+
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/theme-dark-mode.png" alt="FolderView Plus dark theme"></p>
 
 ## Icon sources
@@ -61,12 +73,14 @@ Empty responses, timeouts, and authorization failures stop the upload without au
 
 | Mode | Use |
 | --- | --- |
-| Auto | Detect the host theme and resolve the normal shared tokens. |
-| Host | Follow host-provided values closely. |
+| Auto | Detect the active host palette and inherit supported text, accent, surface, border, and button variables. |
+| Host | Follow supported host-provided values closely, including modern theme colors. |
 | Safe | Use a conservative palette when host variables are unreliable. |
 | High contrast | Increase visual separation and readability. |
 
 Compatibility mode controls how FolderView Plus integrates with the current host theme. It is separate from managed imported themes and appearance profiles.
+
+Auto and Host follow supported palette changes across Settings, Docker, VMs, Dashboard, and the folder editor. Saved customization colors remain active through host-theme refreshes; removing an override restores the surrounding theme. Safe and High contrast retain recovery palettes. Explicit per-folder status choices remain authoritative. See [Aurora Theme](Compatibility-and-Performance#aurora-theme) for the separate page-layout limitation.
 
 ## Appearance profiles
 
@@ -97,12 +111,12 @@ Color presets **Inherited**, **Orange**, **Blue**, **Green**, and **Muted** prev
 
 ## Managed imported themes
 
-Theme Workspace can scan a supported public GitHub source, preview discovered theme files, import a selected theme, and manage installed themes. Imported themes remain inactive until explicitly activated.
+**Advanced -> Themes** can scan a supported public GitHub source, preview discovered theme files, import a selected theme, and manage imported themes. Imported themes remain inactive until explicitly activated. Customize their token/CSS layer in **Appearance**.
 
 Available lifecycle actions include:
 
 - Activate, deactivate, and delete.
-- Customize tokens/CSS.
+- Customize tokens/CSS in Appearance.
 - Check for source updates.
 - Preview individual or bulk update plans.
 - Update one theme or a selected group.
@@ -111,9 +125,9 @@ Review a source before importing. Do not paste credentials or private access tok
 
 Advanced capacity limits are 24 managed themes, 16 files per theme, 256 KiB per theme file, and 64 KiB for a custom-CSS layer.
 
-> **Screenshot placeholder — Theme Workspace**
+> **Screenshot placeholder — managed themes**
 >
-> Capture managed themes, activation state, update status, tokens, and a preview using a public test theme. Do not include private repository URLs or credentials.
+> Capture Themes with a managed theme, activation state, and update status using a public test theme. Capture token edits and preview separately in Appearance. Do not include private repository URLs or credentials.
 
 ## Runtime tokens and custom CSS
 

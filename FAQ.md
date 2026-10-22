@@ -58,7 +58,11 @@ No. The wiki explains current concepts; [GitHub releases](https://github.com/ale
 
 ## Can I customize CSS?
 
-Yes, but prefer Theme Workspace tokens and documented stable selectors. Broad custom CSS/JS is a common cause of clipping, blank pages, and observer conflicts.
+Yes. Use **Advanced -> Appearance -> Customization layer** for profile tokens and CSS, and **Advanced -> Themes** for GitHub imports and managed-theme actions. Prefer documented tokens and stable selectors. Broad custom CSS/JS is a common cause of clipping, blank pages, and observer conflicts.
+
+## Why does Aurora show zero managed themes?
+
+The active host theme and imported managed themes are separate. Aurora appears in **Active theme** while **Managed themes** stays at zero until you import a theme into FolderView Plus. Keep Aurora configured through Unraid. If Docker folders compress or move, disable Aurora's Page enhancements while retaining its colors and fonts; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
 
 ## Why does safe mode leave the native Docker page unchanged?
 

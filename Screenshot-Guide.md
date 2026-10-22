@@ -33,7 +33,7 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | Medium | Folder Editor | Preview tab with member/child inclusion. |
 | Medium | Folder Editor | Custom folder action configuration. |
 | Medium | Appearance, Icons, and Themes | Third-party icon picker. |
-| Medium | Appearance, Icons, and Themes | Theme Workspace tokens and preview. |
+| Medium | Appearance, Icons, and Themes | Themes with host/managed status and imports; separate Appearance Customization layer with tokens and preview. |
 | Medium | Setup Assistant | Review step with impact/safety mode. |
 | Medium | Automation, Rules, and Templates | Bulk assignment plan/review. |
 | Medium | Docker Start Order | Custom startup batches. |
@@ -58,6 +58,8 @@ The Wiki retains the banner and representative Setup Assistant, Docker runtime, 
 | Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
 
 ## Current release captures
+
+For **2026.10.22.04**, privacy-reviewed live Unraid captures remain pending for Themes above Appearance in the desktop rail/mobile picker, Aurora as the active host theme with zero managed themes, light/dark customization previews, and Docker toolbar buttons alongside Aurora's native actions. The tab and appearance instructions describe the released behavior; the compatibility page explains why Aurora Page enhancements must remain disabled until upstream support is available.
 
 For 2026.10.20.11, additional privacy-reviewed captures remain pending for the optional Docker title and font/formatting controls, selective Clone/Copy/Paste menus and clipboard review, enabled badge defaults, the readable Latest backup badge, and dated Logs with a Skipped scheduled-check reason. Existing written instructions cover these controls. Earlier current privacy-reviewed captures remain pending for the inline icon browser and upload cards, information tooltips and disabled controls, nested Basic rows, restored full FolderView3 preview/apply outcomes, and sanitized editor evidence. Written instructions describe the released behavior; no screenshot is presented as live-host validation.
 

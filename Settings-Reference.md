@@ -7,13 +7,13 @@ Open `Settings -> FolderView Plus`. Settings search matches visible labels and c
 | Mode | Purpose |
 | --- | --- |
 | Basic | Everyday Docker/VM folder lists, search, filters, sorting, add, import, export, clear, folder defaults, view/display preferences, and Setup Assistant. |
-| Advanced | Workflows: Operations, Bulk assignment, Rules, Docker start order. Appearance: Appearance. Support: Recovery, Diagnostics, Logs. |
+| Advanced | Workflows: Operations, Bulk assignment, Rules, Docker start order. Appearance: Themes, then Appearance. Support: Recovery, Diagnostics, Logs. |
 
 Preferences save automatically. Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.05.03 with fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.22.04 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 
@@ -104,11 +104,14 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | Recovery | Readiness summary, manual/scheduled snapshots, chooser-based compare, restore, download/delete, environment import/export, and Undo latest change. Additional tools offers installed/full-export FolderView3 migration with replacement preview; server-recorded outcomes appear in Logs. |
 | Operations | Folder runtime actions and reusable templates. |
 | Docker start order | Docker autostart order from folders or custom batches. |
-| Appearance | Named profiles with Global/Docker/VM/Dashboard scopes, managed themes, token editing, imports/updates, preview, and custom CSS. |
+| Themes | Active host-theme status, separate managed-theme status/count, GitHub scan/import, activation, disabling, update checks/plans, updates, and deletion. Host themes remain configured in Unraid. |
+| Appearance | Customization layer: named profiles with Global/Docker/VM/Dashboard scopes, color presets, token editing, preview, and custom CSS. |
 | Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
 | Logs | Up to 100 browser-local actions and selected server-recorded events for 30 days, with clear and refresh controls. |
 
-Appearance also provides color preset previews, **Undo preset preview**, and **Save as new profile**. Preview changes are not persisted until saved. See [Appearance profiles](Appearance-Icons-and-Themes#appearance-profiles).
+Themes appears directly above Appearance in desktop navigation and the mobile section picker. Aurora can appear as the active host theme with zero imported managed themes. Switching between the tabs retains the customization draft, and operation feedback remains visible in the relevant tab.
+
+Appearance also provides color preset previews, **Undo preset preview**, and **Save as new profile**. Preview changes are not persisted until saved. Auto and Host modes retain saved color overrides through theme refreshes; Safe and High contrast keep recovery colors. See [Appearance profiles](Appearance-Icons-and-Themes#appearance-profiles).
 
 ## Recovery schedule reference
 

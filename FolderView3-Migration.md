@@ -40,7 +40,7 @@ Imported appearance profiles, including reusable presets and styles from disable
 
 Saved `order-docker.json` and `order-vm.json` snapshots take priority over folder-record order. Missing or invalid snapshots fall back to configuration order. The preview reports duplicate or unknown references that were skipped. Positions of unassigned containers or VMs between folders on the native Unraid page are not imported.
 
-Custom CSS retains its recognized Docker, VM, and Dashboard scopes, including filenames targeting several pages. Styles in `.disabled` directories become separate inactive profiles; unscoped CSS and generated theme files are excluded. Source metadata is informational and does not automatically enable managed updates. Scan the original source in Appearance if you want managed updates, and preview imported CSS before activation because selectors and variables can differ.
+Custom CSS retains its recognized Docker, VM, and Dashboard scopes, including filenames targeting several pages. Styles in `.disabled` directories become separate inactive profiles; unscoped CSS and generated theme files are excluded. Source metadata is informational and does not automatically enable managed updates. Scan the original source in **Advanced -> Themes** if you want managed updates, and preview imported CSS before activation because selectors and variables can differ. Imported customization profiles remain in Appearance.
 
 After migration, use **Edit folder defaults** under Docker or VMs in Settings to inspect or change the imported starting profile without creating a folder. Saving defaults affects future folders; applying them to existing folders requires the separate **Apply to all** action.
 

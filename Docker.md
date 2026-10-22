@@ -155,6 +155,8 @@ The responsive Action Bar provides:
 
 Unassigned/update/health filters are temporary and do not rewrite saved folder order or visibility. **Show/Hide empty folders** changes the persisted `hideEmptyFolders` preference. Reset view clears the temporary filter/focus state and returns all eligible rows.
 
+With Aurora's colors stylesheet enabled, the folder toolbar inherits its palette, font, padding, and button sizing so its controls and counters match the native Docker actions below. Controls continue wrapping on narrow screens. Aurora's Page enhancements still need an upstream FolderView Plus integration; disable them if folders move or compress. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+
 With **Hide Empty Folders** enabled, a parent remains visible when a child or deeper descendant contains an effectively grouped container, including regex matches. Entirely empty branches remain hidden. Toggles, folder-state refreshes, page reloads, and folder moves preserve that rule; a parent that loses its last populated child becomes hidden. Temporary filters and explicitly hidden folders still apply separately.
 
 > **Screenshot placeholder — Docker Action Bar**

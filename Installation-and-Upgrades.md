@@ -46,7 +46,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Version **2026.10.15.07** restores full FolderView3 migration and refreshes folder editing, icon selection, nested Settings rows, and Docker action feedback. It adds sanitized editor evidence and migration outcomes to Logs and support diagnostics. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and all language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, and schedules; no reset or migration is required. FolderView3 migration is a separate optional replacement operation: back up both plugins and review its preview before applying. If returning from dev, install the stable main manifest and verify its main update URL.
+Version **2026.10.22.04** follows supported active host palettes, separates **Advanced -> Themes** from **Appearance**, detects Aurora's color theme, matches its Docker toolbar sizing, and preserves saved customization colors through theme refreshes. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, profiles, and schedules; no reset or migration is required. If returning from dev, install the stable main manifest and verify its main update URL. Aurora's Page enhancements remain a separate upstream compatibility limit; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.
@@ -116,7 +116,13 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.20.11
+## Upgrade notes for 2026.10.22.04
+
+Use **Advanced -> Themes** for active host/managed-theme status, GitHub imports, and managed-theme actions. **Appearance** directly below keeps the Customization layer. Existing profiles and export/backup formats are retained. Aurora may be the active host theme while the imported managed-theme count is zero; configure host themes through Unraid.
+
+Auto and Host retain saved accent, panel, border, and status overrides through runtime theme refreshes. Removing an override restores inherited colors. Safe and High contrast keep recovery palettes. If Aurora moves or compresses Docker folder rows, disable **Page enhancements** in its settings, Apply, and hard-refresh while retaining its colors and fonts.
+
+### When also upgrading from before 2026.10.20.11
 
 Hard-refresh Settings, Docker, VMs, and Dashboard after updating. Running, Stopped, and Docker Updates badges default to on; Stopped is enabled once for existing Docker/VM configurations on the first preference load. You can disable it again afterward, and that choice stays saved. Existing Running and Updates choices remain unchanged.
 

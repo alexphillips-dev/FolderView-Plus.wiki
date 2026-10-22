@@ -3,7 +3,7 @@
 | Term | Meaning |
 | --- | --- |
 | Basic | Everyday Settings mode for Docker/VM folders and display preferences. |
-| Advanced | Settings mode containing eight workspaces grouped under Workflows, Appearance, and Support. |
+| Advanced | Settings mode containing nine workspaces grouped under Workflows, Appearance, and Support; Themes appears above Appearance. |
 | Folder map | Saved Docker or VM hierarchy, membership, and folder configuration. |
 | Direct member | Container/VM assigned to a folder itself, not through a child folder. |
 | Effective folder | The final folder selected after saved membership, labels, and rule evaluation. |
@@ -32,6 +32,7 @@
 | Stable (`main`) | Latest supported release channel. |
 | Development (`dev`) | Prerelease testing channel. |
 | Theme token | Scoped CSS variable used by FolderView Plus surfaces. |
+| Host theme | Active Unraid webGUI theme, such as Aurora; detected separately from themes imported into FolderView Plus. |
 | Appearance profile | Named Global/Docker/VM/Dashboard token and custom-CSS layers; one profile is active. |
 | Managed theme | Imported theme source tracked separately from compatibility mode and appearance profiles. |
 | Page diagnostics | Short-lived, allowlisted aggregate layout/runtime capture added to sanitized support evidence. |

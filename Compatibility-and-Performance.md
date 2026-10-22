@@ -46,9 +46,19 @@ Maintainers inspect upstream differences, update isolated fixtures where needed,
 ## Optional integrations
 
 - **Compose Manager:** supported where compatible metadata/markup exists; report versions and install order for conflicts.
-- **Custom themes:** use Auto/Safe/High contrast and shared theme tokens.
+- **Custom themes:** use Auto/Host to follow supported host palette variables; Safe/High contrast provide recovery palettes. Imported themes and saved profile customizations are separate layers.
 - **Custom CSS/JS:** legacy roots remain compatible, but third-party code is outside normal support boundaries until reproduced without overrides.
 - **User Scripts:** custom folder actions can invoke installed scripts; script behavior itself belongs to that plugin/script.
+
+### Aurora Theme
+
+FolderView Plus inherits supported Aurora colors, surfaces, borders, fonts, and button shapes in Auto and Host modes. Docker folder toolbar buttons match the native Aurora action-button sizing. **Advanced -> Themes** recognizes Aurora's enabled colors stylesheet separately from imported managed themes, including with Aurora's Page enhancements disabled.
+
+Aurora's Page enhancements also change layout and grouping. Reviewed Aurora **2026.10.22.1752** still recognizes the older `folder.view`, `folder.view2`, and `folder.view3` plugins rather than `folderview.plus`. Its Docker enhancer can pull container rows out of folders and compress folder rows. FolderView Plus palette support does not correct that upstream layout behavior.
+
+Until a compatible upstream integration is available, open **Settings -> User Utilities -> Aurora Theme**, set **Page enhancements -> Disabled**, Apply, then hard-refresh. **Colours and fonts** and your chosen navigation layout can remain enabled. This disables Aurora's page enhancements globally; saved FolderView Plus folder data is retained. Aurora's FolderView3 switch is not a complete FolderView Plus integration.
+
+Theme authors should use the repository's [layout ownership contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/THEME_API_CONTRACT.md#layout-ownership-for-theme-integrations). Test Docker, VMs, Dashboard, and Settings separately before enabling a new integration.
 
 ## Legacy Folder View compatibility
 

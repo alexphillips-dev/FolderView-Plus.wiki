@@ -177,6 +177,18 @@ FolderView Plus preserves native content during bootstrap rather than hiding the
 4. If a fixed color is intentional, choose it with the Text picker and verify contrast in every theme you use. **Lock status colors** preserves that explicit override.
 5. If the problem remains, reproduce it on the affected page and export a sanitized support bundle. In folder-integrity diagnostics, `textMode: theme` means no custom text color is active; `textMode: custom` confirms an explicit override.
 
+## Aurora compresses folders or moves containers to the bottom
+
+Update FolderView Plus and hard-refresh. Auto and Host modes support Aurora's palette and native toolbar sizing, but Aurora's Page enhancements must also recognize FolderView Plus before they can safely share Docker layout ownership. Reviewed Aurora 2026.10.22.1752 still recognizes the older Folder View plugins.
+
+Open **Settings -> User Utilities -> Aurora Theme**, set **Page enhancements -> Disabled**, Apply, and hard-refresh. Keep **Colours and fonts** enabled if wanted. This changes Aurora's page enhancements globally and preserves saved folder data. Do not recreate folders or clear configuration to repair the layout. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+
+## Aurora is missing from theme status or saved colors revert
+
+In **Advanced -> Themes**, compare **Active theme** with **Active managed theme**. Aurora is detected only while its enabled color stylesheet is loaded; an enhancer alone, disabled colors, or a browser-level Aurora-off choice does not count. A zero managed-theme count is normal when no themes have been imported into FolderView Plus. Host themes remain managed through Unraid.
+
+Use **Appearance -> Customization layer** to preview and save profile/scope colors. Auto and Host retain saved colors through theme refreshes. Safe and High contrast deliberately use recovery colors; remove a saved override to restore inheritance. If feedback or values are stale, confirm stable 2026.10.22.04 or newer, hard-refresh both Settings and the runtime page, and check the selected profile/scope. Capture page diagnostics and export a sanitized bundle if the problem persists.
+
 ## Folder rows refresh repeatedly
 
 Increase the live-refresh interval or disable it temporarily. Switch to Adaptive/Maximum performance, reduce preview depth, disable custom scripts, and look for host/plugin observers repeatedly rebuilding the same area.
