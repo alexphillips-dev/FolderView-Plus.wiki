@@ -187,7 +187,7 @@ Open **Settings -> User Utilities -> Aurora Theme**, set **Page enhancements -> 
 
 In **Advanced -> Themes**, compare **Active theme** with **Active managed theme**. Aurora is detected only while its enabled color stylesheet is loaded; an enhancer alone, disabled colors, or a browser-level Aurora-off choice does not count. A zero managed-theme count is normal when no themes have been imported into FolderView Plus. Host themes remain managed through Unraid.
 
-Use **Appearance -> Customization layer** to preview and save profile/scope colors. Auto and Host retain saved colors through theme refreshes. Safe and High contrast deliberately use recovery colors; remove a saved override to restore inheritance. If feedback or values are stale, confirm stable 2026.10.22.04 or newer, hard-refresh both Settings and the runtime page, and check the selected profile/scope. Capture page diagnostics and export a sanitized bundle if the problem persists.
+Use **Appearance -> Customization layer** to preview and save profile/scope colors. Auto and Host retain saved colors through theme refreshes. Safe and High contrast deliberately use recovery colors; remove a saved override to restore inheritance. If feedback or values are stale, confirm stable 2026.10.22.06 or newer, hard-refresh both Settings and the runtime page, and check the selected profile/scope. Capture page diagnostics and export a sanitized bundle if the problem persists.
 
 ## Folder rows refresh repeatedly
 
