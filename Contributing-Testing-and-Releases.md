@@ -87,6 +87,8 @@ Stable preparation inventories the full difference from the previous stable rele
 
 For a reviewed workflow, script, test, or documentation correction that changes no installed plugin files or package metadata, `bash scripts/release_prepare.sh --workflow-only --push-main` keeps the stable version and archive unchanged. It rejects runtime/package/SBOM changes and retains exact-candidate qualification and main push guards. Implement and validate the correction on dev before applying it to main.
 
+Functional and benchmark CI jobs use Ubuntu 24.04 with Node 24 LTS. Browser caches are separated by runner image, architecture, and engine so a hosted runner migration cannot reuse incompatible browser binaries.
+
 The release profile runs the full Chromium, Firefox, and WebKit fixtures once in parallel, plus focused light/dark desktop/mobile layout checks. CodeQL and OSV start alongside functional validation. Candidate dependency review retains high/critical vulnerability and approved-license checks. Main CI and the publisher reuse evidence only when the commit, tree, archive, dependencies, validation inputs, comparison baseline, trusted run, and original validation age match. Evidence expires after 24 hours; missing, changed, failed, cancelled, or expired evidence requires fresh qualification.
 
 The exhaustive theme matrix runs on schedule or with the explicit exhaustive profile. Performance-sensitive changes run component benchmarks and the affected Settings/Docker production startup surfaces; an explicit benchmark request retains full coverage. Browser smoke is an optional local subset, not another required release suite. Do not treat skipped checks as passes or relax budgets to make qualification pass.
