@@ -48,6 +48,8 @@ After migration, use **Edit folder defaults** under Docker or VMs in Settings to
 
 Migrated folders retain legacy ownership: explicit assignments anywhere take priority, then valid Docker labels, then regex in original source folder order. Display/startup placement uses saved folder order separately. Docker, VM, Dashboard, bulk actions, conflict reports, and Docker startup share this policy; native Plus rules retain their existing behavior. Imported existing folders receive effective inherited defaults while preserving explicit false/zero values, VM identity hints, and hidden preview choices.
 
+The shared rules contract keeps those effective ownership decisions consistent in diagnostics and previews. Separately, explicitly applying a rule-assignment preview is an authoring action that can move an existing migrated explicit/label owner to the reviewed rule destination. Preview alone is read-only; review those moves and the recovery backup before Apply. See [simulator and conflicts](Automation-Rules-and-Templates#simulator-and-conflicts).
+
 Overflow values become default, expand row, or scroll. Preview reports unsupported Dashboard animation/update highlighting, disabled/direct-WebUI context modes, and color locking. Review converted/unsupported setting counts before applying.
 
 ### Validation limits

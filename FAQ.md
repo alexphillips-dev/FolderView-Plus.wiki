@@ -6,7 +6,7 @@ No. It stores organization, presentation, and eligible action configuration. Nat
 
 ## Can one member appear in several folders?
 
-A member should normally have one effective folder. Overlapping rules and legacy labels can create conflicts; use the rule simulator/conflict inspector.
+Native Plus membership can combine manual, label, legacy-regex, and managed-rule sources. Primary display ownership places a live member under the first eligible folder in display order; that does not erase other effective membership. Migrated FolderView3 folders retain their own legacy ownership precedence. Use the [rule simulator and conflict inspector](Automation-Rules-and-Templates#simulator-and-conflicts) to understand overlap before applying assignments.
 
 ## Are Docker and VM folders shared?
 
@@ -62,7 +62,11 @@ Yes. Use **Advanced -> Appearance -> Customization layer** for profile tokens an
 
 ## Why does Aurora show zero managed themes?
 
-The active host theme and imported managed themes are separate. Aurora appears in **Active theme** while **Managed themes** stays at zero until you import a theme into FolderView Plus. Keep Aurora configured through Unraid. If Docker folders compress or move, disable Aurora's Page enhancements while retaining its colors and fonts; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+The active host theme and imported managed themes are separate. Aurora appears in **Active theme** while **Managed themes** stays at zero until you import a theme into FolderView Plus. Keep Aurora configured through Unraid. Current Aurora builds recognize Plus; update both plugins before applying an older Page enhancements workaround. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+
+## Why did Storage and paths report a retired Docker script?
+
+An earlier diagnostics update replaced the geometry module, but its old installed file could remain and trigger runtime integrity. Updating to **2026.10.27.05** removes that exact retired file automatically. No manual deletion or configuration reset is required. Other findings still need review; see [Storage and paths](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
 ## Why does safe mode leave the native Docker page unchanged?
 

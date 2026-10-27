@@ -26,6 +26,12 @@ Use **My groups** to save your own named collection of folder names and icons. *
 - Names must be unique among siblings; the same name may be meaningful in separate branches when no collision exists.
 - The maximum hierarchy depth is six levels. Shallow, purpose-driven branches are easier to operate.
 
+## Membership and display ownership
+
+Saved manual references, effective membership, currently available members, and primary display ownership serve different purposes. A temporarily unavailable saved member is retained for later recovery. A renderer places a live member under its first eligible owner in the selected display order; changing display order does not rewrite matching rules or manual assignments.
+
+Native Plus folders combine manual, legacy-regex, label, and managed-rule contributions. Migrated FolderView3 folders retain their legacy ownership precedence. Settings previews, Docker/VM/Dashboard grouping, diagnostics, folder actions, and Docker startup order use the shared membership rules while retaining their page-specific presentation and eligibility checks. Review [rule Apply behavior](Automation-Rules-and-Templates#simulator-and-conflicts) before materializing automatic matches into manual assignments.
+
 ## Ordering
 
 Basic Docker/VM nested rows use curved branches with circular endpoints and inset name panels. Drag and folder-action controls have separate spacing and a divider; branch guides follow the visible collapsed/filtered list. Mobile reorder remains available.

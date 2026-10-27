@@ -6,7 +6,11 @@
 | Advanced | Settings mode containing nine workspaces grouped under Workflows, Appearance, and Support; Themes appears above Appearance. |
 | Folder map | Saved Docker or VM hierarchy, membership, and folder configuration. |
 | Direct member | Container/VM assigned to a folder itself, not through a child folder. |
-| Effective folder | The final folder selected after saved membership, labels, and rule evaluation. |
+| Effective membership | Membership after manual, legacy-regex, label, and managed-rule contributions or the applicable FolderView3 ownership policy are evaluated. |
+| Manual members | Stored references retained even when a resource is temporarily unavailable. |
+| Live members | Effective members present in current inventory. |
+| Primary display owner | First eligible folder in explicit display order that renders a live member; distinct from effective membership. |
+| Rule-preview digest | Server identity binding the reviewed assignment plan to its configuration and matching facts; Apply revalidates it. |
 | Collapsed preview | Configured summary shown while a runtime folder is closed. |
 | Folder action sheet | Context-aware menu for folder editing, runtime actions, branch operations, and diagnostics. |
 | FolderView | Docker view that groups native rows into folders. |

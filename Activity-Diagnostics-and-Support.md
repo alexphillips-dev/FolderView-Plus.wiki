@@ -56,6 +56,14 @@ Saved-member repair verifies a fresh, complete Docker or VM inventory before rem
 
 Docker support bundles include aggregate startup-stage timings for provider preparation, runtime loading, data preparation, folder rendering, and deferred details. Container/folder identities are excluded. Cold/warm classification reflects the actual runtime load; synthetic performance benchmarks do not measure the server's PHP/network latency.
 
+### Aurora and idle Docker column evidence
+
+After updating and hard-refreshing Docker, leave the affected page visible for 60–90 seconds with the same Basic/Advanced view and theme settings. Column recording starts after five seconds and keeps a bounded history of widths, relative positions, direction reversals, alignment, and nearby host-refresh/plugin-width events. It distinguishes movement of the whole table from columns resizing. Sampling suspends when the page is hidden and resumes when appropriate.
+
+Then open Settings Diagnostics in the same browser and access origin, confirm the retained capture time, and export a sanitized support bundle. The bundle can report Aurora color/enhancement/navigation flags and renderer ownership alongside movement evidence. It omits raw theme asset URLs, page content, workload names, and arbitrary event text. A capture describes the observed session, not every possible theme configuration. See [idle movement](Troubleshooting#docker-columns-shift-left-and-right-while-idle).
+
+The Storage and paths card also includes installed runtime integrity. A leftover retired geometry script is removed automatically by the update installer in **2026.10.27.05**; other findings still require review. See [runtime findings](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
+
 > **Screenshot placeholder — Diagnostics health summary**
 >
 > Capture a healthy test installation showing core and advisory sections plus the support-bundle preview. Redact server identity and do not show full/raw bundle content.

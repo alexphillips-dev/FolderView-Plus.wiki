@@ -80,6 +80,12 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 ## Docker actions
 
+### Stable refresh and folder menus
+
+Stable **2026.10.27.05** preserves folder rows when lightweight and detailed replies contain equivalent container facts in different orders. Order-only differences no longer trigger repeated list rebuilds while idle. Real identity, image, relevant label, and membership changes still refresh grouping, while saved member and folder order remain authoritative.
+
+Folder menus stay within the viewport near the bottom of a page and can scroll when taller than the available space. Nested Clone/Copy/Paste menus remain usable, and submenu arrows stay at the right edge in native and Aurora themes. Test an open menu after scrolling and at phone widths when reporting clipping.
+
 Version **2026.10.15.07** reconciles native and API-prefixed container identities after Start, Stop, Pause, Resume, and Restart. Standalone containers and folder members refresh their native status in place and clear settled loading indicators while retaining native menus and grouping. Ambiguous shortened identities are not assigned to an arbitrary container. Hard-refresh Docker and Dashboard after updating, then test the original action through the native menu and the folder flow.
 
 Start, Stop, Pause, Resume, and Restart show a blue loading icon at the right of the affected folder's name cell. It disappears after success; partial failures or unconfirmed state leave a warning icon. Click it, or use Enter/Space while focused, to open progress or failure details. Dismiss a warning from its details; closing pending details leaves the action running. Duplicate actions on the same containers are blocked while pending. Start/Stop/Pause/Resume are confirmed against refreshed state; Restart reports accepted requests.
@@ -155,7 +161,7 @@ The responsive Action Bar provides:
 
 Unassigned/update/health filters are temporary and do not rewrite saved folder order or visibility. **Show/Hide empty folders** changes the persisted `hideEmptyFolders` preference. Reset view clears the temporary filter/focus state and returns all eligible rows.
 
-With Aurora's colors stylesheet enabled, the folder toolbar inherits its palette, font, padding, and button sizing so its controls and counters match the native Docker actions below. Controls continue wrapping on narrow screens. Aurora's Page enhancements still need an upstream FolderView Plus integration; disable them if folders move or compress. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+The toolbar can inherit usable host colors and native button metrics without relying on a theme name. Folder actions and filters have clearer separation, and the floating scroll control stays clear of Manage Folders, View, and Tools as controls wrap. Current Aurora builds recognize Plus; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme) before applying an older workaround.
 
 With **Hide Empty Folders** enabled, a parent remains visible when a child or deeper descendant contains an effectively grouped container, including regex matches. Entirely empty branches remain hidden. Toggles, folder-state refreshes, page reloads, and folder moves preserve that rule; a parent that loses its last populated child becomes hidden. Temporary filters and explicitly hidden folders still apply separately.
 

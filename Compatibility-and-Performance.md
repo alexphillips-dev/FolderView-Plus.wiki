@@ -54,9 +54,11 @@ Maintainers inspect upstream differences, update isolated fixtures where needed,
 
 FolderView Plus inherits supported Aurora colors, surfaces, borders, fonts, and button shapes in Auto and Host modes. Docker folder toolbar buttons match the native Aurora action-button sizing. **Advanced -> Themes** recognizes Aurora's enabled colors stylesheet separately from imported managed themes, including with Aurora's Page enhancements disabled.
 
-Aurora's Page enhancements also change layout and grouping. Reviewed Aurora **2026.10.22.1752** still recognizes the older `folder.view`, `folder.view2`, and `folder.view3` plugins rather than `folderview.plus`. Its Docker enhancer can pull container rows out of folders and compress folder rows. FolderView Plus palette support does not correct that upstream layout behavior.
+Aurora **2026.10.27.1922** recognizes `folderview.plus`. Its [reviewed implementation](https://github.com/Tunefish92/Aurora-Theme/blob/c9e9063da644530fd5aa69921723e12a498c001c/plugin/src/scripts/enhance.js) skips its competing Docker renderer and selected Dashboard handlers when Plus owns those surfaces. Use current versions of both plugins and hard-refresh after updating. This source review is not certification of every host, theme option, or viewport.
 
-Until a compatible upstream integration is available, open **Settings -> User Utilities -> Aurora Theme**, set **Page enhancements -> Disabled**, Apply, then hard-refresh. **Colours and fonts** and your chosen navigation layout can remain enabled. This disables Aurora's page enhancements globally; saved FolderView Plus folder data is retained. Aurora's FolderView3 switch is not a complete FolderView Plus integration.
+Older Aurora builds without Plus recognition can move stored rows or apply compact layouts to folder rows. Disabling **Page enhancements**, applying, and hard-refreshing remains a temporary comparison or workaround for those builds; colours, fonts, and navigation can remain enabled. Current builds do not require that blanket workaround solely because Plus is installed.
+
+Plus **2026.10.27.05** also fixes an independent idle Docker refresh loop caused by equivalent runtime responses arriving in different entry orders. Update Plus before attributing column movement to Aurora. If movement remains, record the exact Basic/Advanced view and theme settings, leave Docker visible for 60–90 seconds, then export a sanitized support bundle from Settings. See [idle column movement](Troubleshooting#docker-columns-shift-left-and-right-while-idle).
 
 Theme authors should use the repository's [layout ownership contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/THEME_API_CONTRACT.md#layout-ownership-for-theme-integrations). Test Docker, VMs, Dashboard, and Settings separately before enabling a new integration.
 
@@ -92,7 +94,9 @@ Benchmarks measure native-row visibility, grouping, Settings bootstrap, editor o
 
 Full production-script startup fixtures also cover Settings and Docker cold/warm loads, German/Arabic, zero missing translation keys, rendering completeness, and a representative 23-folder/51-container library alongside small/normal/extreme cases. Docker centers the completed tree once to reduce repeated measurements. Normal editor opens use cached versioned scripts; explicit recovery retries request fresh scripts. Support bundles expose aggregate startup timings without workload identities. Synthetic results do not measure a real server's PHP or network latency.
 
-Release validation selects benchmarks for performance-sensitive changes rather than measuring every surface on every run. Settings-only or Docker-only changes select that production startup surface; shared runtime or benchmark changes select both. VM/Dashboard changes retain component benchmarks and functional fixtures. Scheduled runs and explicit benchmark requests retain full startup coverage. Exhaustive theme checks are scheduled or explicitly requested, while releases retain focused light/dark desktop/mobile layout coverage. Timing failures require investigation and a focused retry, not an automatic budget increase.
+Routine component and production benchmark inventories are capped at **500 resources**. The retained 2,000-resource extreme scenario is excluded and recorded in reports; its timing qualification remains unresolved. A maintainer can explicitly request a larger investigation. Keeping an extreme fixture does not mean every release ran or passed it.
+
+Hosted validation selects benchmarks for performance-sensitive changes. Settings-only or Docker-only changes select that production surface; shared changes select both. VM/Dashboard changes retain component and functional coverage. Exhaustive theme checks are scheduled or explicitly requested, while releases retain focused light/dark desktop/mobile checks. Workspace performance checks follow the owner's explicit instructions separately from hosted CI. Timing failures require investigation and a focused retry, not an automatic budget increase.
 
 ## Tune a large installation
 
@@ -123,4 +127,4 @@ When reporting rendering problems, test:
 
 Unraid core defects, third-party theme/plugin code, browser extensions, and custom scripts are not maintained by FolderView Plus. Reports are still useful when they identify a reproducible integration conflict and include versions plus diagnostics.
 
-Authoritative technical references: [Compatibility](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/COMPATIBILITY.md) · [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/unraid-docker-api-integration.md) · [Performance budgets](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/runtime-performance-budgets.md)
+Authoritative technical references: [Compatibility](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/COMPATIBILITY.md) · [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/unraid-docker-api-integration.md) · [Performance budgets](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/runtime-performance-budgets.md)

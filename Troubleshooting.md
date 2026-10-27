@@ -19,6 +19,14 @@ Stable 2026.10.02.01 includes the correction for host overflow clipping, includi
 
 Record the exact warning and whether it comes from Apps, Plugins, Fix Common Problems, or FolderView Plus. Compare the installed manifest URL and version with the stable CA listing. A dev/main difference needs investigation; it does not prove every warning harmless. Use the [channel-switching guide](Installation-and-Upgrades#move-from-manualdev-installation-to-community-applications), preserve external backups, and do not uninstall or edit version files just to clear a warning. After a successful channel change, rerun the original check. Healthy FolderView Plus diagnostics do not clear another application's warning.
 
+## Storage and paths reports an installed runtime finding
+
+This card combines path/permission health with installed runtime integrity. Read Technical details and the support bundle's `system.runtimeIntegrity` counts to distinguish missing, modified, unexpected, and mode-changed files. Healthy readable/writable configuration paths can coexist with an extra installed script.
+
+For the known `scripts/docker.runtime.layout-geometry.js` leftover from the diagnostics update, install stable **2026.10.27.05** or newer, refresh Settings, and rerun Diagnostics. The installer removes that exact retired script automatically when present; no terminal deletion or configuration reset is needed. Repeated updates are safe when it is already absent. Current diagnostics, saved folders, backups, icons, and overrides remain intact.
+
+For any other finding, preserve its kind and the exact installed version/channel and export a sanitized bundle. Review the cause before reinstalling a verified package or taking another repair action. Do not suppress the integrity checker or delete unrelated files to make the card green.
+
 ## Backup download or export is missing
 
 Stable 2026.10.02.01 fixes snapshot downloads failing with HTTP 200 and `[object Blob]`. Update and hard-refresh, then retry Download for the intended Docker/VM snapshot. Check the browser downloads list and saved JSON. A download-started notice means handoff, not proof of a saved file. Use **File missing? Get help** for retry/support guidance. Do not restore or delete a snapshot to work around a download problem.
@@ -179,9 +187,19 @@ FolderView Plus preserves native content during bootstrap rather than hiding the
 
 ## Aurora compresses folders or moves containers to the bottom
 
-Update FolderView Plus and hard-refresh. Auto and Host modes support Aurora's palette and native toolbar sizing, but Aurora's Page enhancements must also recognize FolderView Plus before they can safely share Docker layout ownership. Reviewed Aurora 2026.10.22.1752 still recognizes the older Folder View plugins.
+Update FolderView Plus and Aurora, then hard-refresh. Aurora **2026.10.27.1922** recognizes Plus and skips its competing Docker renderer; current source no longer justifies disabling enhancements on every Plus installation. Auto and Host palette adaptation remains separate from renderer ownership.
 
-Open **Settings -> User Utilities -> Aurora Theme**, set **Page enhancements -> Disabled**, Apply, and hard-refresh. Keep **Colours and fonts** enabled if wanted. This changes Aurora's page enhancements globally and preserves saved folder data. Do not recreate folders or clear configuration to repair the layout. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+If an older/conflicting theme build moves stored rows, temporarily disable **Page enhancements**, Apply, and hard-refresh as a comparison while retaining colours/fonts if desired. Record the theme version and navigation/enhancement settings. Do not recreate folders or clear configuration. See [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+
+## Docker columns shift left and right while idle
+
+Update to stable **2026.10.27.05** or newer and hard-refresh Docker. This release fixes a Plus refresh loop in which lightweight and detailed replies returned equivalent container facts in different orders, causing repeated list rebuilds. The issue can occur independently of Aurora; disabling live refresh or the theme is not the correction for this cause.
+
+Leave Docker visible for 60–90 seconds in the affected Basic/Advanced view and theme configuration. Column recording begins after five seconds. If movement persists, note browser, zoom, listing-height choice, navigation layout, and whether the page is idle or containers are updating. Then navigate to Settings in the same browser/origin, confirm capture freshness, and export a sanitized bundle. Retained movement and refresh-source evidence helps separate whole-table motion, column resizing, native busy polling, and repeated plugin rebuilds.
+
+## Folder menus are clipped near the screen edge
+
+Stable **2026.10.27.05** keeps top-level folder menus within the viewport and scrolls tall menus. Nested Clone/Copy/Paste menus and right-edge submenu arrows are supported in native and Aurora themes. Hard-refresh, open a menu near the bottom after scrolling, and test the same submenu at phone width. If clipping remains, preserve the menu/theme/viewport details and a privacy-reviewed screenshot before changing settings.
 
 ## Aurora is missing from theme status or saved colors revert
 
@@ -191,7 +209,13 @@ Use **Appearance -> Customization layer** to preview and save profile/scope colo
 
 ## Folder rows refresh repeatedly
 
-Increase the live-refresh interval or disable it temporarily. Switch to Adaptive/Maximum performance, reduce preview depth, disable custom scripts, and look for host/plugin observers repeatedly rebuilding the same area.
+Update and hard-refresh first; **2026.10.27.05** fixes order-only runtime replies triggering repeated idle Docker rebuilds. If it continues, capture refresh-source and column-movement evidence before navigating to Diagnostics. Native busy polling during real container work is different from an idle configuration-revision loop. Compare without custom scripts or conflicting theme rendering only after preserving the original evidence; tune live-refresh intervals separately.
+
+## Rule preview says its inputs changed
+
+Reopen the preview after changing rules, folders, inventory identities, images, or relevant labels. Apply rechecks the reviewed input digest on the server before a backup or assignment transaction. Do not reuse an old preview or bypass its freshness check. Correct invalid/unsupported automatic regex patterns; legacy folder regex follows its compatibility path.
+
+Preview itself writes nothing. Explicit assignment Apply can move existing manual assignments to the reviewed rule targets, including migrated FolderView3 owners. Review those moves and the resulting Recovery backup, then verify Docker/VM/Dashboard membership and Docker startup order. See [simulator and conflicts](Automation-Rules-and-Templates#simulator-and-conflicts).
 
 ## Host list or view switching looks wrong
 

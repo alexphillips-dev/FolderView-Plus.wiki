@@ -41,7 +41,7 @@ Normal workflow:
 3. Open **Advanced options** for raw regular expressions or Docker label keys. Label rules support Contains, Starts with, and Exact; an empty Exact value matches any value for that key.
 4. Use **Scan suggestions** to find patterns, review them, and save only the checked suggestions.
 5. Search the table, select rules for bulk enable/disable/delete/export, or use the row Actions menu to edit and move. Drag the handle or focus it and press Up/Down to reorder. Failed drafts remain available for correction.
-6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Apply only after reviewing the plan; manual members remain protected.
+6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Preview is read-only. An explicit assignment Apply can move existing manual assignments to the previewed destinations; review those moves before confirming.
 
 > **Screenshot placeholder — current Rules workspace:** capture Docker/VM tabs, summary cards, the guided builder, smart suggestions, and the searchable table in stable 2026.10.13.06. The previous Rules screenshot represents the older layout.
 
@@ -58,7 +58,7 @@ The Folder Editor offers safe builders for common rules:
 | Docker label equals | Yes | No | Exact `key=value` label match. |
 | Catch-all | Yes | Yes | Explicit final broad name rule. |
 
-Generated rules are enabled and can be Include or Exclude. New specific rules are inserted before an explicit catch-all so the broad rule remains last.
+Generated rules are enabled and can be Include or Exclude. New specific rules are inserted before an explicit catch-all so the broad rule remains last. Template previews and Setup Assistant suggestions use the same saved priority as runtime evaluation.
 
 Preview separates:
 
@@ -76,6 +76,16 @@ If `Exclude name regex ^test-` is above `Include label media=true -> Media`, a c
 ### Simulator and conflicts
 
 The simulator evaluates the current rules without changing folders. Use the conflict inspector when overlapping rules, labels, or existing membership can affect an item. Export rules before a major rewrite.
+
+The reviewed plan is bound to the current configuration and matching resource facts. Changing rules, folders, resource identity, images, or relevant labels requires a fresh preview. Apply rechecks those inputs on the server under the configuration lock, creates a recovery backup for a real change, and commits the assignment batch through one guarded transaction. A no-op creates no backup. Do not bypass a stale-preview message.
+
+Applying assignments is deliberate authoring: it can move a manual member, including a migrated FolderView3 explicit or label owner, to the previewed rule target. Ordinary rendering and folder actions continue to honor effective FolderView3 ownership. Native label/legacy-regex membership remains additive, so materializing a rule does not promise exclusive effective membership.
+
+### Matching and membership
+
+Automatic rules use Unicode code-point matching consistently in the browser and PHP evaluator. Supported regex syntax is their shared subset, not all ECMAScript or PCRE syntax. Invalid or unsupported patterns must be corrected before applying a preview or saving an edited rule. Existing folder-level regex keeps its compatibility behavior.
+
+An enabled Include targeting a deleted folder is skipped so the next valid rule can match; an Exclude remains a global automatic-rule decision even if its old target is missing. For native Plus folders, Exclude suppresses the rule contribution, not existing manual, legacy-regex, or label membership. Relevant label/image/Compose changes refresh automatic membership, including removed labels. See [membership concepts](Folder-Management#membership-and-display-ownership).
 
 ## Legacy regex
 

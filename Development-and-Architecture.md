@@ -23,6 +23,7 @@ FolderView Plus is an Unraid webGUI plugin with PHP endpoints, browser runtimes,
 | Page integration | Loads assets into Settings, Docker, VMs, Dashboard, and folder editor. |
 | Host adapters | Find native structures, observe host changes, and expose lifecycle hooks. |
 | Runtime state | Normalize inventory, resolve membership/order, render groups, and reconcile changes. |
+| Rules and membership engine | Compile ordered predicates and produce matching, ownership, and membership projections; callers own inventory, persistence, backups, and mutations. |
 | Docker provider/coordinator | Detect GraphQL capabilities, merge API state into known PHP identities, control retries/fallback, and cancel stale work. |
 | Settings/editor | Edit folders/preferences and orchestrate previewed workflows. |
 | Request client | Tokens, nonces, trace IDs, encoding, timeouts, parsing, uploads, and errors. |
@@ -73,6 +74,12 @@ All tracked automated validation uses isolated fixtures, public upstream inputs,
 
 Stable qualification uses Node 24 LTS and an exact-commit temporary tag rather than a release branch. Functional browser engines and security scans run in parallel; trusted evidence binds the candidate tree, archive, lockfile, validation inputs, and comparison baseline. Main publication reuses that evidence only while it remains valid. Main OSV can reuse a fresh, clean candidate report bound to the committed inventory and scanner inputs, uploads the results to main code scanning, and scans fresh if validation fails. Scheduled/manual OSV always scans fresh. See [Contributing, Testing, and Releases](Contributing-Testing-and-Releases).
 
+## Rules and preview/apply contracts
+
+The browser `folderviewplus.rules-engine.js` and PHP `lib.rules-engine.php` own reusable rule compilation and membership evaluation. Existing utility APIs delegate to them. Snapshots distinguish stored manual references, effective members, live inventory members, and primary display owners; consumers choose the projection appropriate to editing, rendering, diagnostics, startup order, or actions. Resource-map entry order is canonicalized without sorting away explicit rule, member, or folder order.
+
+The simulator reads an authoritative server plan and input digest. Apply recomputes it under the configuration lock before a recovery backup and one guarded assignment transaction. A browser cache signature is not a security token. See the [rules contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/rules-engine.md) for Unicode matching, FolderView3 ownership, invalid targets, and explicit assignment-authoring behavior.
+
 ## Durable configuration
 
 Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions; last-good mirrors support recovery from malformed current JSON. Batch operations validate the plan before a single guarded commit.
@@ -83,12 +90,12 @@ The repository records long-lived decisions for branch/package integrity, browse
 
 ## Authoritative references
 
-- [Architecture overview](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/ARCHITECTURE.md)
-- [API endpoint contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/api-endpoint-contract.md)
-- [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/unraid-docker-api-integration.md)
-- [Durable storage](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/durable-storage.md)
-- [Docker runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/docker-runtime-architecture.md)
-- [VM runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/vm-runtime-architecture.md)
-- [Runtime host adapter](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/runtime-host-adapter.md)
-- [Shared UI primitives](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/shared-ui-primitives.md)
-- [Visual runtime contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/visual-runtime-contract.md)
+- [Architecture overview](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/ARCHITECTURE.md)
+- [API endpoint contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/api-endpoint-contract.md)
+- [Docker API integration](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/unraid-docker-api-integration.md)
+- [Durable storage](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/durable-storage.md)
+- [Docker runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/docker-runtime-architecture.md)
+- [VM runtime architecture](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/vm-runtime-architecture.md)
+- [Runtime host adapter](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/runtime-host-adapter.md)
+- [Shared UI primitives](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/shared-ui-primitives.md)
+- [Visual runtime contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/visual-runtime-contract.md)

@@ -46,7 +46,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Version **2026.10.22.06** follows supported active host palettes, separates **Advanced -> Themes** from **Appearance**, detects Aurora's color theme, matches its Docker toolbar sizing, and preserves saved customization colors through theme refreshes. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, profiles, and schedules; no reset or migration is required. If returning from dev, install the stable main manifest and verify its main update URL. Aurora's Page enhancements remain a separate upstream compatibility limit; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+Version **2026.10.27.05** improves host-theme adaptation, rules consistency, folder menus, and idle Docker stability. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, profiles, and schedules; no reset is required. If returning from dev, install the stable main manifest and verify its main update URL. Use current Aurora and Plus builds before applying an older theme workaround; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.
@@ -55,6 +55,8 @@ Version **2026.10.22.06** follows supported active host palettes, separates **Ad
 5. Verify Settings, Docker, VMs, Dashboard, privacy choices, custom icons, rules, and start order.
 
 A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves persistent configuration under `/boot/config/plugins/folderview.plus`.
+
+The update installer removes the retired `scripts/docker.runtime.layout-geometry.js` from the installed runtime when it is present. This clears the known leftover-file integrity warning automatically; users do not need a terminal cleanup command. Later updates safely do nothing for an absent file. Current diagnostics and saved data remain intact, and unrelated unexpected files still require investigation. See [Storage and paths](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
 Settings also provides an in-plugin update check that reports installed/remote versions, manifest source, request status, and timing. The **What Changed** panel shows categorized notes for the installed version and can be dismissed without changing the installation.
 
@@ -116,11 +118,13 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.22.06
+## Upgrade notes for 2026.10.27.05
+
+Review rule previews before applying assignments: an explicit Apply can move existing manual assignments to the previewed rule destinations. Changed configuration, identities, images, or relevant labels require a fresh preview. Automatic regex rules use consistent Unicode matching; unsupported patterns need correction when edited or applied. Existing folder-level regex compatibility remains separate. Check [Automation, Rules, and Templates](Automation-Rules-and-Templates#simulator-and-conflicts), Docker startup order, and VM/Dashboard membership after a large rules change.
 
 Use **Advanced -> Themes** for active host/managed-theme status, GitHub imports, and managed-theme actions. **Appearance** directly below keeps the Customization layer. Existing profiles and export/backup formats are retained. Aurora may be the active host theme while the imported managed-theme count is zero; configure host themes through Unraid.
 
-Auto and Host retain saved accent, panel, border, and status overrides through runtime theme refreshes. Removing an override restores inherited colors. Safe and High contrast keep recovery palettes. If Aurora moves or compresses Docker folder rows, disable **Page enhancements** in its settings, Apply, and hard-refresh while retaining its colors and fonts.
+Auto and Host retain saved accent, panel, border, and status overrides through runtime theme refreshes. Removing an override restores inherited colors. Safe and High contrast keep recovery palettes. Current Aurora builds recognize Plus and leave its Docker renderer in charge. Disabling Page enhancements remains a comparison or workaround for older/conflicting builds, rather than a requirement for every installation.
 
 ### When also upgrading from before 2026.10.20.11
 

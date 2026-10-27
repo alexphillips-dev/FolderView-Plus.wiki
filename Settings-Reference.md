@@ -104,12 +104,14 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | Recovery | Readiness summary, manual/scheduled snapshots, chooser-based compare, restore, download/delete, environment import/export, and Undo latest change. Additional tools offers installed/full-export FolderView3 migration with replacement preview; server-recorded outcomes appear in Logs. |
 | Operations | Folder runtime actions and reusable templates. |
 | Docker start order | Docker autostart order from folders or custom batches. |
-| Themes | Active host-theme status, separate managed-theme status/count, GitHub scan/import, activation, disabling, update checks/plans, updates, and deletion. Host themes remain configured in Unraid. |
+| Themes | Host identity source, palette adaptation, native control sizing, separate managed-theme status/count, GitHub scan/import, activation, disabling, update checks/plans, updates, and deletion. Host themes remain configured in Unraid. |
 | Appearance | Customization layer: named profiles with Global/Docker/VM/Dashboard scopes, color presets, token editing, preview, and custom CSS. |
 | Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
 | Logs | Up to 100 browser-local actions and selected server-recorded events for 30 days, with clear and refresh controls. |
 
 Themes appears directly above Appearance in desktop navigation and the mobile section picker. Aurora can appear as the active host theme with zero imported managed themes. Switching between the tabs retains the customization draft, and operation feedback remains visible in the relevant tab.
+
+Rules previews use the current shared matching contract. Applying assignments requires the reviewed plan to remain current and can explicitly move existing manual assignments; previewing alone writes nothing. See [simulator and conflicts](Automation-Rules-and-Templates#simulator-and-conflicts) before Apply. Diagnostics now includes retained Aurora/column-movement evidence and the known retired-file update cleanup; see [Logs, Diagnostics, and Support](Activity-Diagnostics-and-Support#aurora-and-idle-docker-column-evidence).
 
 Appearance also provides color preset previews, **Undo preset preview**, and **Save as new profile**. Preview changes are not persisted until saved. Auto and Host modes retain saved color overrides through theme refreshes; Safe and High contrast keep recovery colors. See [Appearance profiles](Appearance-Icons-and-Themes#appearance-profiles).
 

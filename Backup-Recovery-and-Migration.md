@@ -69,6 +69,8 @@ Choose **Compare Snapshots** to open a dialog for the current Docker/VM source. 
 
 Results describe changes from the first source to the second: **Added**, **Changed**, **Removed**, and **Unchanged**, with source cards and folder totals. Folder and preference differences have separate sections. Expand **View changed values** for before/after values. **Compare again** reopens the chooser with the same selections. No-difference messages mean those sources match, not that a restore occurred.
 
+Rule preference comparisons include the complete rule list, including changes beyond its first five entries. Review rule order and destinations as well as ordinary folder fields before restoring. Explicit rule-preview assignment changes create a recovery backup when they change configuration; rejected stale previews and no-op plans do not create one.
+
 Comparison never writes configuration. Escape, Cancel, or Close dismisses the dialog; delayed responses from cancelled comparisons are ignored. Titles and footer actions remain reachable while long results scroll, including mobile and RTL layouts.
 
 Restore selects the intended snapshot before making a fresh safety backup, waits for pending preference saves, and restores preferences alongside folders when present. Old folder-only snapshots keep current preferences. Retention after a successful restore preserves the new safety snapshot, even at a limit of one. Failed writes attempt rollback. **Restore Latest Backup** stays unavailable until a restorable non-empty snapshot exists.

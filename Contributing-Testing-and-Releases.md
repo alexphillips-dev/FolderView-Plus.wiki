@@ -33,11 +33,15 @@ Runtime rendering/shared UI changes should run deterministic browser fixtures:
 bash scripts/run_ci_suite.sh --lane fixture-browser
 ```
 
-Hydration, rendering, reconciliation, observer, or large-data changes should also run:
+When the owner explicitly requests workspace performance qualification for hydration, rendering, reconciliation, observers, or large-data changes, use:
 
 ```bash
 npm run test:runtime-performance
 ```
+
+Workspace performance checks require the owner's explicit instruction. When they are prohibited, select functional lanes separately and set `FVPLUS_SKIP_WORKSPACE_PERFORMANCE=1` for local release commands so the pre-push hook omits only its local performance-budget check. The override is ignored in GitHub Actions; all other push guards and exact-candidate evidence checks remain required. To exclude the two timing-based large-library unit smokes locally, use `NODE_OPTIONS=--test-skip-pattern=^large-library.perf.smoke` and propagate it through `WSLENV` on Windows/WSL. Contract tests that do not measure a workload remain enabled. Hosted CI stays unchanged.
+
+Routine component and production benchmark inventories are capped at 500 resources. Larger retained scenarios require an explicit investigation and are reported as excluded from routine runs, rather than claimed as qualified.
 
 Tracked validation does not connect to a live Unraid server and does not accept live target URLs or credentials. Browser smoke, theme, responsive, release, back-merge, and weekly scheduled validation use isolated local fixtures.
 
@@ -87,7 +91,7 @@ The release profile runs the full Chromium, Firefox, and WebKit fixtures once in
 
 The exhaustive theme matrix runs on schedule or with the explicit exhaustive profile. Performance-sensitive changes run component benchmarks and the affected Settings/Docker production startup surfaces; an explicit benchmark request retains full coverage. Browser smoke is an optional local subset, not another required release suite. Do not treat skipped checks as passes or relax budgets to make qualification pass.
 
-Verify the remote raw package and monitor every main-triggered workflow and GitHub release to completion. Then run `bash scripts/release_sync.sh --push-dev` from current main and return to a clean, aligned dev checkout. The Back-Merge workflow provides a read-only plan; it creates no remote branch or PR. The only remote branches are `main`, `dev`, and `metrics`. Temporary qualification tags are removed after successful publication; failed candidates remain available for diagnosis. Documentation-only changes do not require a plugin package. See the [stable release workflow](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/docs/release-workflow.md) for retries and recovery.
+Verify the remote raw package and monitor every main-triggered workflow and GitHub release to completion. Then run `bash scripts/release_sync.sh --push-dev` from current main and return to a clean, aligned dev checkout. The Back-Merge workflow provides a read-only plan; it creates no remote branch or PR. Maintained channel branches are `main` and `dev`, with `metrics` for repository metrics; automated dependency PR branches can also exist. Do not invent release/back-merge branches. Temporary qualification tags are removed after successful publication; failed candidates remain available for diagnosis. Documentation-only changes do not require a plugin package. See the [stable release workflow](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/release-workflow.md) for retries and recovery.
 
 The planner checks out trusted main, accepts successful same-repository main push or manual publication events, and verifies the triggering commit before executing repository scripts. Fork, pull-request, failed, and stale publication events cannot select code for execution.
 
@@ -95,4 +99,4 @@ The planner checks out trusted main, accepts successful same-repository main pus
 
 Keep wiki language user-oriented, link rapidly changing internal contracts to source docs, use standardized screenshot placeholders, and avoid embedding version-specific claims unless the page is explicitly historical. Validate all internal links before publishing.
 
-Authoritative contributor guide: [CONTRIBUTING.md](https://github.com/alexphillips-dev/FolderView-Plus/blob/dev/.github/CONTRIBUTING.md)
+Authoritative contributor guide: [CONTRIBUTING.md](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/.github/CONTRIBUTING.md)

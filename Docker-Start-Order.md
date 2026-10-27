@@ -42,6 +42,8 @@ Each batch can contain folder references and individual containers. You can:
 
 Folder references are resolved against the current folder hierarchy and inventory at preview time. Folders imported through full FolderView3 migration retain explicit-member, label, then source-order regex ownership consistently with Docker, VM, and Dashboard membership. Missing, duplicate, or stale identities appear as warnings instead of being guessed.
 
+The planner uses the same primary display ownership as the Docker page while retaining its separate native autostart, wait, and concurrency checks. Relevant label/image/rule changes require reviewing a fresh order preview; consistent membership does not authorize an unrequested native-order write.
+
 > **Screenshot placeholder — custom startup batches**
 >
 > Capture two test batches, one folder item, one individual container, member-order selection, and a short delay. Do not expose production service names.

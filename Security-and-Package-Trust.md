@@ -12,6 +12,8 @@ Release builds use an explicit compression mode so the same package contents pro
 
 Diagnostics can report missing files, modified content, unexpected executable/runtime files, unreadable files, and changed modes. Integrity checking is detection-only: FolderView Plus does not silently overwrite findings.
 
+Installation/update cleanup is a separate, explicit step limited to named retired package-owned scripts. Stable **2026.10.27.05** removes the old Docker geometry script when present, clearing that known leftover finding automatically. It preserves current runtime and persistent data, and does not ignore or delete unrelated unexpected files. A healthy clean extraction alone is not proof of an upgrade path; the cleanup has a regression covering an older installed file and repeated updates.
+
 ## GitHub attestations and SBOM
 
 Stable releases publish provenance attestations for the archive/checksum and a CycloneDX SBOM attestation. Administrators can verify a downloaded stable archive online:

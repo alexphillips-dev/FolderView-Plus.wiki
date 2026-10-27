@@ -2,6 +2,8 @@
 
 The Dashboard renders Docker and VM folders as cards using the same saved folder maps as their runtime pages. Dashboard settings affect presentation only; they do not create a separate hierarchy.
 
+Folder membership follows the shared rule and ownership contract used by Docker, VMs, Settings, and diagnostics. Real identity/image/relevant-label changes can refresh membership; equivalent resource maps in a different entry order do not count as a change. Page-specific filters, layout, current-state eligibility, and native controls remain separate.
+
 ## Layout choices
 
 - **Classic:** normal folder-card presentation.

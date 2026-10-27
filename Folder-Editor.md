@@ -100,6 +100,8 @@ Status and health controls summarize state; they do not start, stop, or update a
 
 The Rules tab manages folder-targeted auto-assignment rules and legacy-regex conversion. Rule templates can build common matchers without hand-writing regular expressions. Preview shows matched, newly assigned, already controlled, and manually assigned members; manual members are not silently replaced by a preview.
 
+Template previews use the same rule order and matching contract as runtime membership. Previewing remains read-only; explicitly applying an assignment plan can move existing manual assignments. Reopen a preview after changing its configuration or matching resources, and correct unsupported automatic regex patterns before saving/applying. See [simulator and conflicts](Automation-Rules-and-Templates#simulator-and-conflicts).
+
 See [Automation, Rules, and Templates](Automation-Rules-and-Templates) for matcher types, priority, and the four separate reusable systems.
 
 ## Actions

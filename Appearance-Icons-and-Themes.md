@@ -80,7 +80,9 @@ Empty responses, timeouts, and authorization failures stop the upload without au
 
 Compatibility mode controls how FolderView Plus integrates with the current host theme. It is separate from managed imported themes and appearance profiles.
 
-Auto and Host follow supported palette changes across Settings, Docker, VMs, Dashboard, and the folder editor. Saved customization colors remain active through host-theme refreshes; removing an override restores the surrounding theme. Safe and High contrast retain recovery palettes. Explicit per-folder status choices remain authoritative. See [Aurora Theme](Compatibility-and-Performance#aurora-theme) for the separate page-layout limitation.
+Auto and Host follow supported palette changes across Settings, Docker, VMs, Dashboard, and the folder editor. When a page/card variable contract is absent, usable native computed surfaces and controls can supply colors and button metrics. Stylesheet, font, theme, viewport, and accessibility changes trigger a shared refresh that is cleaned up on navigation. Saved customization colors remain active; removing an override restores inheritance. Safe and High contrast retain recovery palettes, and per-folder status choices remain authoritative. See [Aurora Theme](Compatibility-and-Performance#aurora-theme) for current ownership requirements and older-build workarounds.
+
+Themes reports **Host identity source**, **Theme adaptation**, and **Control sizing** separately from imported managed themes. An unidentified host theme can still adapt correctly. Mixed light/dark surfaces, hover/selected states, keyboard focus, and OS forced colors retain readable foregrounds and visible control boundaries. Theme authors should use the [maintainer integration fixture](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/THEME_GUIDE.md#maintainer-integration-fixture) and dispatch the documented theme-change event after CSSOM-only changes.
 
 ## Appearance profiles
 
