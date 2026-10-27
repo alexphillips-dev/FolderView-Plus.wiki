@@ -16,7 +16,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 ## Existing screenshots
 
-The Wiki retains the banner and representative Setup Assistant, Docker runtime, and dark-theme images. The older folder-editor General image is historical; a placeholder describes the new inline picker. The redesigned Advanced navigation, Recovery, and Logs replace their obsolete screenshots with explicit placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image also remain historical assets rather than current UI references.
+The Wiki retains the banner and representative Setup Assistant and Docker runtime images. The old dark-theme Settings image showed retired Activity Center/navigation controls and is now historical, with an explicit current-theme placeholder. The older folder-editor General image is historical too; a placeholder describes the inline picker. Redesigned Advanced navigation, Recovery, and Logs replace obsolete screenshots with placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image remain historical assets rather than current UI references.
 
 ## Placeholder inventory
 

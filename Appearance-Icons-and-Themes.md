@@ -14,7 +14,9 @@ The **Active theme** card describes the detected host theme. Aurora Theme is det
 >
 > Capture Themes with Aurora as the active host theme and zero managed themes, then Appearance with its Customization layer. Use fictional profiles and capture light/dark desktop/mobile views.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/theme-dark-mode.png" alt="FolderView Plus dark theme"></p>
+> **Screenshot placeholder — current theme appearance**
+>
+> Capture the current Themes/Appearance workspaces and matching runtime controls in light/dark modes. The former dark-theme Settings image showed retired navigation and is historical rather than a current UI reference.
 
 ## Icon sources
 
