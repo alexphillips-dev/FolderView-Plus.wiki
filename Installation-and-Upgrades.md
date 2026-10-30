@@ -46,7 +46,7 @@ A failed stage reports the stage and exit code instead of printing a success sum
 
 ## Normal updates
 
-Version **2026.10.27.05** improves host-theme adaptation, rules consistency, folder menus, and idle Docker stability. After updating, confirm the version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, profiles, and schedules; no reset is required. If returning from dev, install the stable main manifest and verify its main update URL. Use current Aurora and Plus builds before applying an older theme workaround; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
+Use the latest stable main release for normal updates. Confirm the installed version and hard-refresh Settings, Docker, VMs, and Dashboard so scripts, styles, and language catalogs load together. Normal updates preserve configuration, assignments, preferences, icons, profiles, and schedules; no reset is required. If returning from dev, install the stable main manifest and verify its main update URL. Use current Aurora and Plus builds before applying an older theme workaround; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme).
 
 1. Create a recovery snapshot before large behavior changes.
 2. Open `Plugins -> Check for Updates`.
@@ -118,9 +118,9 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.30.02
+## Upgrade notes for 2026.10.30.03
 
-This release includes the Docker deferred-detail refresh correction, including repeated idle autostart animations without Aurora; NeoRaid recognition; Aurora Settings sizing/icon alignment; rule/import/recovery/icon safeguards; and support-bundle privacy corrections. Use the stable main URL and confirm **2026.10.30.02** after installation. Hard-refresh the webGUI and export a new sanitized bundle if reporting a remaining problem. Normal updates preserve configuration; no uninstall, folder deletion, or manual cleanup is required for these fixes.
+This release includes the Docker deferred-detail refresh correction, including repeated idle autostart animations without Aurora; NeoRaid recognition; Aurora Settings sizing/icon alignment; rule/import/recovery/icon safeguards; and support-bundle privacy corrections. Use the stable main URL and confirm **2026.10.30.03** after installation. Hard-refresh the webGUI and export a new sanitized bundle if reporting a remaining problem. Normal updates preserve configuration; no uninstall, folder deletion, or manual cleanup is required for these fixes.
 
 Check idle Docker for 60–90 seconds, native switches and Start/Stop/WebUI actions, then Settings, VMs, and Dashboard. Existing backups, exports, and settings formats remain supported. Review imported changes and preserve an external backup before deliberate reorganization or rollback.
 

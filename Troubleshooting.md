@@ -193,23 +193,27 @@ If an older/conflicting theme build moves stored rows, temporarily disable **Pag
 
 ## Docker autostart switches keep animating or the list rebuilds while idle
 
-Update to stable **2026.10.30.02** or newer and hard-refresh Docker. In affected builds, deferred container details could replace accepted runtime facts and repeatedly trigger list rebuilds, recreating the native switches. The corrected merge preserves accepted identity, image/label membership inputs, and newer state while ignoring stale details. Aurora is not required for this issue.
+Update to stable **2026.10.30.03** or newer and hard-refresh Docker. In affected builds, deferred container details could replace accepted runtime facts and repeatedly trigger list rebuilds, recreating the native switches. The corrected merge preserves accepted identity, image/label membership inputs, and newer state while ignoring stale details. Aurora is not required for this issue.
 
 Leave Docker visible and idle for 60–90 seconds in the affected Basic/Advanced and Privacy settings. Check that switches stop repeating their animations, then try a normal Start/Stop and WebUI shortcut. No configuration reset or folder removal is required. If the problem persists, capture Docker page diagnostics before refreshing, then export a fresh sanitized bundle from Settings in the same browser/origin. Include the exact installed version, browser, view, and theme. Old retained sessions may describe an earlier version, so capture freshness matters.
 
 ## Docker columns shift left and right while idle
 
-Update to stable **2026.10.30.02** or newer and hard-refresh Docker. It includes the order-only response comparison fix introduced in 2026.10.27.05 and the later deferred-detail merge correction described above. Both prevent unnecessary list rebuilds through their respective paths. These issues can occur independently of Aurora; disabling live refresh or the theme is not the correction for these causes.
+Update to stable **2026.10.30.03** or newer and hard-refresh Docker. It includes the order-only response comparison fix introduced in 2026.10.27.05 and the later deferred-detail merge correction described above. Both prevent unnecessary list rebuilds through their respective paths. These issues can occur independently of Aurora; disabling live refresh or the theme is not the correction for these causes.
 
 Leave Docker visible for 60–90 seconds in the affected Basic/Advanced view and theme configuration. Column recording begins after five seconds. If movement persists, note browser, zoom, listing-height choice, navigation layout, and whether the page is idle or containers are updating. Then navigate to Settings in the same browser/origin, confirm capture freshness, and export a sanitized bundle. Retained movement and refresh-source evidence helps separate whole-table motion, column resizing, native busy polling, and repeated plugin rebuilds.
 
 ## Aurora Settings buttons are cramped or their icons sit too high
 
-Stable **2026.10.30.02** excludes unsuitable icon-only Aurora header buttons when sampling ordinary action sizes and centers toolbar icons beside their captions. Update and hard-refresh Settings. Compare Sort, Add folder/group, Edit folder defaults, Export, Import, Restore, and the Basic/Advanced/Wizard controls. Check native Sort selection and keyboard access. If the problem remains, include both plugin/theme versions and a privacy-reviewed screenshot with sanitized theme diagnostics; do not delete appearance profiles to reset button sizing.
+Stable **2026.10.30.03** excludes unsuitable icon-only Aurora header buttons when sampling ordinary action sizes and centers toolbar icons beside their captions. Update and hard-refresh Settings. Compare Sort, Add folder/group, Edit folder defaults, Export, Import, Restore, and the Basic/Advanced/Wizard controls. Check native Sort selection and keyboard access. If the problem remains, include both plugin/theme versions and a privacy-reviewed screenshot with sanitized theme diagnostics; do not delete appearance profiles to reset button sizing.
+
+## Settings shows repeated FolderView Plus headings
+
+Stable **2026.10.30.03** retains the FolderView Plus Settings heading and suppresses redundant Aurora/native title text on that page. Native actions and real tab navigation remain available. Update and hard-refresh Settings; compare once with Aurora enabled and disabled. If repetition remains, include both versions and a privacy-reviewed screenshot of the complete heading area.
 
 ## Support bundle flags version numbers as private IP addresses
 
-Older UI privacy checks could interpret part of a date-based plugin version as a private address. Stable **2026.10.30.02** checks complete valid private IPv4 tokens and uses the same rule for diagnostic-message masking. Update, hard-refresh Settings, and export a new sanitized bundle; an existing downloaded bundle is not rewritten. Review any remaining self-check category before sharing. A passed aggregate check is not a substitute for reviewing the file.
+Older UI privacy checks could interpret part of a date-based plugin version as a private address. Stable **2026.10.30.03** checks complete valid private IPv4 tokens and uses the same rule for diagnostic-message masking. Update, hard-refresh Settings, and export a new sanitized bundle; an existing downloaded bundle is not rewritten. Review any remaining self-check category before sharing. A passed aggregate check is not a substitute for reviewing the file.
 
 ## Folder menus are clipped near the screen edge
 

@@ -31,7 +31,7 @@ Names, icons, and containing paths follow the VM **Mask names and icons** choice
 
 ## Status badges and live view settings
 
-Running and Stopped badges are enabled by default. The first preference load after this update enables Stopped once for existing VM settings; turn it off again if desired, and the choice stays saved. Existing Running choices remain unchanged. The matching indicators remain consistent during initial rendering and live updates. Changes to badge or empty-folder visibility update an already-open VM page, including changes from another browser tab, without deleting folders or native rows.
+Running and Stopped badges are enabled by default. The one-time migration introduced in 2026.10.20.11 enables Stopped for older VM settings when preferences first load. It does not repeat on every update; turn it off again if desired, and the choice stays saved. Existing Running choices remain unchanged. The matching indicators remain consistent during initial rendering and live updates. Changes to badge or empty-folder visibility update an already-open VM page, including changes from another browser tab, without deleting folders or native rows.
 
 ## VM-specific information
 

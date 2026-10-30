@@ -62,7 +62,7 @@ Plus **2026.10.27.05** also fixes an independent idle Docker refresh loop caused
 
 Theme authors should use the repository's [layout ownership contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/THEME_API_CONTRACT.md#layout-ownership-for-theme-integrations). Test Docker, VMs, Dashboard, and Settings separately before enabling a new integration.
 
-Stable **2026.10.30.02** fixes another idle Docker refresh loop caused by incomplete or conflicting deferred container details. Repeated autostart animations can occur without Aurora and in multiple browsers. Update Plus and hard-refresh before retesting; the corrected merge preserves accepted identities, membership facts, and newer state. Aurora Settings buttons also ignore unsuitable icon-only header controls when adapting size, with centered icons and readable caption spacing.
+Stable **2026.10.30.03** fixes another idle Docker refresh loop caused by incomplete or conflicting deferred container details. Repeated autostart animations can occur without Aurora and in multiple browsers. Update Plus and hard-refresh before retesting; the corrected merge preserves accepted identities, membership facts, and newer state. Aurora Settings buttons also ignore unsuitable icon-only header controls when adapting size, with centered icons and readable caption spacing.
 
 ### NeoRaid
 

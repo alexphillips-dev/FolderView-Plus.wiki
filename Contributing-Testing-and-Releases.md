@@ -19,7 +19,7 @@ bash scripts/install_git_hooks.sh
 
 ## Shared validation
 
-Run the complete entry point:
+Check the owner's workspace-performance policy before choosing lanes. The complete entry point includes a performance-budget guard, so use it only when all included checks are authorized. Otherwise select the permitted functional lanes separately and apply the local timing-test exclusions described below.
 
 ```bash
 bash scripts/run_ci_suite.sh

@@ -56,7 +56,7 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 | Medium | Folder Editor | Chevron/Status composite showing Started, Paused, Stopped, the Text picker, and **Theme default**, plus light/dark examples demonstrating automatic readable text and one explicit custom override. |
 | Medium | Appearance, Icons, and Themes | Named appearance profile and scope layers. |
 | Medium | Appearance, Icons, and Themes | Custom Icon Manager quota and usage. |
-| Medium | Appearance, Icons, and Themes | Aurora Settings toolbar caption/icon centering and NeoRaid light/dark host-theme recognition in 2026.10.30.02 or newer, including native Sort and touch controls. |
+| Medium | Appearance, Icons, and Themes | One Settings page heading, centered Order-column tree controls, Aurora toolbar caption/icon centering, and NeoRaid light/dark host recognition in 2026.10.30.03 or newer, including native Sort and touch controls. |
 
 ## Current release captures
 

@@ -65,7 +65,7 @@ This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upg
 
 ## API-first runtime state
 
-Stable **2026.10.30.02** merges deferred details without replacing accepted container identities, inventory, image/label membership facts, or newer state. Missing or stale details do not cause repeated list rebuilds or autostart-switch animations. A real inventory or rule-input change still refreshes membership. Native switch controls, lifecycle actions, and WebUI shortcuts retain their existing roles; no new setting is required. See [idle rebuild troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
+Stable **2026.10.30.03** merges deferred details without replacing accepted container identities, inventory, image/label membership facts, or newer state. Missing or stale details do not cause repeated list rebuilds or autostart-switch animations. A real inventory or rule-input change still refreshes membership. Native switch controls, lifecycle actions, and WebUI shortcuts retain their existing roles; no new setting is required. See [idle rebuild troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
 
 On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL API for Docker runtime-state reads. This requires no FolderView Plus setting, API key, remote connection, or GitHub secret. Capability detection happens locally each time the runtime is prepared.
 
@@ -191,7 +191,7 @@ Branch commands include descendants. Review displayed eligible counts before con
 
 ## Status, health, and alerts
 
-Running, Stopped, and Updates badges are enabled by default. On the first preference load after this update, Stopped is enabled once for existing Docker and VM settings, and you may disable it again afterward; existing Running and Updates choices remain saved. These choices control the matching status indicators through initial rendering, nested aggregation, and live status changes.
+Running, Stopped, and Updates badges are enabled by default. The one-time migration introduced in 2026.10.20.11 enables Stopped for older Docker and VM settings when preferences first load. It does not repeat on every update; you may disable Stopped afterward, and existing Running and Updates choices remain saved. These choices control the matching status indicators through initial rendering, nested aggregation, and live status changes.
 
 Badge visibility, empty-folder visibility, and page-view changes also refresh an already-open Docker page, including changes from another browser tab. Folder expansion and native rows are preserved.
 

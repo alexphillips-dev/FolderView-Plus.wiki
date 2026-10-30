@@ -36,6 +36,8 @@ Hierarchy moves preserve stored manual assignments even when a member is tempora
 
 ## Ordering
 
+The compact drag and tree-move controls in Basic Settings keep their icon geometry when host themes change ordinary button padding. Tree move remains available by pointer and keyboard; mobile reorder retains its larger targets. Hard-refresh after updating if an icon appears below its drag handle.
+
 Basic Docker/VM nested rows use curved branches with circular endpoints and inset name panels. Drag and folder-action controls have separate spacing and a divider; branch guides follow the visible collapsed/filtered list. Mobile reorder remains available.
 
 ### Hide empty folders

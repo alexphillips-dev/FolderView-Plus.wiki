@@ -28,7 +28,7 @@ Each type has its own folder map and preferences.
 - **Clear:** creates a safety point and removes the selected folder configuration after confirmation.
 - **Sort:** Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, or Name Z–A.
 - **Quick filters:** Pinned, Stopped, Empty, No rules, and Has updates where supported. These filter Settings temporarily; they do not delete or reorder folders.
-- **Order controls:** desktop drag handles/arrows in Manual mode plus Mobile reorder for touch/small screens.
+- **Order controls:** desktop drag handles and tree-move actions, plus Mobile reorder for touch/small screens. Before/after moves switch sorting to Manual.
 - **Hierarchy controls:** Tree scan, Tree repair, and inline tree undo/redo.
 - **Folder defaults:** Edit folder defaults opens the saved Docker/VM starting profile directly. Save as defaults changes future folders; Apply to all explicitly updates existing folders; Clear removes the saved starting profile.
 
@@ -47,7 +47,7 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | Status | Trend and attention accent | On | Adds state-change context and visual attention. |
 | Status | Stopped warning threshold | 60%, range 0–100 | Warning point for stopped-member summaries. |
 | Badges | Running | On | Shows the running status indicator. |
-| Badges | Stopped | On | Shows the stopped status indicator. The first preference load after this update enables it once for existing Docker and VM configurations; you can turn it off again afterward. |
+| Badges | Stopped | On | Shows the stopped status indicator. The one-time migration introduced in 2026.10.20.11 enables it when older Docker/VM preferences first load; it does not repeat on every update, and later opt-outs remain saved. |
 | Badges | Updates | Docker only, on | Shows update availability. |
 | Runtime | Live refresh | Off | Periodically reconciles runtime state. |
 | Runtime | Refresh interval | 20 seconds, range 10–300 | Frequency when live refresh is enabled. |
