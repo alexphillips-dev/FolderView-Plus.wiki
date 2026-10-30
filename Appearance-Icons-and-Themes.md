@@ -10,6 +10,10 @@ The **Active theme** card describes the detected host theme. Aurora Theme is det
 
 **Active managed theme** and **Managed themes** describe only themes imported into FolderView Plus. Aurora can be the active host theme while the managed count is zero. **Disable managed theme** is unavailable when no imported theme is active.
 
+NeoRaid is also recognized as a host theme when its enabled same-origin color stylesheet is active. Native Unraid identity, host adaptation, and imported managed themes remain separate. See [NeoRaid compatibility](Compatibility-and-Performance#neoraid).
+
+Stable **2026.10.30.02** excludes unsuitable icon-only Aurora header controls from ordinary button-size sampling. Basic/Advanced/Wizard and the Docker/VM folder toolbars retain consistent caption spacing and centered icons, with larger touch controls. The native Sort control remains fully clickable and supports keyboard selection. Hard-refresh Settings after updating.
+
 > **Screenshot placeholder — Themes and Appearance tabs**
 >
 > Capture Themes with Aurora as the active host theme and zero managed themes, then Appearance with its Customization layer. Use fictional profiles and capture light/dark desktop/mobile views.
@@ -60,6 +64,8 @@ Identical-file deduplication normally reuses the existing icon. A matching filen
 Use **Upload** in **My uploads**. A successful upload previews the icon; choose **Use icon**, then save the folder to persist it. Picker cancellation keeps the uploaded file. Cards show file size/dimensions with reference count or unused status on a separate line, followed by reference, rename, and delete controls. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
 
 SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe external/script-like content is not accepted. Still use icons from sources you trust.
+
+Usage, rename/delete protection, diagnostics, and missing-reference repair consider saved folder defaults and custom groups as well as Docker/VM folders. Remove or replace every saved reference before deleting a used icon. Icon/configuration changes are serialized; failed repairs preserve the previous configuration so the failure can be reviewed before retrying.
 
 > **Screenshot placeholder — Custom Icon Manager**
 >

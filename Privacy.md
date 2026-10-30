@@ -71,6 +71,8 @@ Browser metadata includes a normalized browser family and reported numeric versi
 
 Review the preview before export. Sanitization is allowlist-based, but no automated process can understand every value a user may consider sensitive.
 
+Stable **2026.10.30.02** preserves version numbers in sanitized diagnostic messages and avoids false private-IP findings from date-based versions. Actual complete private IPv4 addresses remain detected and masked. Sanitized missing-icon references and unrecognized diagnostic-history fields are also redacted, retaining useful counts and within-bundle correlations. Export a fresh bundle after updating; previously downloaded files are unchanged.
+
 ## Full support exports
 
 Full/raw diagnostic exports can contain operational identifiers and should be shared only through an explicitly private support or security channel after review. A configuration/environment export is not a support bundle and should never be posted publicly.

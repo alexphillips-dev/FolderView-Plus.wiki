@@ -73,6 +73,8 @@ Rule preference comparisons include the complete rule list, including changes be
 
 Comparison never writes configuration. Escape, Cancel, or Close dismisses the dialog; delayed responses from cancelled comparisons are ignored. Titles and footer actions remain reachable while long results scroll, including mobile and RTL layouts.
 
+Preference comparisons cover every preference that the selected snapshot can restore. Review the full preference result rather than assuming equal folder counts mean an identical restore.
+
 Restore selects the intended snapshot before making a fresh safety backup, waits for pending preference saves, and restores preferences alongside folders when present. Old folder-only snapshots keep current preferences. Retention after a successful restore preserves the new safety snapshot, even at a limit of one. Failed writes attempt rollback. **Restore Latest Backup** stays unavailable until a restorable non-empty snapshot exists.
 
 > **Screenshot placeholder — snapshot chooser and results:** capture a fictional changed-folder example with source cards, counts, expanded values, and mobile footer controls.
@@ -94,6 +96,8 @@ Changing mode recalculates the preview. **Preview only** performs no write. A li
 ## Environment export and import
 
 Environment export moves both folder types and Theme Workspace customization in one JSON file. Preview displays counts, source/current plugin versions, active managed-theme information, and warnings before import. It intentionally does not package arbitrary persistent files.
+
+The complete environment must validate before a preview or apply is accepted. Identity resolution is shared between review and apply, including unavailable preview members and ambiguous aliases; resolve reported conflicts rather than editing IDs to force an import.
 
 Downloads hand the file to the browser. Check the browser downloads list and inspect the saved JSON before relying on it. A calm download-started notice is dismissible and provides **File missing? Get help**; it does not certify a completed save. Downloading a snapshot does not restore or delete it.
 
@@ -135,6 +139,8 @@ Custom icons and saved folder templates can only be restored from a full plugin-
 ## Recovery checklist
 
 Imports, restores, migrations, and appearance changes stop before mutation when required rollback files cannot be captured safely. Failed writes attempt to restore captured configuration, revision metadata, and file permissions. An incomplete rollback keeps the original failure and reports recovery problems; preserve the directory and available recovery evidence before another destructive operation. These safeguards keep the existing export/configuration formats.
+
+Coordinated rollback also restores recovery mirrors, generated theme state, and captured native Docker order with the folder/preferences state. Rapid checkpoints keep distinct identities, and restoring a selected checkpoint protects it while creating the new safety point. A restoration attempt is not a verified success; inspect the reported outcome before retrying.
 
 - [ ] Stop making further destructive changes.
 - [ ] Record the plugin version and exact error.

@@ -62,6 +62,8 @@ Dashboard consumes the same normalized folder/inventory contracts but renders ca
 
 Docker actions on the legacy host surface continue through native `eventControl`. Provider mutation capabilities are discovered independently for future-compatible consumers, but API-first reads do not transfer ownership of existing Unraid controls.
 
+Deferred Docker details enrich the accepted runtime map through the shared runtime-info owner. They cannot replace accepted identities, image/label membership inputs, or newer state, and cannot recreate removed/replaced entries. The integration layer owns application/fallback decisions and generation checks. Sanitized hydration counters describe missing, conflicting, and discarded detail entries without retaining raw payloads.
+
 ## Repository maintenance automation
 
 The repository treats upstream compatibility and supply-chain health as reviewed contracts:
@@ -83,6 +85,8 @@ The simulator reads an authoritative server plan and input digest. Apply recompu
 ## Durable configuration
 
 Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions; last-good mirrors support recovery from malformed current JSON. Batch operations validate the plan before a single guarded commit.
+
+Shared rollback policy captures coordinated folder/preference/revision state, recovery mirrors, generated themes, and native Docker order. Import planning and legacy-rule conversion reuse their established owners; custom-icon reference analysis includes folders, defaults, and groups. Sanitized diagnostic projections and UI address detection remain centralized so export privacy checks and masking use the same complete private-IPv4 token rule.
 
 ## Architectural decisions
 

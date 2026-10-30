@@ -65,6 +65,8 @@ This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upg
 
 ## API-first runtime state
 
+Stable **2026.10.30.02** merges deferred details without replacing accepted container identities, inventory, image/label membership facts, or newer state. Missing or stale details do not cause repeated list rebuilds or autostart-switch animations. A real inventory or rule-input change still refreshes membership. Native switch controls, lifecycle actions, and WebUI shortcuts retain their existing roles; no new setting is required. See [idle rebuild troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
+
 On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL API for Docker runtime-state reads. This requires no FolderView Plus setting, API key, remote connection, or GitHub secret. Capability detection happens locally each time the runtime is prepared.
 
 The ownership boundary is intentionally conservative:
@@ -79,6 +81,8 @@ When the endpoint, permission, query shape, or requested capability is unavailab
 Diagnostics expose only an aggregate provider state such as ready, fallback, cooldown, or unavailable. They do not export GraphQL results, container identities, query text, tokens, cookies, or server error details.
 
 ## Docker actions
+
+Preview actions resolve the current container identity rather than relying on its position among hidden members. Renames and full/short IDs are reconciled only when unambiguous; ambiguous aliases are not guessed. If an action cannot resolve a current identity, refresh inventory and collect sanitized diagnostics rather than repeatedly submitting it.
 
 ### Stable refresh and folder menus
 

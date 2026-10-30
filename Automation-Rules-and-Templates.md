@@ -91,6 +91,8 @@ An enabled Include targeting a deleted folder is skipped so the next valid rule 
 
 Existing folder-level regex continues to run, import, export, and back up. New automation should use ordered Auto-Rules. Valid legacy values can be converted through the editor; conversion appends a compatible Include/Name-regex rule while preserving existing higher priority. Invalid regex remains visible for repair.
 
+Conversion and template previews use the same supported evaluator as saved rules. A legacy expression outside that shared subset is rejected before conversion changes configuration; retain the original rule and correct it rather than expecting every valid legacy expression to be convertible.
+
 ## Saved folder templates
 
 `Advanced -> Operations` can save reusable settings for Docker or VM folders of the matching type. They are useful for consistent preview, status, icon, and action behavior.

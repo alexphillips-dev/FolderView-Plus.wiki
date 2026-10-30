@@ -62,6 +62,14 @@ Plus **2026.10.27.05** also fixes an independent idle Docker refresh loop caused
 
 Theme authors should use the repository's [layout ownership contract](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/THEME_API_CONTRACT.md#layout-ownership-for-theme-integrations). Test Docker, VMs, Dashboard, and Settings separately before enabling a new integration.
 
+Stable **2026.10.30.02** fixes another idle Docker refresh loop caused by incomplete or conflicting deferred container details. Repeated autostart animations can occur without Aurora and in multiple browsers. Update Plus and hard-refresh before retesting; the corrected merge preserves accepted identities, membership facts, and newer state. Aurora Settings buttons also ignore unsuitable icon-only header controls when adapting size, with centered icons and readable caption spacing.
+
+### NeoRaid
+
+FolderView Plus recognizes an active same-origin NeoRaid color stylesheet separately from the native Unraid base and imported managed themes. It follows light/dark changes and retains readable Update Available badges, usable native Sort controls, and larger touch controls. Sanitized bundles include only bounded mode, density, corner, and font options.
+
+Compatibility fixtures use [NeoRaid 2026.10.27c](https://github.com/veaceslavmafteiaevoluta/neoraid/tree/0b9dded5ce781e20170b912938a0bb4b7ab48eb0). These synthetic checks do not certify every future theme release or server setup. After updating, hard-refresh and check Settings, Docker, VMs, Dashboard, and theme switching with your chosen NeoRaid options.
+
 ## Legacy Folder View compatibility
 
 Eligible imports, labels, regex, icons, and override roots from `folder.view`, `folder.view2`, and `folder.view3` remain supported. Stable selector contracts receive at least a two-stable-release deprecation window before removal after notice.

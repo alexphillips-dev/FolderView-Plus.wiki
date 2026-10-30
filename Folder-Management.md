@@ -32,6 +32,8 @@ Saved manual references, effective membership, currently available members, and 
 
 Native Plus folders combine manual, legacy-regex, label, and managed-rule contributions. Migrated FolderView3 folders retain their legacy ownership precedence. Settings previews, Docker/VM/Dashboard grouping, diagnostics, folder actions, and Docker startup order use the shared membership rules while retaining their page-specific presentation and eligibility checks. Review [rule Apply behavior](Automation-Rules-and-Templates#simulator-and-conflicts) before materializing automatic matches into manual assignments.
 
+Hierarchy moves preserve stored manual assignments even when a member is temporarily unavailable. Docker references are reconciled only when names/full or shortened IDs identify one current container; ambiguous aliases are not guessed. Changing a folder's parent is not a request to replace its assignments with only the members visible at that moment.
+
 ## Ordering
 
 Basic Docker/VM nested rows use curved branches with circular endpoints and inset name panels. Drag and folder-action controls have separate spacing and a divider; branch guides follow the visible collapsed/filtered list. Mobile reorder remains available.

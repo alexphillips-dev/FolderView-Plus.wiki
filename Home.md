@@ -4,7 +4,7 @@
 
 FolderView Plus is a folder-first organization and management plugin for Unraid. It groups Docker containers, virtual machines, and Dashboard items into readable nested folders while adding guided setup, automation, runtime actions, backups, privacy controls, diagnostics, and recovery tools.
 
-> **Documentation scope:** this Wiki documents **2026.10.27.05**, including general host-theme adaptation, consistent rules and membership, guarded rule-preview application, stable idle Docker columns, new Aurora/column diagnostics, and automatic removal of a retired runtime script during updates. Existing folder, backup, migration, and privacy workflows remain covered. Update and hard-refresh before troubleshooting. Current Aurora builds recognize Plus; see [Aurora compatibility](Compatibility-and-Performance#aurora-theme) for current and older versions.
+> **Documentation scope:** this Wiki documents **2026.10.30.02**, including the Docker detail-refresh correction for repeated autostart animations with or without Aurora, NeoRaid host-theme recognition, Aurora Settings control sizing and icon alignment, safer rules/import/recovery/icon handling, and corrected support-bundle privacy checks. Existing update cleanup, folder, backup, migration, and privacy workflows remain covered. Update and hard-refresh before troubleshooting. See [theme compatibility](Compatibility-and-Performance#optional-integrations) and [Docker troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
 
 This wiki is written for users first. Start with the path that matches what you are trying to do:
 
