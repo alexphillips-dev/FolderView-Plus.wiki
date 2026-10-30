@@ -118,9 +118,9 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.30.03
+## Upgrade notes for 2026.10.30.05
 
-This release includes the Docker deferred-detail refresh correction, including repeated idle autostart animations without Aurora; NeoRaid recognition; Aurora Settings sizing/icon alignment; rule/import/recovery/icon safeguards; and support-bundle privacy corrections. Use the stable main URL and confirm **2026.10.30.03** after installation. Hard-refresh the webGUI and export a new sanitized bundle if reporting a remaining problem. Normal updates preserve configuration; no uninstall, folder deletion, or manual cleanup is required for these fixes.
+This release includes the Docker deferred-detail refresh correction, including repeated idle autostart animations without Aurora; NeoRaid recognition; Aurora Settings sizing/icon alignment; rule/import/recovery/icon safeguards; and support-bundle privacy corrections. Use the stable main URL and confirm **2026.10.30.05** after installation. Hard-refresh the webGUI and export a new sanitized bundle if reporting a remaining problem. Normal updates preserve configuration; no uninstall, folder deletion, or manual cleanup is required for these fixes.
 
 Check idle Docker for 60–90 seconds, native switches and Start/Stop/WebUI actions, then Settings, VMs, and Dashboard. Existing backups, exports, and settings formats remain supported. Review imported changes and preserve an external backup before deliberate reorganization or rollback.
 

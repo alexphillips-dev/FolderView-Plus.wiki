@@ -12,7 +12,7 @@ The **Active theme** card describes the detected host theme. Aurora Theme is det
 
 NeoRaid is also recognized as a host theme when its enabled same-origin color stylesheet is active. Native Unraid identity, host adaptation, and imported managed themes remain separate. See [NeoRaid compatibility](Compatibility-and-Performance#neoraid).
 
-Stable **2026.10.30.03** excludes unsuitable icon-only Aurora header controls from ordinary button-size sampling. Basic/Advanced/Wizard and the Docker/VM folder toolbars retain consistent caption spacing and centered icons, with larger touch controls. The native Sort control remains fully clickable and supports keyboard selection. Hard-refresh Settings after updating.
+Stable **2026.10.30.05** excludes unsuitable icon-only Aurora header controls from ordinary button-size sampling. Basic/Advanced/Wizard and the Docker/VM folder toolbars retain consistent caption spacing and centered icons, with larger touch controls. Toolbar icon alignment also accounts for browser font differences on Windows and Linux, including when Aurora is disabled. The native Sort control remains fully clickable and supports keyboard selection. Hard-refresh Settings after updating.
 
 Basic Settings also protects the compact Order column from ordinary host button padding, keeping tree-move icons centered beside the drag handle. Mobile reorder retains its larger targets. Redundant Aurora/native Settings headings are suppressed while the plugin's heading, native actions, and tab navigation remain available.
 

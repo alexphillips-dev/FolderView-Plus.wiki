@@ -58,7 +58,7 @@ Docker support bundles include aggregate startup-stage timings for provider prep
 
 ### Aurora and idle Docker column evidence
 
-Stable **2026.10.30.03** also records bounded counts for missing, conflicting, and rejected deferred Docker details and preserved current state. Compare these with refresh-source/session evidence and actual column movement: repeated switch animations can reflect list rebuilding even when column positions stay steady. Reproduce on the installed release before collecting a fresh session. See [repeated Docker rebuilds](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
+Stable **2026.10.30.05** also records bounded counts for missing, conflicting, and rejected deferred Docker details and preserved current state. Compare these with refresh-source/session evidence and actual column movement: repeated switch animations can reflect list rebuilding even when column positions stay steady. Reproduce on the installed release before collecting a fresh session. See [repeated Docker rebuilds](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
 
 After updating and hard-refreshing Docker, leave the affected page visible for 60–90 seconds with the same Basic/Advanced view and theme settings. Column recording starts after five seconds and keeps a bounded history of widths, relative positions, direction reversals, alignment, and nearby host-refresh/plugin-width events. It distinguishes movement of the whole table from columns resizing. Sampling suspends when the page is hidden and resumes when appropriate.
 
@@ -72,7 +72,7 @@ The Storage and paths card also includes installed runtime integrity. A leftover
 
 ## Runtime and editor diagnostics
 
-The sanitized UI privacy self-check reports aggregate categories and counts without the offending values. In **2026.10.30.03**, complete valid private IPv4 tokens are checked instead of version-number fragments, and diagnostic messages retain their version evidence. Nested missing-icon references and unexpected history fields also retain redaction. Export a new bundle after updating and hard-refreshing; full/raw exports remain private support material.
+The sanitized UI privacy self-check reports aggregate categories and counts without the offending values. In **2026.10.30.05**, complete valid private IPv4 tokens are checked instead of version-number fragments, and diagnostic messages retain their version evidence. Nested missing-icon references and unexpected history fields also retain redaction. Export a new bundle after updating and hard-refreshing; full/raw exports remain private support material.
 
 When Docker, VMs, Dashboard, Settings, or the folder editor displays an error banner, copy its diagnostic text before refreshing. The local banner often contains the exact failed step, module, or host surface that the later page reload would erase.
 

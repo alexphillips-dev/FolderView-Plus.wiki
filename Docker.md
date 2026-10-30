@@ -65,7 +65,7 @@ This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upg
 
 ## API-first runtime state
 
-Stable **2026.10.30.03** merges deferred details without replacing accepted container identities, inventory, image/label membership facts, or newer state. Missing or stale details do not cause repeated list rebuilds or autostart-switch animations. A real inventory or rule-input change still refreshes membership. Native switch controls, lifecycle actions, and WebUI shortcuts retain their existing roles; no new setting is required. See [idle rebuild troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
+Stable **2026.10.30.05** merges deferred details without replacing accepted container identities, inventory, image/label membership facts, or newer state. Missing or stale details do not cause repeated list rebuilds or autostart-switch animations. A real inventory or rule-input change still refreshes membership. Native switch controls, lifecycle actions, and WebUI shortcuts retain their existing roles; no new setting is required. See [idle rebuild troubleshooting](Troubleshooting#docker-autostart-switches-keep-animating-or-the-list-rebuilds-while-idle).
 
 On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL API for Docker runtime-state reads. This requires no FolderView Plus setting, API key, remote connection, or GitHub secret. Capability detection happens locally each time the runtime is prepared.
 
