@@ -2,6 +2,8 @@
 
 Open `Settings -> FolderView Plus`. Settings search matches visible labels and common aliases; change search scope to include all Advanced workspaces when needed.
 
+Search supports non-Latin text. Search and filtering remain presentation controls and do not change saved folder membership.
+
 ## Settings modes
 
 | Mode | Purpose |
@@ -11,9 +13,11 @@ Open `Settings -> FolderView Plus`. Settings search matches visible labels and c
 
 Preferences save automatically. Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
 
+Background reloads preserve pending folder-tree choices and newer Appearance drafts instead of replacing them with an older response. Wait for a reported save to complete before leaving; a visible failure still requires review.
+
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.10.22.06 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.01 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 

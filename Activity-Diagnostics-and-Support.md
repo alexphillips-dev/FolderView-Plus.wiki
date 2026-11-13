@@ -76,6 +76,8 @@ The sanitized UI privacy self-check reports aggregate categories and counts with
 
 When Docker, VMs, Dashboard, Settings, or the folder editor displays an error banner, copy its diagnostic text before refreshing. The local banner often contains the exact failed step, module, or host surface that the later page reload would erase.
 
+Copied startup/editor reports redact identifying details rather than forwarding raw debug strings, runtime URLs, or private paths. Sanitized bundle fallbacks omit unavailable UI telemetry instead of copying unchecked raw browser state. Full/raw exports still require private handling and review.
+
 Docker/VM Tools and Dashboard View options can also capture page/layout diagnostics. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface retains only a small set of fresh captures and expires old data; it cannot reconstruct a previous viewport after you leave the page.
 
 Dashboard **Capture layout diagnostics** closes View options and shows a dismissible success notice in the affected Docker/VM widget. If a warning says the capture could not be saved, allow browser storage for the Unraid site and retry before navigating away. Capture after reproducing the defect; dismissing the success notice keeps the evidence.
@@ -94,6 +96,8 @@ Reproduce a Settings, Bulk assignment, or snapshot-comparison problem before exp
 New UI histories retain at most three records per feature and Docker/VM type for 30 minutes, exclude expired entries, and mark another plugin version. Storage restrictions may prevent navigation persistence without preventing normal operation. No names, identifiers, filenames, search text, paths, URLs, or raw user-agent strings enter these new records. Include a reviewed screenshot too: aggregate evidence cannot reconstruct the exact appearance.
 
 Folder-editor evidence has a separate limit: up to eight recent snapshots per Docker/VM type for 30 minutes, sampling at most 32 icon cards. Reproduce icon staging/Use icon/Cancel, uploads, disabled-setting/help, or clipping problems, then return to Settings to export. Records contain bounded outcome/count/geometry fields and omit names, filenames, URLs, search text, form values, and tooltip contents. Storage restrictions can prevent retention without blocking editing.
+
+Folder Submit evidence also survives navigation and retains numeric preparation, request, synchronization, and total durations, plus bounded backend bootstrap, request-guard, and save-stage durations when returned. It records success and whether the editor was unchanged without recording submitted values. For a slow save, note whether the editor stayed visible or closed before the Docker/VM page loaded, then export a fresh sanitized bundle in the same browser/origin. Blocked storage can prevent retaining this evidence without blocking the save.
 
 Docker captures can also report an aggregate API provider mode, supported capability booleans, retry/cooldown state, and whether reconciliation was targeted, full, or structural. This evidence helps distinguish healthy API-first reads from automatic PHP fallback without exposing container names, IDs, response payloads, credentials, or raw server errors.
 

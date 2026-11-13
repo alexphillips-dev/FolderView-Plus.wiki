@@ -16,6 +16,8 @@ Stable **2026.10.30.05** excludes unsuitable icon-only Aurora header controls fr
 
 Basic Settings also protects the compact Order column from ordinary host button padding, keeping tree-move icons centered beside the drag handle. Mobile reorder retains its larger targets. Redundant Aurora/native Settings headings are suppressed while the plugin's heading, native actions, and tab navigation remain available.
 
+On Docker, Aurora's additional heading, description, and support beta chip are suppressed from bootstrap. The folder editor also hides Aurora's additional heading while retaining its own title. Both changes require Aurora detection and do not remove other themes' headers. Docker folder status text uses the available Application-column width instead of Aurora's smaller fixed status width; narrow-column overflow handling remains.
+
 > **Screenshot placeholder — Themes and Appearance tabs**
 >
 > Capture Themes with Aurora as the active host theme and zero managed themes, then Appearance with its Customization layer. Use fictional profiles and capture light/dark desktop/mobile views.
@@ -65,6 +67,8 @@ Identical-file deduplication normally reuses the existing icon. A matching filen
 
 Use **Upload** in **My uploads**. A successful upload previews the icon; choose **Use icon**, then save the folder to persist it. Picker cancellation keeps the uploaded file. Cards show file size/dimensions with reference count or unused status on a separate line, followed by reference, rename, and delete controls. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
 
+Replacement and deletion verify both persistent and public copies. A failed operation attempts to restore the prior files and saved metadata; inspect the reported outcome before retrying. Deleted public mirrors must not re-create an icon that was successfully removed.
+
 SVG uploads are parsed and restricted to an allowlisted SVG surface; unsafe external/script-like content is not accepted. Still use icons from sources you trust.
 
 Usage, rename/delete protection, diagnostics, and missing-reference repair consider saved folder defaults and custom groups as well as Docker/VM folders. Remove or replace every saved reference before deleting a used icon. Icon/configuration changes are serialized; failed repairs preserve the previous configuration so the failure can be reviewed before retrying.
@@ -109,6 +113,8 @@ For a scoped page, global variables/CSS are applied first and the page-specific 
 
 You can create, activate, preview, save scoped layers, and delete profiles. Preview validates the selected profile and scope without persisting it; Save writes the normalized variables and custom CSS atomically. Keep an alternate known-good profile before a large redesign. The final remaining profile cannot be deleted.
 
+Delayed profile reads preserve newer unsaved Appearance choices. If a save fails, keep or correct the visible draft rather than assuming it was persisted.
+
 The normalized profile store accepts up to 32 profiles. Profile identifiers and names are bounded, duplicate identifiers are removed during normalization, and one valid active profile is always selected.
 
 Color presets **Inherited**, **Orange**, **Blue**, **Green**, and **Muted** preview accent and graph colors in the selected scope. They retain status colors and other customizations. Inherited removes the preset's color overrides so the parent scope or surrounding theme supplies them. **Undo preset preview** restores the previous layer. **Save customization layer** updates the selected profile; enter a profile name and choose **Save as new profile** to activate a copy while retaining the original. Merely previewing a preset does not save it.
@@ -134,6 +140,8 @@ Available lifecycle actions include:
 - Update one theme or a selected group.
 
 Review a source before importing. Do not paste credentials or private access tokens into a public support report. Theme sources and files are bounded, normalized, and scanned, but imported CSS still changes what the browser renders.
+
+Managed-theme checks include escaped CSS spelling and reject external network URLs, `@import`, and executable legacy constructs. Generated Docker/VM Theme Workspace styles are recognized as managed appearance assets instead of being reported as unmanaged runtime overrides. Custom scripts and other custom styles still receive override warnings where applicable; a managed appearance asset does not authorize arbitrary executable overrides.
 
 Advanced capacity limits are 24 managed themes, 16 files per theme, 256 KiB per theme file, and 64 KiB for a custom-CSS layer.
 

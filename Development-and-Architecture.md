@@ -50,6 +50,8 @@ Docker and VM adapters preserve native content during bootstrap, load a coherent
 
 Dashboard consumes the same normalized folder/inventory contracts but renders cards. Settings and editor use shared request/UI primitives rather than separate ad-hoc protocols.
 
+Startup resource hints overlap downloads without transferring initialization ownership. The folder editor preserves its dependency queue, Settings preserves foundation/workspace staging, Docker retains compatibility/provider/custom-script gates, and Dashboard graph assets remain lazy. Configuration-only editor requests avoid starting unrelated host services. Unchanged existing-folder submits skip writes; changed records retain request guards, revision checks, durable persistence, and required post-save synchronization.
+
 ### Docker API coordinator contract
 
 - Capability paths are checked dynamically; an API version string is never treated as proof that an operation exists.

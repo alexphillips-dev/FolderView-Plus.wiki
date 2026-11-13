@@ -55,6 +55,8 @@ Always inspect a recording or screenshot before publication.
 
 Editor support history records bounded counts, outcomes, help/disabled-state flags, and layout geometry. It excludes private names, filenames, URLs, search text, form values, and tooltip contents. Up to eight snapshots per Docker/VM type remain for 30 minutes; storage availability can affect retention. Migration history similarly uses allowlisted phases/counts/booleans and distinguishes verification from restoration. Raw migration reports and backups remain private configuration evidence.
 
+Submit diagnostics retain numeric phase durations, success, and unchanged state across navigation without submitted folder values. Copied startup/editor reports redact identifying details and raw debug/runtime URL fields. Sanitized export fallbacks omit UI telemetry when its normal sanitizer is unavailable; they do not substitute raw stored telemetry. Full/raw bundle selection remains a private-support choice.
+
 ## Sanitized support bundles
 
 Sanitized exports are designed for public issue reports. They redact or summarize names, paths, URLs, IP addresses, identifiers, user-agent values, and other sensitive fields while retaining versions, health states, counts, boolean capabilities, and bounded diagnostics needed for support.

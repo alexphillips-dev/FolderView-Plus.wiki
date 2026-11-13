@@ -53,6 +53,10 @@ FolderView leaves native rows available during startup, obtains a coherent inven
 - Direct members and child folders remain distinct.
 - Host list is the fastest comparison when investigating grouping behavior.
 
+Standalone containers appear below the **entire folder tree**, including newly installed containers and older saved positions that fell between folders. Their relative standalone order and native controls remain intact; assigned containers remain in their folders. Compare Host list when diagnosing native ordering separately from FolderView grouping.
+
+When Aurora is detected, FolderView Plus suppresses Aurora's extra Docker heading, description, and support beta chip from initial bootstrap, including headings inserted later. This does not disable Aurora colors or suppress other themes' headers. Folder running/paused/stopped labels can use the available Application-column width; genuinely narrow columns can still truncate text.
+
 ### Move a folder to root
 
 Open the nested folder's menu and choose **Move to root**. The folder and its descendants move together; indentation, visibility, previews, and the former parent's totals update immediately. Expanded branches remain open. Collapsing the former parent must not hide the moved root. A rejected save restores the previous on-screen hierarchy and expansion state.
@@ -84,6 +88,8 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 Preview actions resolve the current container identity rather than relying on its position among hidden members. Renames and full/short IDs are reconciled only when unambiguous; ambiguous aliases are not guessed. If an action cannot resolve a current identity, refresh inventory and collect sanitized diagnostics rather than repeatedly submitting it.
 
+Overlapping actions on different containers keep their own pending and completion state, including when responses finish out of order. A settled older action must not clear another container's pending indication. Capture page diagnostics while a stuck indicator is visible before refreshing.
+
 ### Stable refresh and folder menus
 
 Stable **2026.10.27.05** preserves folder rows when lightweight and detailed replies contain equivalent container facts in different orders. Order-only differences no longer trigger repeated list rebuilds while idle. Real identity, image, relevant label, and membership changes still refresh grouping, while saved member and folder order remain authoritative.
@@ -98,7 +104,7 @@ Hover, focus, or tap a folder's running-count label for running, stopped, paused
 
 Activating a nested folder preview opens the regular folder menu without expanding its parent. Focus, Pin, Lock, and Hide show their active states; **Expand to folder** expands and scrolls only when selected. Applicable management actions, including Move to root, use the same guarded flow as other folder menus. Escape closes the menu and restores focus.
 
-> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.10.13.06.
+> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.11.13.01.
 
 Eligible folder actions may start, stop, pause, resume, restart, or update members. Eligibility is calculated from current state and supported host actions; unsupported operations are hidden or disabled. Folder locks prevent accidental branch-level operations.
 
@@ -109,10 +115,10 @@ Collapsed preview cards can expose quick icons for **Open WebUI**, **View logs**
 The folder editor's **Context** setting controls what happens when the rest of a collapsed preview card is activated:
 
 - **None** leaves the preview without a container context action.
-- **Default** opens the original Unraid container menu from the preview icon, name, status, or remaining card surface. Enter and Space activate the same menu for keyboard users. The bridge uses Unraid's original control and does not copy host IDs or inline handlers into the preview.
+- **Default** keeps native container actions separate. An editable preview name opens the original Unraid container editor; Enter activates its link. The icon, status, and remaining card surface open the original native menu, with Enter/Space on its focused menu control. Containers without a native Edit action, such as unsupported Compose/no-template rows, retain a non-editable name. The bridge uses Unraid's current original controls and does not copy host IDs or inline handlers into the preview.
 - **Advanced** uses the FolderView Plus graph/context behavior configured in the editor.
 
-Preview Rows `2`, `3`, `4`, and `Unlimited` retain the same interaction in every visible row. WebUI, logs, console, and other quick actions remain separate and do not open the container menu.
+Preview Rows `2`, `3`, `4`, and `Unlimited` preserve the name/menu distinction in every visible row, including Expand/Scroll overflow and nested-folder previews. WebUI, logs, console, and other quick actions remain separate and do not open the container menu. Advanced preview behavior keeps its configured popup/graph interaction.
 
 ## Clone and copy folder settings
 

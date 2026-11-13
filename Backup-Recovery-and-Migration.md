@@ -2,7 +2,7 @@
 
 FolderView Plus provides Docker/VM snapshots, portable environment exports, import previews, comparisons, restore, undo, and migration tools. These tools have different scopes. Use the matrix below before assuming one file protects everything.
 
-> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.10.05.03. The older Recovery screenshot is retained only as a historical asset.
+> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.11.13.01. The older Recovery screenshot is retained only as a historical asset.
 
 ## Choose the right protection
 
@@ -28,6 +28,8 @@ Open `Advanced -> Recovery`, choose Docker or VM, and use **Create Backup Now**.
 - Include and restore that type's preferences.
 
 Manual and scheduled snapshot requests normally skip an empty folder map. Safety reasons used by transactional operations may retain an empty snapshot when that state is important to rollback.
+
+Snapshots created within the same second remain separate and sort by their recorded creation time. Rapid manual backups must not overwrite an earlier recovery point.
 
 **Restore Latest** ignores snapshots containing zero folders so an empty history entry does not unexpectedly erase a working layout. A zero-folder snapshot remains visible, and direct restore is available when you deliberately select it and confirm that an empty configuration is the intended result.
 
@@ -98,6 +100,8 @@ Changing mode recalculates the preview. **Preview only** performs no write. A li
 Environment export moves both folder types and Theme Workspace customization in one JSON file. Preview displays counts, source/current plugin versions, active managed-theme information, and warnings before import. It intentionally does not package arbitrary persistent files.
 
 The complete environment must validate before a preview or apply is accepted. Identity resolution is shared between review and apply, including unavailable preview members and ambiguous aliases; resolve reported conflicts rather than editing IDs to force an import.
+
+A failed import must not roll back a newer concurrent change. If the environment import completes but its follow-up refresh fails, the result reports a completed import with a refresh warning. Reload and inspect the saved state before deciding whether another apply is needed; do not treat the warning alone as proof that the import was undone.
 
 Downloads hand the file to the browser. Check the browser downloads list and inspect the saved JSON before relying on it. A calm download-started notice is dismissible and provides **File missing? Get help**; it does not certify a completed save. Downloading a snapshot does not restore or delete it.
 

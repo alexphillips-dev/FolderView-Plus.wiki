@@ -62,6 +62,20 @@ If native rows and folders remain current, no repair is required. If state is st
 
 Copy the editor bootstrap diagnostics, then check the browser console and network request for the folder. Confirm the folder still appears in Basic Settings. Do not repeatedly submit when a stale-revision conflict is reported; reload current state first.
 
+Update to **2026.11.13.01** or newer and hard-refresh the editor. Packages validate the Unraid page-template format to prevent an empty page body caused by invalid line endings. If the page contains no editor controls or diagnostic surface, preserve the installed version and failed page request/status for support; unrelated browser-extension or Unraid Connect errors alone do not identify a FolderView Plus startup failure. Do not recreate folders or reset configuration to recover a page-rendering problem.
+
+## Folder editor Submit is slow
+
+An unchanged existing folder should leave immediately on **Submit** without a save request. Real edits still wait for confirmed persistence and any required Docker order synchronization; a failed request keeps the editor open. Save as copy and folder defaults still require their own writes.
+
+If a delay remains, record whether the editor stays visible or closes before Docker/VM finishes loading. Repeat once after updating and hard-refreshing, then export a fresh sanitized support bundle from Settings in the same browser/origin. The retained numeric Submit and backend phase timings help distinguish preparation, protected request/save, and synchronization work without exposing folder values. Storage restrictions can prevent retention. Do not disable request or revision guards to shorten a save.
+
+## A dependent editor control stays gray or Docker Health is empty
+
+Turning on a prerequisite should immediately enable its dependent controls and remove disabled styling, without submitting. These are unsaved edits: **Cancel** discards them, and reopening restores saved state. Information help remains available beside a disabled control. Docker Health fields populate during initialization and remain hidden for VM folders. A nested-folder panel is completely hidden when the edited folder has no children; that does not remove the normal member list.
+
+Hard-refresh after updating. If the expected controls remain disabled or a Docker Health panel stays empty, record the exact prerequisite and editor type, check the first FolderView Plus console error, and reproduce before exporting a sanitized support bundle.
+
 ## One folder fails to display
 
 A failed folder render should leave other folders and native container/VM controls usable. Read the localized warning and follow its link to the affected folder's settings. Saved configuration and expansion preferences are retained. On Dashboard, healthy children can appear at the top level while their parent cannot render. Reload after correcting the problem; do not recreate every folder or clear the configuration.
@@ -157,8 +171,8 @@ An explanatory empty preview can be correct when every member is intentionally e
 
 1. Confirm the folder's Preview **Context** is **Default** or **Advanced**, then record which mode fails.
 2. Hard-refresh after updating FolderView Plus.
-3. Test the icon, name, status, and remaining card surface in both the first visible preview row and any affected later row.
-4. Test keyboard activation with Enter and Space.
+3. Test the icon, status, and remaining card surface in both the first visible preview row and any affected later row. An editable name opens the native container editor instead of the menu; a container without a native Edit action retains a non-editable name.
+4. Test Enter on the editable name link and Enter/Space on the focused menu control. Advanced popup behavior follows its configured mode.
 5. Confirm WebUI, logs, and console quick actions still perform only their own action.
 6. Repeat with Unraid Basic View and Advanced View, and note whether the affected folder has child folders.
 7. Leave Preview Rows set to the failing value (`1`, `2`, `3`, `4`, or `Unlimited`) while reproducing.
@@ -171,7 +185,7 @@ Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful recor
 - **Defaults:** open **Edit folder defaults** under Docker or VMs in Settings, save the profile, and create a new folder to verify inheritance. Existing folders change only through the separate **Apply to all** action.
 - **Advanced hover:** select **Preview Context -> Advanced** and **Activation mode -> Hover**. Mouse hover works on computers with a touchscreen and a fine pointer; touch-only devices use tap/click. **Show preview only on hover** is a separate visibility option.
 - **Stopped icons:** set **Preview status -> Grayscale stopped icons** and turn **Preview icon grayscale** off to keep running members colored. Verify both **Icon and label** and **Only icon (clean)**.
-- **Mixed Docker order:** saved folder and standalone-container slots survive refresh. Folder sorting operates within those slots; newly created folders begin at the top until positioned. Native unassigned-item positions are not imported from FolderView3.
+- **Standalone Docker order:** standalone containers, including newly installed ones, appear below the complete folder tree even if older native positions were between folders. Their relative standalone order and assigned membership remain intact. Newly created folders without a saved slot begin at the top. Native unassigned-item positions are not imported from FolderView3, and this rendering change does not itself request an autostart-order write.
 
 ## Native rows briefly appear
 
@@ -186,6 +200,8 @@ FolderView Plus preserves native content during bootstrap rather than hiding the
 5. If the problem remains, reproduce it on the affected page and export a sanitized support bundle. In folder-integrity diagnostics, `textMode: theme` means no custom text color is active; `textMode: custom` confirms an explicit override.
 
 ## Aurora compresses folders or moves containers to the bottom
+
+An unassigned container below all FolderView folders is expected in the current release. An assigned container leaving its folder is a different problem; confirm membership in the editor and compare Host list before changing theme options.
 
 Update FolderView Plus and Aurora, then hard-refresh. Aurora **2026.10.27.1922** recognizes Plus and skips its competing Docker renderer; current source no longer justifies disabling enhancements on every Plus installation. Auto and Host palette adaptation remains separate from renderer ownership.
 

@@ -16,6 +16,10 @@ The modern editor creates and updates Docker and VM folders. Its live preview is
 
 Saving uses the current configuration revision. If another browser or operation changed the folder, reload the conflict instead of repeatedly submitting stale values.
 
+**Submit** saves the current edits and then leaves the editor. An unchanged existing folder leaves immediately without an unnecessary save. Real edits still wait for confirmed persistence and any required Docker order synchronization; a failed save keeps the editor open with its error. **Cancel** discards unsaved changes, so reopening uses the saved values and dependent-control state. Save as copy and folder-default edits retain their own save paths.
+
+When Aurora is detected, its extra page heading is hidden during startup while the editor's own title remains visible. This heading suppression is scoped to Aurora.
+
 ## General
 
 To edit a starting profile instead of a folder, open **Edit folder defaults** under Docker or VMs in Settings. The editor shows the saved defaults and **Save as defaults**, while hiding folder identity and membership controls. Saving affects future folders only; see [Folder defaults](Folder-Management#folder-defaults).
@@ -28,17 +32,21 @@ To edit a starting profile instead of a folder, open **Edit folder defaults** un
 | Folder WebUI | Adds a folder-level WebUI action. |
 | WebUI URL | Optional explicit URL; blank inherits the normal folder WebUI behavior. |
 
+Name, Folder WebUI, and WebUI URL share a desktop identity row. The WebUI toggle stays left-aligned with its On/Off label beside it, and the URL input fills its card. Smaller screens stack the fields.
+
 The inline Icon module opens on **Built-in icons**, with **Icon Packs** and **My uploads** alongside **Use default icon**. Select a thumbnail to preview it, choose **Use icon** to update the editor, then save the folder. Picker **Cancel** discards a pending choice and can undo the most recent applied icon while leaving the picker open. Manual URL/default-icon changes remain authoritative; a renamed or deleted uploaded file is not restored. **Icon URL or path** stays beneath the current-icon preview. Upload is available only in **My uploads**; completed uploads are previewed and require **Use icon**, then folder Save. Cancelling selection retains uploaded files. Deleting that unused selected icon returns all editor previews to the default icon, while preserving a different choice made during deletion. Files can be up to 16 MiB; see [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager) for upload, deduplication, replacement, and reference safeguards.
 
 ### Information and unavailable settings
 
-Hover or focus an information icon for setting help; tap to keep it open on touch screens. Escape or an outside tap dismisses it. Help remains available when a setting is disabled. Dependent controls stay visible and grayed out until their controlling option permits them, and retain their saved values. Docker-only controls remain hidden in VM editors. Panel headings carry shared help without duplicate inner headings.
+Hover or focus an information icon for setting help; tap to keep it open on touch screens. Escape or an outside tap dismisses it. Help remains available when a setting is disabled. Dependent controls stay visible and grayed out until their controlling option permits them, and retain their saved values. Turning on the required setting immediately enables its dependent controls and removes disabled styling without submitting first. These are still unsaved edits until **Submit**; **Cancel** discards them. Docker-only controls remain hidden in VM editors. Panel headings carry shared help without duplicate inner headings.
 
 ## Members
 
 Members are direct containers or VMs. Child folders are separate hierarchy nodes. Search, select, and manually order eligible members in this tab. A member normally has one effective folder after manual membership, labels, and ordered rules are evaluated.
 
 Preview selections do not change membership. If a member is unavailable, check inventory, rule conflicts, and whether another folder owns it.
+
+The nested-folder panel appears only when the edited folder has child folders. Drag those rows or use their reorder controls to change child order; icons, names, and counts align with the controls. A folder without children hides the complete nested-folder panel while retaining its normal container or VM member list. Temporarily unavailable saved members remain selected until you deliberately remove them.
 
 ## Preview
 
@@ -92,6 +100,8 @@ Choose Minimal, Boxed, Ghost, Pill, or Filled. Set normal and hover colors or re
 
 Status and health controls summarize state; they do not start, stop, or update a workload. Existing folders that still carry the old unmodified white Started default are normalized to green. Unmarked white Text values from the previous default migrate to **Theme default**, while existing non-white custom Text colors remain custom. If white was intentionally selected before the explicit-override marker existed, select white once in the updated editor to preserve it as a deliberate override.
 
+Accent On/Off text sits beside its toggle, with the Bar color picker following it. Status colors and Lock status colors share the wider desktop panel. Docker Health controls and their information help populate when editor initialization completes; this panel is hidden in VM editors. A warning threshold of **0%** is valid and remains saved. Narrow screens wrap or stack controls.
+
 > **Screenshot placeholder — Chevron and Status tabs**
 >
 > Capture one chevron style, the Text picker with **Theme default**, accessible status colors, accent control, and inherited versus overridden thresholds. Include a light-theme example with automatic dark text and a dark-theme example with automatic light text.
@@ -115,6 +125,8 @@ Folder-menu actions are ordered and type-aware.
 > **Security:** a User Script action executes automation already installed on the server. Expose only trusted tasks and arguments through a folder menu, and test the task directly in User Scripts before delegating it to a multi-user UI.
 
 Unavailable member targets or missing User Scripts tasks are not guessed. Repair the reference or remove the action.
+
+Action names support Unicode and remain saved with their targets. Removing or adding a neighboring action preserves the remaining actions' names and targets; reopen after saving to verify a changed action set.
 
 > **Screenshot placeholder — folder actions**
 >
@@ -147,6 +159,8 @@ Profiles store member selections, not URLs. Current safe WebUI addresses and run
 | Expanded on Docker/VM tab | Initial expansion preference for the corresponding runtime page. |
 | Expanded on Dashboard | Initial Dashboard expansion preference. |
 | Dashboard overflow | Default, expand row, or scrollable panel for expanded members. |
+
+On desktop, each pair under **Action Behavior** and **Expansion** shares a row. On/Off labels sit directly beside their toggles; narrow screens stack the fields.
 
 > **Screenshot placeholder — Advanced tab**
 >

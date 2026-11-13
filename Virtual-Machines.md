@@ -52,6 +52,8 @@ Folder actions expose only operations supported for the current member states an
 
 Use **Capture page diagnostics** while a missing-row, overflow, or layout problem is visible. The capture stores allowlisted aggregate state for the current VM viewport—not VM names, UUIDs, disk paths, URLs, selectors, or raw DOM. Then open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle.
 
+Folder autostart changes also account for native VM detail rows. Navigation and late refresh replies must not restore stale rows or earlier expansion choices. If a discrepancy remains, compare native Unraid state, record whether details were expanded, and capture diagnostics before refreshing.
+
 ## VM privacy
 
 VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network interfaces, and external URLs. Privacy is presentation-only and does not alter libvirt or VM configuration.

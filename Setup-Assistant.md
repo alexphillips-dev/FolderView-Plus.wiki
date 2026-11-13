@@ -24,6 +24,8 @@ Quick presets are wizard plans, not saved folder templates. Starter folder templ
 
 Smart detection uses current inventory and configuration scale to suggest a starting preset or starter layout. A suggestion does not apply anything and may not understand application-level relationships; the Review plan remains authoritative.
 
+Starter templates you deselect stay deselected as suggestions refresh. **Cloud & Sync** suggestions recognize matching cloud/synchronization workloads; review the proposed matches before Apply. A missing assignment target or failed preset save is reported as a failure; do not assume a visible suggestion or success elsewhere means that choice was saved.
+
 Suggestions and rule-template previews use the same ordered matching contract as saved rules and runtime membership. Review earlier Include/Exclude decisions and missing destinations rather than treating a suggested match count as permission to overwrite an existing assignment. Explicit assignment Apply behavior is described in [Rules](Automation-Rules-and-Templates#simulator-and-conflicts).
 
 ## Imports

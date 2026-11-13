@@ -118,11 +118,18 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.10.30.05
+## Upgrade notes for 2026.11.13.01
 
-This release includes the Docker deferred-detail refresh correction, including repeated idle autostart animations without Aurora; NeoRaid recognition; Aurora Settings sizing/icon alignment; rule/import/recovery/icon safeguards; and support-bundle privacy corrections. Use the stable main URL and confirm **2026.10.30.05** after installation. Hard-refresh the webGUI and export a new sanitized bundle if reporting a remaining problem. Normal updates preserve configuration; no uninstall, folder deletion, or manual cleanup is required for these fixes.
+Use the stable main URL and confirm **2026.11.13.01** after installation. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats. No uninstall, configuration reset, or manual migration is required for these corrections.
 
-Check idle Docker for 60–90 seconds, native switches and Start/Stop/WebUI actions, then Settings, VMs, and Dashboard. Existing backups, exports, and settings formats remain supported. Review imported changes and preserve an external backup before deliberate reorganization or rollback.
+Check the workflows you use:
+
+- New standalone Docker containers appear below the complete folder tree, while assigned containers remain in their folders. In multi-row previews, editable names open the native container editor and icons retain the native menu.
+- An unchanged existing folder closes immediately on **Submit**. Actual changes wait for confirmed saving and any required Docker order synchronization. Dependent controls enable immediately; **Cancel** discards unsaved edits.
+- Aurora's extra Docker heading/support beta chip and extra folder-editor heading are suppressed only when Aurora is detected. The editor's own title and other themes remain available.
+- Settings, Docker, folder editor, and first-use Dashboard graphs preserve ordered initialization while their downloads can overlap. A loading error still needs investigation; no fixed load time is promised.
+
+Review imports before applying them, and retain an external backup before deliberate reorganization or rollback. Export a fresh sanitized support bundle after reproducing a remaining issue on this installed version.
 
 ## Upgrade notes for 2026.10.27.05
 

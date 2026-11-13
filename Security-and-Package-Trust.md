@@ -33,6 +33,8 @@ The main-to-dev planning workflow has read-only permissions and checks out trust
 
 Stable 2026.10.02.01 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
 
+Stable **2026.11.13.01** refreshes coverage-tool dependencies, including pinned `glob` and `minimatch` overrides, and immutable security/release-action revisions with the matching inventory. These changes keep development tooling separate from shipped Unraid runtime libraries.
+
 Stable **2026.10.05.03** updates the bundled browser-side Moment.js library to **2.31.0**, resolving **CVE-2026-17495** and protecting against prototype locale names. Docker/Dashboard date parsing remains compatible. The filesystem-loading aspect of the advisory applies to server-side use; this plugin loads Moment in the browser. The inventory now identifies the patched runtime and npm package names/scoped identifiers accurately. The already-patched brace-expansion development dependency remains at **5.0.12**.
 
 Repository security checks run without connecting to an Unraid server:
@@ -55,6 +57,8 @@ Unraid's page CSRF token remains separate from the plugin token and one-time non
 Custom icons use form requests with a 16 MiB file cap. Larger icons transfer as individually authorized parts into private, bounded staging; only a complete transfer enters image/SVG validation and atomic storage. Empty responses, timeouts, and security failures stop the operation without automatically replaying a write. Cancelled partial uploads expire after five minutes and are cleaned on a subsequent chunked upload.
 
 Durable-storage writes reject unsafe path components before creating directories or files. Imports, restores, and appearance changes stop before mutation if required rollback capture is unsafe. Failed configuration saves compensate configuration and revision writes; incomplete rollback is reported so recovery evidence can be preserved. These checks do not require a configuration migration.
+
+Managed-theme safety checks inspect CSS escape spellings as well as ordinary syntax and reject external-network imports/URLs and executable legacy constructs. Theme source-subdirectory and icon directory checks enforce their exact boundaries. Unsafe symlinked icon-pack cache roots fail installation instead of being reused. Preserve the precise error and investigate the path finding; do not bypass these checks by weakening permissions or editing package hashes.
 
 FolderView Plus supports a TLS-terminating reverse proxy without disabling those controls. The proxy must provide one coherent `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Port` authority. The forwarded hostname must match the browser-facing host, the protocol must be `http` or `https`, and any explicit forwarded-host port must match the forwarded port. Partial, repeated, malformed, conflicting, or spoofed values fail closed.
 

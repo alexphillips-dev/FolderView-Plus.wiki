@@ -63,6 +63,8 @@ Quick finder supports Ctrl+K/Command+K, arrow-key result selection, Enter to rev
 
 Labels rendered on Docker or VMs before language catalogs finish loading update when translations become available, preserving existing controls and keyboard focus. Health summaries, repairs, activity, navigation, privacy, Recovery, Operations, Start Order, Appearance, migration, defaults, and support-preview wording are localized. Saved user names and configuration values are not translated. Health cards and Appearance/support action groups wrap at narrow widths; report clipping with the language and viewport used.
 
+Non-Latin Settings queries remain searchable, and multilingual profile names retain valid text at byte limits. Folder-member and custom-action controls have accessible names without duplicate announcements from decorative icons. The Dashboard overflow selector is associated with its visible heading. Editor information help remains available beside disabled controls, and enabling a prerequisite updates its dependent controls immediately for keyboard, pointer, and touch use.
+
 Stable **2026.10.27.05** includes localized rule-preview freshness, validation, and assignment outcomes, plus corrected Rules troubleshooting-switch and preview-table roles. Host adaptation preserves readable mixed surfaces and hover/selected/focus states, and OS forced colors retain system boundaries and disabled/selected states. Test these controls with keyboard, touch, RTL, and reduced motion when reporting an integration defect.
 
 - All primary tasks must be keyboard reachable.

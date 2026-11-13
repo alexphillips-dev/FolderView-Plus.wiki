@@ -15,7 +15,7 @@ Use **My groups** to save your own named collection of folder names and icons. *
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.10.13.06. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
+> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.11.13.01. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 
@@ -60,7 +60,7 @@ Use highlighted **Before**, **Inside**, and **After** targets to move a branch i
 
 Routine moves/reorders and pin/preference changes no longer create a backup for every adjustment. Tree **Undo/Redo** is current-session history; Recovery's safety-snapshot undo is separate. Create a manual snapshot before a large reorganization if you need recovery after closing this session.
 
-On the Docker runtime page, saved folder positions can be mixed with standalone containers. Refresh preserves those slots, and folder sorting rearranges folders within them. New folders without a saved slot initially appear at the top. This native-page arrangement is separate from the folder-only Settings list and from FolderView3 migration, which does not import unassigned native-item positions.
+On the Docker runtime page, standalone containers appear **after the complete folder tree**, including newly installed containers and containers whose older saved native positions were between folders. Their relative standalone order and native controls are preserved; assigned containers remain in their folders. Folder sorting and hierarchy still determine the folder tree, and new folders without a saved slot initially appear at the top. This rendering behavior does not itself request a native autostart-order change. FolderView3 migration does not import unassigned native-item positions.
 
 The Docker folder menu's **Move to root** action updates the hierarchy immediately and keeps an expanded branch open. The former parent's member totals and preview update at the same time; collapsing it no longer hides the moved root. A failed save restores the previous on-screen hierarchy. See [Docker folder moves](Docker#move-a-folder-to-root).
 
@@ -88,7 +88,7 @@ Review destructive confirmations. Deleting a branch can affect nested folders, a
 
 On Docker, open a folder's **Clone** menu:
 
-- **Clone folder** uses the existing full-folder clone workflow and suggests an unused copy name.
+- **Clone folder** uses the existing full-folder clone workflow and suggests an unused copy name. A full clone preserves saved member references, including temporarily unavailable members, and child-folder order.
 - **Clone settings only** creates an empty folder with the source appearance, layout/previews, and behavior. It omits members, matching rules, custom actions, and member-specific WebUI profiles.
 - **Copy Folder Settings** copies all portable settings or only **Appearance**, **Layout and previews**, **Behavior**, or **Custom actions**.
 - **Paste settings from…** lets you apply all copied categories or one available category. Choices that were not copied explain why they are unavailable.
