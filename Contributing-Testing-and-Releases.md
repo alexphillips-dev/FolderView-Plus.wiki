@@ -17,6 +17,8 @@ Release and validation tooling uses Node.js **24 LTS**, PHP, Bash, and shellchec
 bash scripts/install_git_hooks.sh
 ```
 
+Development browser tests are pinned to **Playwright 1.64.1** with its matching browser builds. The 1.65.0 Firefox integration encountered upstream file-selection/Cancel and cross-world ARIA-reflection regressions during qualification; see the [release workflow's toolchain explanation and upstream references](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/release-workflow.md#coverage-without-repeated-work). Keep every assertion, accessibility rule, and required cross-browser check enabled. Upgrade the pin only after the file-selection and font/icon controls plus the full required browser suites pass. This development-toolchain pin does not change the installed plugin or its supported user browsers.
+
 ## Shared validation
 
 Check the owner's workspace-performance policy before choosing lanes. The complete entry point includes a performance-budget guard, so use it only when all included checks are authorized. Otherwise select the permitted functional lanes separately and apply the local timing-test exclusions described below.

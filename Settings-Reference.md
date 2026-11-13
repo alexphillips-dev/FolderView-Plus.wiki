@@ -17,7 +17,7 @@ Background reloads preserve pending folder-tree choices and newer Appearance dra
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.01 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.02 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 

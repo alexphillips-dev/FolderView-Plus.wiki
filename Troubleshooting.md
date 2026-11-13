@@ -62,7 +62,7 @@ If native rows and folders remain current, no repair is required. If state is st
 
 Copy the editor bootstrap diagnostics, then check the browser console and network request for the folder. Confirm the folder still appears in Basic Settings. Do not repeatedly submit when a stale-revision conflict is reported; reload current state first.
 
-Update to **2026.11.13.01** or newer and hard-refresh the editor. Packages validate the Unraid page-template format to prevent an empty page body caused by invalid line endings. If the page contains no editor controls or diagnostic surface, preserve the installed version and failed page request/status for support; unrelated browser-extension or Unraid Connect errors alone do not identify a FolderView Plus startup failure. Do not recreate folders or reset configuration to recover a page-rendering problem.
+Update to **2026.11.13.02** or newer and hard-refresh the editor. Packages validate the Unraid page-template format to prevent an empty page body caused by invalid line endings. If the page contains no editor controls or diagnostic surface, preserve the installed version and failed page request/status for support; unrelated browser-extension or Unraid Connect errors alone do not identify a FolderView Plus startup failure. Do not recreate folders or reset configuration to recover a page-rendering problem.
 
 ## Folder editor Submit is slow
 
