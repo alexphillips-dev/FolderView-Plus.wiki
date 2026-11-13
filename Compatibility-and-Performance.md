@@ -64,7 +64,7 @@ Theme authors should use the repository's [layout ownership contract](https://gi
 
 Stable **2026.10.30.05** fixes another idle Docker refresh loop caused by incomplete or conflicting deferred container details. Repeated autostart animations can occur without Aurora and in multiple browsers. Update Plus and hard-refresh before retesting; the corrected merge preserves accepted identities, membership facts, and newer state. Aurora Settings buttons also ignore unsuitable icon-only header controls when adapting size, with centered icons and readable caption spacing.
 
-In **2026.11.13.04**, Aurora's extra Docker page heading/description/support beta chip and extra folder-editor heading are hidden from startup. The editor's own title remains visible, and other themes retain their headers. Docker status labels use the Application column's available width while narrow-column overflow handling stays active. These adjustments do not require disabling Aurora colors or Page enhancements.
+In **2026.11.13.05**, Aurora's extra Docker page heading/description/support beta chip and extra folder-editor heading are hidden from startup. The editor's own title remains visible, and other themes retain their headers. Docker status labels use the Application column's available width while narrow-column overflow handling stays active. These adjustments do not require disabling Aurora colors or Page enhancements.
 
 ### NeoRaid
 

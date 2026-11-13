@@ -104,7 +104,7 @@ Hover, focus, or tap a folder's running-count label for running, stopped, paused
 
 Activating a nested folder preview opens the regular folder menu without expanding its parent. Focus, Pin, Lock, and Hide show their active states; **Expand to folder** expands and scrolls only when selected. Applicable management actions, including Move to root, use the same guarded flow as other folder menus. Escape closes the menu and restores focus.
 
-> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.11.13.04.
+> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.11.13.05.
 
 Eligible folder actions may start, stop, pause, resume, restart, or update members. Eligibility is calculated from current state and supported host actions; unsupported operations are hidden or disabled. Folder locks prevent accidental branch-level operations.
 
