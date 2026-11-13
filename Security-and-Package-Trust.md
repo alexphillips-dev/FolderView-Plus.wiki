@@ -33,7 +33,7 @@ The main-to-dev planning workflow has read-only permissions and checks out trust
 
 Stable 2026.10.02.01 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
 
-Stable **2026.11.13.02** refreshes coverage-tool dependencies, including pinned `glob` and `minimatch` overrides, and immutable security/release-action revisions with the matching inventory. These changes keep development tooling separate from shipped Unraid runtime libraries.
+Stable **2026.11.13.04** refreshes coverage-tool dependencies, including pinned `glob` and `minimatch` overrides, and immutable security/release-action revisions with the matching inventory. These changes keep development tooling separate from shipped Unraid runtime libraries.
 
 Stable **2026.10.05.03** updates the bundled browser-side Moment.js library to **2.31.0**, resolving **CVE-2026-17495** and protecting against prototype locale names. Docker/Dashboard date parsing remains compatible. The filesystem-loading aspect of the advisory applies to server-side use; this plugin loads Moment in the browser. The inventory now identifies the patched runtime and npm package names/scoped identifiers accurately. The already-patched brace-expansion development dependency remains at **5.0.12**.
 

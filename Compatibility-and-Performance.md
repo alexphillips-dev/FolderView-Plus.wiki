@@ -64,7 +64,7 @@ Theme authors should use the repository's [layout ownership contract](https://gi
 
 Stable **2026.10.30.05** fixes another idle Docker refresh loop caused by incomplete or conflicting deferred container details. Repeated autostart animations can occur without Aurora and in multiple browsers. Update Plus and hard-refresh before retesting; the corrected merge preserves accepted identities, membership facts, and newer state. Aurora Settings buttons also ignore unsuitable icon-only header controls when adapting size, with centered icons and readable caption spacing.
 
-In **2026.11.13.02**, Aurora's extra Docker page heading/description/support beta chip and extra folder-editor heading are hidden from startup. The editor's own title remains visible, and other themes retain their headers. Docker status labels use the Application column's available width while narrow-column overflow handling stays active. These adjustments do not require disabling Aurora colors or Page enhancements.
+In **2026.11.13.04**, Aurora's extra Docker page heading/description/support beta chip and extra folder-editor heading are hidden from startup. The editor's own title remains visible, and other themes retain their headers. Docker status labels use the Application column's available width while narrow-column overflow handling stays active. These adjustments do not require disabling Aurora colors or Page enhancements.
 
 ### NeoRaid
 
@@ -93,6 +93,8 @@ Profiles do not remove members or folder data.
 ## Startup loading
 
 Folder editor scripts can download together while executing in their existing dependency order. Settings does the same within each loading stage and retains the deferred workspace boundary. Docker fetches its runtime during preparation but waits for compatibility and custom-script gates before execution. Dashboard graph libraries remain first-use only and load in dependency order. Unsupported preload hints fall back to the normal loader, and existing error/retry handling remains active.
+
+Only initial Settings runtime enrichment waits until core bootstrap and localization have settled, then begins in a later task. Saved configuration tables are prepared first. Explicit manual and diagnostic refreshes do not use that initial-loading gate and still await current runtime data. A failed bootstrap does not start background runtime rendering. When graph loading is retried after an asset failure, the failed file uses a fresh retry URL consistently for its preload and script; already successful dependencies stay cached, with lazy loading and execution order preserved.
 
 Configuration-only editor reads and saves avoid unnecessary Docker/VM service initialization. An unchanged existing-folder Submit leaves without writing; actual changes still wait for confirmed persistence and required Docker order synchronization. These changes reduce avoidable startup/save work without promising a fixed time on every server. See [Folder Editor](Folder-Editor#editor-actions-and-inheritance) and [slow-editor troubleshooting](Troubleshooting#folder-editor-submit-is-slow).
 

@@ -56,7 +56,7 @@ Dashboard cards honor the saved Docker/VM privacy masks. Re-check the page after
 
 Large dashboards benefit from Adaptive or Maximum performance, lazy preview, compact layouts, and a reasonable live-refresh interval. Reducing animation or preview depth is preferable to hiding valid data through custom CSS.
 
-Graph libraries load only when an advanced preview first needs a graph. Their downloads can overlap while initialization retains dependency order. Concurrent graph requests share script execution, and a failed dependency can be retried without re-running already successful scripts. This loading behavior does not guarantee a fixed first-graph time on a real server.
+Graph libraries load only when an advanced preview first needs a graph. Their downloads can overlap while initialization retains dependency order. Concurrent graph requests share script execution. When loading is retried after a dependency fails, that failed file receives a fresh retry URL while successful dependencies remain cached instead of executing again. Lazy loading and existing graph-error handling are preserved. First-graph timing depends on the actual server and network.
 
 ## Troubleshooting
 

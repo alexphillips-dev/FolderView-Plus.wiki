@@ -15,9 +15,11 @@ Preferences save automatically. Operations that can replace or delete configurat
 
 Background reloads preserve pending folder-tree choices and newer Appearance drafts instead of replacing them with an older response. Wait for a reported save to complete before leaving; a visible failure still requires review.
 
+On initial loading, saved folder tables and translations are prepared before background Docker/VM inventory enrichment begins. Live counts, status, and inventory-dependent details can finish afterward; this does not remove saved folders or assignments. Explicit manual and diagnostic refreshes retain their normal completion behavior and wait for current runtime data. Startup failures still need investigation; no fixed load time is promised.
+
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.02 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.04 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
 
 ## Basic Docker and VM controls
 

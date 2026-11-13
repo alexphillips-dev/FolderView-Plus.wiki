@@ -15,7 +15,7 @@ Use **My groups** to save your own named collection of folder names and icons. *
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.11.13.02. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
+> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.11.13.04. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
 
 ## Hierarchy and membership
 

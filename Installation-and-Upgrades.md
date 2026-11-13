@@ -118,9 +118,9 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
-## Upgrade notes for 2026.11.13.02
+## Upgrade notes for 2026.11.13.04
 
-Use the stable main URL and confirm **2026.11.13.02** after installation. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats. No uninstall, configuration reset, or manual migration is required for these corrections.
+Use the stable main URL and confirm **2026.11.13.04** after installation. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats. No uninstall, configuration reset, or manual migration is required for these corrections.
 
 Check the workflows you use:
 
