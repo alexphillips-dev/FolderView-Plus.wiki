@@ -120,7 +120,7 @@ Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.un
 
 ## Upgrading from 2026.11.13.05
 
-Update to **2026.11.26.04** through **Plugins → Check for Updates**, then hard-refresh Settings, Docker, VMs, and Dashboard. Verify your saved folders and backups before reorganizing. Docker uses **Folders first** by default. Select [Saved Docker order](Docker#docker-row-placement) if you want existing mixed folder and standalone positions to persist on refresh.
+Update to **2026.11.26.06** through **Plugins → Check for Updates**, then hard-refresh Settings, Docker, VMs, and Dashboard. Verify your saved folders and backups before reorganizing. Docker uses **Folders first** by default. Select [Saved Docker order](Docker#docker-row-placement) if you want existing mixed folder and standalone positions to persist on refresh.
 
 When installing a local manifest, keep the exact filename `folderview.plus.plg` so Unraid registers the correct plugin. During an upgrade, FolderView Plus retains the verified core and icon packages needed to recover the installed version. It preserves a newer staged download for a later boot when possible. If an update reports a failure, wait for any installation to finish, verify the registered version, and keep the **Stage** and **Exit code** from Plugin Manager. See [upgrade failure troubleshooting](Troubleshooting#an-update-fails-during-rollback-preparation).
 
