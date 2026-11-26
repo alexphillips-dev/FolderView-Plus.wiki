@@ -118,6 +118,12 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
+## Upgrading from 2026.11.13.05
+
+Update to **2026.11.26.04** through **Plugins → Check for Updates**, then hard-refresh Settings, Docker, VMs, and Dashboard. Verify your saved folders and backups before reorganizing. Docker uses **Folders first** by default. Select [Saved Docker order](Docker#docker-row-placement) if you want existing mixed folder and standalone positions to persist on refresh.
+
+When installing a local manifest, keep the exact filename `folderview.plus.plg` so Unraid registers the correct plugin. During an upgrade, FolderView Plus retains the verified core and icon packages needed to recover the installed version. It preserves a newer staged download for a later boot when possible. If an update reports a failure, wait for any installation to finish, verify the registered version, and keep the **Stage** and **Exit code** from Plugin Manager. See [upgrade failure troubleshooting](Troubleshooting#an-update-fails-during-rollback-preparation).
+
 ## Upgrade notes for 2026.11.13.05
 
 Use the stable main URL and confirm **2026.11.13.05** after installation. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats. No uninstall, configuration reset, or manual migration is required for these corrections.
@@ -190,6 +196,8 @@ This conflict pause is different from native-Docker safe mode, which protects an
 
 Older releases may ignore or normalize newer fields. Before downgrading, export the environment, copy the persistent plugin directory off-server, review intervening release notes, and avoid extensive saves until behavior is verified. Returning to the latest release and restoring the pre-downgrade export is safer than hand-editing JSON.
 
+To reinstall the previous stable build after making an external backup, use the [version-pinned recovery command in the repository guide](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/INSTALLATION_AND_UPGRADES.md#reinstall-a-previous-stable-version). It pins the manifest and package downloads to the same revision.
+
 ## Uninstall
 
 Copy the entire `/boot/config/plugins/folderview.plus` directory off-server before uninstalling. An environment export alone is not a complete backup. The remove action deletes:
@@ -198,7 +206,9 @@ Copy the entire `/boot/config/plugins/folderview.plus` directory off-server befo
 - Local backups, rollback snapshots, and change history.
 - Uploaded icons and custom styles/scripts.
 - The persistent icon-pack archive and runtime cache.
-- Scheduled-backup registration.
+- Scheduled-backup registration and any staged FolderView Plus update.
+
+If Plugin Manager reports a failed or interrupted removal, retain the exact output and retry through Plugin Manager. A failed native removal keeps the registration and stops before deleting the saved configuration.
 
 Docker containers, VMs, and their application data are not deleted. FolderView Plus organization and recovery data are deleted.
 

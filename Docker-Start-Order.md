@@ -80,6 +80,8 @@ Stale entries reference containers no longer present in current inventory. Previ
 
 Inventory refreshes, runtime snapshots, and diagnostics are observational: they preserve native autostart entries and waits. Only an explicit managed synchronization can clean stale entries, after verifying a fresh complete inventory. Unavailable services, incomplete inventory, or an independently changed native autostart record stop the write; refresh and review before retrying. Unmanaged mode retains Unraid ownership.
 
+Use the Docker page’s [Save current order to Unraid](Docker#save-current-order-to-unraid) only after reviewing the displayed order. Unraid can reorder its native autostart list when this action saves. A managed mode reapplies its startup plan. **Docker row placement** changes the display independently. In **Unmanaged** mode, the Startup preview shows native waits and stays read-only. Saved managed waits are available again when you return to a managed mode.
+
 ## Safety and recovery
 
 - Record or export the previous order before a large change.

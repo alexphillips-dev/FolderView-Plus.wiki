@@ -53,9 +53,17 @@ FolderView leaves native rows available during startup, obtains a coherent inven
 - Direct members and child folders remain distinct.
 - Host list is the fastest comparison when investigating grouping behavior.
 
-Standalone containers appear below the **entire folder tree**, including newly installed containers and older saved positions that fell between folders. Their relative standalone order and native controls remain intact; assigned containers remain in their folders. Compare Host list when diagnosing native ordering separately from FolderView grouping.
+By default, **Folders first** puts individual unassigned containers below the complete folder tree. Assigned containers remain in their folders. Use **Host list** to compare against Unraid’s native view.
 
 When Aurora is detected, FolderView Plus suppresses Aurora's extra Docker heading, description, and support beta chip from initial bootstrap, including headings inserted later. This does not disable Aurora colors or suppress other themes' headers. Folder running/paused/stopped labels can use the available Application-column width; genuinely narrow columns can still truncate text.
+
+### Docker row placement
+
+Open **Settings → FolderView Plus → Basic → Docker → Filters and view settings → Layout**. Choose **Saved Docker order** under **Docker row placement** to use saved folder and standalone-container positions on refresh. New containers without a saved position are appended. **Folders first** is the default. This setting changes the FolderView display. To write the displayed order to Unraid, use [Save current order to Unraid](#save-current-order-to-unraid).
+
+### Group unassigned containers
+
+In the same **Layout** card, enable **Group unassigned items** to place containers with no effective folder assignment in one collapsible **Unassigned items** group. The matching Dashboard tile follows the setting. A container assigned to a hidden folder still belongs to that folder. The group appears only when there are eligible containers and keeps their native controls. Turn it off to show standalone containers as separate rows.
 
 ### Move a folder to root
 
@@ -66,6 +74,10 @@ This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upg
 > **Screenshot placeholder — immediate Docker folder move**
 >
 > Capture a populated nested branch before and after Move to root, including the former parent's updated preview. Use fictional workloads and enable Privacy.
+
+### Runtime details in an advanced preview
+
+With **Preview Context → Advanced** enabled in the [folder editor](Folder-Editor#preview), open a container’s preview and expand **Runtime details**. The panel loads when opened and can show Docker Compose project and service labels, restart policy, network mode, and environment variable names with override indicators. Environment values stay on the server. The panel is hidden while Docker Privacy is active.
 
 ## API-first runtime state
 
@@ -178,6 +190,12 @@ With **Hide Empty Folders** enabled, a parent remains visible when a child or de
 > **Screenshot placeholder — Docker Action Bar**
 >
 > Capture live filter counts plus View and Tools menus using fictional containers and Privacy.
+
+### Save current order to Unraid
+
+In **FolderView**, open **Tools → Save current order to Unraid**. Review the flattened container list, including members of nested folders, then confirm. Unraid also sorts its native autostart list by this order. FolderView Plus reapplies its startup plan when a managed mode is active. Review the [startup plan](Docker-Start-Order#preview-synchronize-and-verify) afterward.
+
+The save requires a complete, unchanged container list and Unraid order between preview and confirmation. FolderView Plus checks the stored order before confirming success. If it cannot verify the result, inspect Unraid’s order before trying again.
 
 ## Command View
 

@@ -48,6 +48,8 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | --- | --- | --- | --- |
 | Layout | Application/name width | Compact, Standard, Wide | Space reserved for names on runtime pages. |
 | Layout | Hide empty folders | Off | In Manage Folders, hides a folder only when it and every descendant have no effective containers or VMs. Populated child branches keep their ancestors visible. |
+| Layout | Docker row placement | Folders first / Saved Docker order | Places standalone containers below the tree by default, or follows saved Docker folder and container positions. |
+| Layout | Group unassigned items | Off, separately for Docker and VMs | Shows a collapsible Unassigned items group on the runtime page and the matching Dashboard tile. |
 | Status | Calculation | Summary or Dominant | How member state becomes a folder state. |
 | Status | Display detail | Simple, Balanced, Detailed | Amount of status information shown. |
 | Status | Trend and attention accent | On | Adds state-change context and visual attention. |
@@ -65,6 +67,8 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 Docker also provides `FolderView`, `Host list`, and `Command` page-view modes. The eight-card Docker grid keeps title appearance in **Layout** and status calculation/detail, attention, warning, empty-folder, and badge controls in **Status and badges**. Other cards remain Runtime, Folder defaults, Dashboard, Health summary & Docker scoring, Privacy masking, and Columns.
 
 All badge types are enabled for a new configuration. Existing Running and Docker Updates choices remain saved; the Stopped choice is enabled once on upgrade, after which user changes persist. Badge and empty-folder visibility changes update already-open Docker/VM pages, including from another tab. Docker page-view changes also refresh the open page. Global badge choices control the corresponding indicators; per-folder update-column overrides remain authoritative.
+
+**Docker row placement** is a display option. [Save current order to Unraid](Docker#save-current-order-to-unraid) is a separate Docker action that requires a preview and confirmation.
 
 ## Custom Docker page title
 

@@ -42,6 +42,8 @@ For FolderView3 exports, review [current migration paths and limitations](Folder
 
 The Review step summarizes route, mode, preset, imports, rules, defaults, warnings, and planned change counts. Use **Copy Summary** to retain a text record without exposing raw configuration.
 
+Review each selected import and the planned parent, members, and changed fields. If settings or folders change after that review, reopen the plan before applying. The guided apply protects newer settings and rules if it has to undo an incomplete run.
+
 ## Keyboard and accessibility
 
 - `Alt+Left` / `Alt+Right`: previous/next step.

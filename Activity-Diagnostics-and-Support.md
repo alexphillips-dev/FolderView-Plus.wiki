@@ -31,6 +31,8 @@ Routine server scheduler check timestamps and history stay in memory and reset a
 
 **Backup readiness** summarizes Docker/VM snapshot metadata and age. It recognizes a recent successful unchanged check without hiding a stopped scheduler. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 
+An unavailable Docker or VM inventory differs from a confirmed missing member. Verify that the native service and its page can load before running an orphan repair. For an install failure, also include Plugin Manager’s exact stage and exit code.
+
 ### Recommended repairs
 
 System Health shows affected folder names and missing Docker/VM member references in **Technical details** on initial load and after a health check. Details list up to 30 missing members per folder and report any additional references. History refreshes preserve newer health-check or repair results. Named on-screen findings are separate from sanitized support previews and exports.

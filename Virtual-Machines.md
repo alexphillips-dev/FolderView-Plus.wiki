@@ -33,6 +33,10 @@ Names, icons, and containing paths follow the VM **Mask names and icons** choice
 
 Running and Stopped badges are enabled by default. The one-time migration introduced in 2026.10.20.11 enables Stopped for older VM settings when preferences first load. It does not repeat on every update; turn it off again if desired, and the choice stays saved. Existing Running choices remain unchanged. The matching indicators remain consistent during initial rendering and live updates. Changes to badge or empty-folder visibility update an already-open VM page, including changes from another browser tab, without deleting folders or native rows.
 
+### Group unassigned VMs
+
+Open **Settings → FolderView Plus → Basic → VMs → Filters and view settings → Layout** and enable **Group unassigned items**. VMs with no effective folder assignment move into an expandable **Unassigned items** group on the VM page and the VM Dashboard tile. Existing groups, membership, and VM controls stay available. The Docker setting is independent.
+
 ## VM-specific information
 
 The Settings table can show Autostart and Resources columns. VM health uses configurable warning and critical thresholds for vCPU and memory. These summaries flag unusual allocations; they do not change VM definitions.

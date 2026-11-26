@@ -40,6 +40,8 @@ Docker and VM search result names, identifying icons, and containing folder path
 
 Queries are temporary and are not saved or included in diagnostics. Clear the query or close search before sharing a screenshot or recording when its text identifies a private workload. This presentation behavior does not replace sanitized support-bundle export.
 
+Docker’s [Runtime details](Docker#runtime-details-in-an-advanced-preview) is hidden while Docker Privacy is active. When visible, the panel includes environment variable names and override indicators. It keeps values on the server. Review screenshots taken with Privacy turned off because names and Compose labels can still identify a workload.
+
 ## What runtime privacy does not cover
 
 - Browser developer tools, network traffic, or other plugins.

@@ -15,6 +15,12 @@ Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy
 
 Stable 2026.10.02.01 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
 
+## An update fails during rollback preparation
+
+Wait for Plugin Manager to finish any active installation or removal. Verify the installed version and channel, then retry from the intended stable or development feed. The updated installer checks the package actually deployed on the host, including when Unraid has old package records from earlier upgrades.
+
+If Settings is blank or Docker folders still fail to load after installing the current version and hard-refreshing, capture the first browser error and the plugin version. In **Advanced → Diagnostics**, check **Storage and paths** when Settings is available. For upgrade failures preserve the exact stage and exit code. Keep an off-server configuration backup before attempting recovery.
+
 ## Persistent installation warnings
 
 Record the exact warning and whether it comes from Apps, Plugins, Fix Common Problems, or FolderView Plus. Compare the installed manifest URL and version with the stable CA listing. A dev/main difference needs investigation; it does not prove every warning harmless. Use the [channel-switching guide](Installation-and-Upgrades#move-from-manualdev-installation-to-community-applications), preserve external backups, and do not uninstall or edit version files just to clear a warning. After a successful channel change, rerun the original check. Healthy FolderView Plus diagnostics do not clear another application's warning.
@@ -185,7 +191,7 @@ Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful recor
 - **Defaults:** open **Edit folder defaults** under Docker or VMs in Settings, save the profile, and create a new folder to verify inheritance. Existing folders change only through the separate **Apply to all** action.
 - **Advanced hover:** select **Preview Context -> Advanced** and **Activation mode -> Hover**. Mouse hover works on computers with a touchscreen and a fine pointer; touch-only devices use tap/click. **Show preview only on hover** is a separate visibility option.
 - **Stopped icons:** set **Preview status -> Grayscale stopped icons** and turn **Preview icon grayscale** off to keep running members colored. Verify both **Icon and label** and **Only icon (clean)**.
-- **Standalone Docker order:** standalone containers, including newly installed ones, appear below the complete folder tree even if older native positions were between folders. Their relative standalone order and assigned membership remain intact. Newly created folders without a saved slot begin at the top. Native unassigned-item positions are not imported from FolderView3, and this rendering change does not itself request an autostart-order write.
+- **Standalone Docker order:** **Folders first** is the default. If folders move above saved standalone containers after refresh, choose **Saved Docker order** under Docker **Filters and view settings → Layout → Docker row placement**. Turn off **Group unassigned items** if you want those containers in separate rows. [Docker row placement](Docker#docker-row-placement)
 
 ## Native rows briefly appear
 
@@ -201,7 +207,7 @@ FolderView Plus preserves native content during bootstrap rather than hiding the
 
 ## Aurora compresses folders or moves containers to the bottom
 
-An unassigned container below all FolderView folders is expected in the current release. An assigned container leaving its folder is a different problem; confirm membership in the editor and compare Host list before changing theme options.
+An unassigned container below the folder tree is expected with **Folders first**. With **Group unassigned items** enabled, look inside the **Unassigned items** group. If an assigned container leaves its folder, inspect the [assignment reason](Folder-Editor#members) and compare Host list before changing theme options.
 
 Update FolderView Plus and Aurora, then hard-refresh. Aurora **2026.10.27.1922** recognizes Plus and skips its competing Docker renderer; current source no longer justifies disabling enhancements on every Plus installation. Auto and Host palette adaptation remains separate from renderer ownership.
 

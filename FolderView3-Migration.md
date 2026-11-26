@@ -64,6 +64,8 @@ Replacing Unraid's native Docker autostart order is a separate, explicit option 
 
 Custom CSS is bounded and scanned. Unsafe constructs such as remote `@import` rules are excluded and shown as warnings. Review all retained CSS before activating the imported appearance profile.
 
+If the optional native autostart entries cannot be imported, review the warning and proceed with the rest of the migration if appropriate. Valid native waits above the managed Startup limit are retained when selected. When the migration includes native autostart, its global checkpoint also captures the previous entries and waits. Review both after recovery.
+
 ## Preview digest and apply
 
 The preview produces a digest of meaningful source and captured destination state; generated export timestamps do not invalidate an unchanged installed source. Apply requires confirmation and sends that expected digest back to the server. If the source changed or the preview is stale, reopen the preview rather than bypassing the check.
@@ -79,7 +81,7 @@ Apply performs one coordinated transaction:
 
 Cancellation writes nothing. Apply checks source and destination again under the mutation lock. A successful apply refreshes Settings and Recovery; reload already-open Docker, VM, and Dashboard pages. Normal failures attempt automatic restoration and retain recovery evidence. A process kill or power loss cannot guarantee a multi-file atomic commit: after restart, restore the pre-migration global checkpoint and verify both types, appearance, and native startup together.
 
-Logs records localized validation, stale-preview, capture, write, verification, and restoration outcomes. Diagnostics failure never determines whether a configuration write succeeds. Migration reports and raw backups are private recovery evidence; do not publish them as sanitized support bundles.
+Before applying, let edits on the Settings page finish saving. If a completed save changes what you reviewed, open a new migration preview. An edit from an older tab can be refused after a successful restore or environment import. Reopen it against the restored configuration before changing it. The Logs workspace records localized validation, stale-preview, capture, write, verification, and restoration outcomes. A diagnostics failure does not determine whether a configuration write succeeds. Raw backups and migration reports can contain private information.
 
 > **Screenshot placeholder — FolderView3 migration preview**
 >

@@ -14,6 +14,8 @@ Diagnostics can report missing files, modified content, unexpected executable/ru
 
 Installation/update cleanup is a separate, explicit step limited to named retired package-owned scripts. Stable **2026.10.27.05** removes the old Docker geometry script when present, clearing that known leftover finding automatically. It preserves current runtime and persistent data, and does not ignore or delete unrelated unexpected files. A healthy clean extraction alone is not proof of an upgrade path; the cleanup has a regression covering an older installed file and repeated updates.
 
+When updating, the installer keeps the verified core and icon archives needed by the currently registered manifest until the replacement is ready. A rollback attempts to restore a verified package and its scheduled-backup registration. Use the [installation guide](Installation-and-Upgrades) for version and channel checks or to reinstall a specific stable build.
+
 ## GitHub attestations and SBOM
 
 Stable releases publish provenance attestations for the archive/checksum and a CycloneDX SBOM attestation. Administrators can verify a downloaded stable archive online:

@@ -48,6 +48,12 @@ Preview selections do not change membership. If a member is unavailable, check i
 
 The nested-folder panel appears only when the edited folder has child folders. Drag those rows or use their reorder controls to change child order; icons, names, and counts align with the controls. A folder without children hides the complete nested-folder panel while retaining its normal container or VM member list. Temporarily unavailable saved members remain selected until you deliberately remove them.
 
+The **Assignment reason** column next to each member name shows whether the item was assigned manually or matched by a label, regex, or rule. If several folders match, the reason can identify the winning folder and other matches. Expand **Assigned to other folders** below the member table when it is available to inspect assignments for items outside the table. A **Preview** prefix marks reasons calculated from unsaved edits. Use it to review how membership will change before **Submit**.
+
+> **Screenshot placeholder — Members assignment reasons**
+>
+> Capture the Members tab with a fictional manual assignment, a rule match, and an unsaved edit labeled Preview.
+
 ## Preview
 
 | Control group | Choices and effect |

@@ -48,6 +48,10 @@ Top-level cards can expose nested trays and configured child previews. If direct
 
 If an individual folder fails to render, other folders and native controls remain accessible. A warning links to the affected folder's settings. Healthy child folders may appear at the top level while a parent cannot render. Saved hierarchy and expansion preferences are preserved; a successful reload clears the warning.
 
+Enable **Group unassigned items** under **Filters and view settings → Layout** for Docker, VMs, or both in FolderView Plus Settings. Each enabled Dashboard tile groups its own unassigned items in a collapsible **Unassigned items** card. A tile can recover its grouping after a transient inventory failure, independently of the other tile.
+
+For Docker, choose **Advanced** for the Dashboard preview context, open a member preview, then expand **Runtime details** to inspect Compose labels, restart policy, network mode, and environment variable names. The panel loads only when opened and respects Docker Privacy. See [Docker runtime details](Docker#runtime-details-in-an-advanced-preview).
+
 ## Privacy
 
 Dashboard cards honor the saved Docker/VM privacy masks. Re-check the page after changing Privacy because already-open advanced previews may need to close and reopen before every derived label is rebuilt.

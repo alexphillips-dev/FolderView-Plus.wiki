@@ -129,7 +129,7 @@ Color presets **Inherited**, **Orange**, **Blue**, **Green**, and **Muted** prev
 
 ## Managed imported themes
 
-**Advanced -> Themes** can scan a supported public GitHub source, preview discovered theme files, import a selected theme, and manage imported themes. Imported themes remain inactive until explicitly activated. Customize their token/CSS layer in **Appearance**.
+**Advanced → Themes** can scan a supported public GitHub source. When the scan offers multiple theme directories, pick the one you want and review its stylesheets before importing. Imported themes remain inactive until explicitly activated. Customize their token and CSS layer in **Appearance**.
 
 Available lifecycle actions include:
 

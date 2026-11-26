@@ -65,6 +65,8 @@ Undo is not unlimited history. If retention pruning or manual deletion removed t
 
 Routine folder moves, reorders, preference changes, and pins do not create a separate snapshot. Tree move/reorder **Undo/Redo** uses the current browser session's history. **Undo latest change** beside Recovery's restore controls uses an eligible safety snapshot and is a separate recovery mechanism. Review server-recorded changes in [Logs](Activity-Diagnostics-and-Support#logs).
 
+Recent-change undo can step back through eligible recovery points. If a restore, bulk edit, or environment import reports that the reviewed configuration changed, refresh, review a new preview, and confirm again. Recovery skips damaged snapshots when choosing the latest usable backup. If a restored configuration still requires native Docker startup synchronization, review the startup plan before syncing.
+
 ## Compare before restoring
 
 Choose **Compare Snapshots** to open a dialog for the current Docker/VM source. Select **From snapshot**, then **Compare with** another snapshot or **Current live folders**. Enable **Include preference changes** when preferences matter, then compare.

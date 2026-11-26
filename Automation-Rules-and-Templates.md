@@ -93,6 +93,8 @@ Existing folder-level regex continues to run, import, export, and back up. New a
 
 Conversion and template previews use the same supported evaluator as saved rules. A legacy expression outside that shared subset is rejected before conversion changes configuration; retain the original rule and correct it rather than expecting every valid legacy expression to be convertible.
 
+If an item appears in a different folder than expected, open that folder’s [Members tab](Folder-Editor#members) and read **Assignment reason**. Converted legacy regexes preserve their original matching until edited. Correct predicates flagged as invalid or unsupported before applying an assignment plan.
+
 ## Saved folder templates
 
 `Advanced -> Operations` can save reusable settings for Docker or VM folders of the matching type. They are useful for consistent preview, status, icon, and action behavior.
