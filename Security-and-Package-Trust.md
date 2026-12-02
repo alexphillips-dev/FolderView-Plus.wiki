@@ -33,6 +33,8 @@ The main-to-dev planning workflow has read-only permissions and checks out trust
 
 ## Continuous security monitoring
 
+Stable **2026.12.02.02** refreshes the CodeQL Action pin and the development dependencies `fast-check` and `cross-spawn`, with an updated CycloneDX inventory.
+
 Stable 2026.10.02.01 includes patched development-tool dependencies and refreshed immutable CodeQL/build-action pins with a matching software inventory. These development dependencies are not added to the installed Unraid runtime. A dependency audit is evidence about the versions checked, not a guarantee that future advisories will never appear.
 
 Stable **2026.11.13.05** refreshes coverage-tool dependencies, including pinned `glob` and `minimatch` overrides, and immutable security/release-action revisions with the matching inventory. These changes keep development tooling separate from shipped Unraid runtime libraries.

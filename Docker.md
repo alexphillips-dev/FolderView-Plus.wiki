@@ -191,6 +191,12 @@ With **Hide Empty Folders** enabled, a parent remains visible when a child or de
 >
 > Capture live filter counts plus View and Tools menus using fictional containers and Privacy.
 
+### Folder autostart and Edit actions
+
+A folder's autostart change applies to the eligible containers in that folder. A preview-menu autostart action applies to the selected container. After saving, check Unraid's native switches and wait times. Use [Docker start order](Docker-Start-Order) to preview synchronization or review unused entries.
+
+Click a folder icon to open its menu. In a Docker container preview, **Edit** is available when the container has a matching Unraid Docker Manager template. If a folder icon menu or container Edit action is missing, reproduce it before exporting a [sanitized support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles).
+
 ### Save current order to Unraid
 
 In **FolderView**, open **Tools → Save current order to Unraid**. Review the flattened container list, including members of nested folders, then confirm. Unraid also sorts its native autostart list by this order. FolderView Plus reapplies its startup plan when a managed mode is active. Review the [startup plan](Docker-Start-Order#preview-synchronize-and-verify) afterward.

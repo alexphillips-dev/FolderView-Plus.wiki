@@ -54,7 +54,11 @@ The **Assignment reason** column next to each member name shows whether the item
 >
 > Capture the Members tab with a fictional manual assignment, a rule match, and an unsaved edit labeled Preview.
 
+In **Members**, changes to child-folder order are reflected before Submit. You can correct an invalid member-search filter independently of saving the folder.
+
 ## Preview
+
+VM previews use live VM state.
 
 | Control group | Choices and effect |
 | --- | --- |
@@ -87,7 +91,7 @@ For an advanced Docker popup without clicking, select **Preview Context -> Advan
 
 ## Chevron
 
-Choose Minimal, Boxed, Ghost, Pill, or Filled. Set normal and hover colors or reset them to the current defaults. Verify the result in light, dark, high-contrast, keyboard-focus, and touch layouts.
+Choose Minimal, Boxed, Ghost, Pill, or Filled. Set the primary and hover colors or reset them to the defaults. With the default hover color, Docker and VM hover and keyboard focus follow the primary color. Verify the result in light, dark, high-contrast, keyboard-focus, and touch layouts.
 
 ## Status
 

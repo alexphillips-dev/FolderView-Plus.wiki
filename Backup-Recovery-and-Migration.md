@@ -53,6 +53,8 @@ History uses readable **Latest** and **Empty** badges. Selecting a snapshot keep
 
 Existing saved schedules retain their enabled state and interval. Change or disable scheduling deliberately in Recovery. Switching Docker/VM loads that source's values. Scheduling runs independently of opening Settings or reading folders.
 
+Scheduled backups stop when plugin removal begins. Export a copy of any recovery data you want to keep before uninstalling.
+
 ## Safety snapshots, checkpoints, and undo
 
 Supported imports, restores, bulk assignments, template applications, repairs, deletes, and other destructive operations create the appropriate safety point before commit. The exact recovery mechanism depends on the operation:

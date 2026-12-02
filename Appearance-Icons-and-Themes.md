@@ -113,9 +113,11 @@ For a scoped page, global variables/CSS are applied first and the page-specific 
 
 You can create, activate, preview, save scoped layers, and delete profiles. Preview validates the selected profile and scope without persisting it; Save writes the normalized variables and custom CSS atomically. Keep an alternate known-good profile before a large redesign. The final remaining profile cannot be deleted.
 
-Delayed profile reads preserve newer unsaved Appearance choices. If a save fails, keep or correct the visible draft rather than assuming it was persisted.
+Delayed profile reads preserve newer unsaved Appearance choices. If validation or saving fails, correct the visible draft and retry from Appearance. A failed removal of an inactive stylesheet rolls back the theme change. Settings stays available if its stylesheet cannot be repaired. Review the filesystem finding in System Health.
 
 The normalized profile store accepts up to 32 profiles. Profile identifiers and names are bounded, duplicate identifiers are removed during normalization, and one valid active profile is always selected.
+
+Configured CPU and memory graph colors apply to Docker and Dashboard advanced previews, including existing themes that use legacy graph colors.
 
 Color presets **Inherited**, **Orange**, **Blue**, **Green**, and **Muted** preview accent and graph colors in the selected scope. They retain status colors and other customizations. Inherited removes the preset's color overrides so the parent scope or surrounding theme supplies them. **Undo preset preview** restores the previous layer. **Save customization layer** updates the selected profile; enter a profile name and choose **Save as new profile** to activate a copy while retaining the original. Merely previewing a preset does not save it.
 

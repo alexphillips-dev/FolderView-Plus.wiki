@@ -325,7 +325,7 @@ Remember that Restore Latest skips zero-folder snapshots. Direct restore can sti
 
 ## Start order does not match
 
-Refresh the preview and confirm unmanaged, Follow Docker page, or Custom batch mode. Review the remaining-container policy, per-container waits, batch delays, native autostart switches, disabled disclosure, stale entries, and missing/duplicate identities. Sync only in a managed mode after the displayed plan is complete. Changes apply at the next Docker service start; verify during a controlled maintenance window.
+Refresh the preview and confirm unmanaged, Follow Docker page, or Custom batch mode. Review the remaining-container policy, per-container waits, batch delays, native autostart switches, and missing or duplicate identities. Synchronization preserves entries missing from the current inventory. Use **Review unused autostart entries** to confirm a separate removal, or restore a known-good copy if the file is unexpectedly missing, empty, or damaged. See [Docker start order](Docker-Start-Order#safety-and-recovery).
 
 ## Capture a visual problem correctly
 

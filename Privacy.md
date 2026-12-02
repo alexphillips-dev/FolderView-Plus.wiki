@@ -57,11 +57,13 @@ Always inspect a recording or screenshot before publication.
 
 Editor support history records bounded counts, outcomes, help/disabled-state flags, and layout geometry. It excludes private names, filenames, URLs, search text, form values, and tooltip contents. Up to eight snapshots per Docker/VM type remain for 30 minutes; storage availability can affect retention. Migration history similarly uses allowlisted phases/counts/booleans and distinguishes verification from restoration. Raw migration reports and backups remain private configuration evidence.
 
-Submit diagnostics retain numeric phase durations, success, and unchanged state across navigation without submitted folder values. Copied startup/editor reports redact identifying details and raw debug/runtime URL fields. Sanitized export fallbacks omit UI telemetry when its normal sanitizer is unavailable; they do not substitute raw stored telemetry. Full/raw bundle selection remains a private-support choice.
+Submit diagnostics retain numeric phase durations, success, and unchanged state across navigation without submitted folder values. Copied startup/editor reports redact identifying details and raw debug/runtime URL fields. Sanitized export fallbacks omit UI telemetry when its normal sanitizer is unavailable; they do not substitute raw stored telemetry.
 
 ## Sanitized support bundles
 
 Sanitized exports are designed for public issue reports. They redact or summarize names, paths, URLs, IP addresses, identifiers, user-agent values, and other sensitive fields while retaining versions, health states, counts, boolean capabilities, and bounded diagnostics needed for support.
+
+The v3 export verifies the sanitized server capture and assembled browser payload. Bundle-local correlation IDs link recorded events from the same request. Template lookups, folder icon menus, and native Docker autostart contribute fixed states, outcomes, and counts. These records omit names, IDs, template paths, menu selectors, and raw errors.
 
 Docker API diagnostics follow the same boundary. A sanitized bundle may include boolean capabilities, provider mode, aggregate success/failure category, retry cooldown, and changed/structural counts. It does not include GraphQL response data, container names or IDs, query text, tokens, cookies, CSRF values, URLs, or raw server errors.
 
@@ -69,7 +71,7 @@ Docker preview-context diagnostics retain only bounded row-mode/position counter
 
 Aurora/column-movement diagnostics similarly project only approved theme-state flags, ownership results, bounded geometry values, and fixed trigger labels. They exclude raw theme asset URLs, CSS, page content, workload names, and arbitrary event text. Retained movement evidence can survive navigation from Docker to Settings when browser storage is available.
 
-Recent Settings, Bulk assignment, and snapshot-comparison UI histories contain only allowlisted counts, fixed state labels, and measurements. Each feature and Docker/VM type keeps at most three recent records for 30 minutes; expired records are excluded and records from another plugin version are marked. Dashboard geometry adds row/header/preview measurements and valid before/after movement comparisons. These new UI records exclude names, identifiers, snapshot filenames, search text, paths, URLs, and raw user-agent strings in both sanitized and full exports.
+Recent Settings, Bulk assignment, and snapshot-comparison UI histories contain only allowlisted counts, fixed state labels, and measurements. Each feature and Docker/VM type keeps at most three recent records for 30 minutes; expired records are excluded and records from another plugin version are marked. Dashboard geometry adds row/header/preview measurements and valid before/after movement comparisons. These new UI records exclude names, identifiers, snapshot filenames, search text, paths, URLs, and raw user-agent strings.
 
 Browser metadata includes a normalized browser family and reported numeric version, rather than the raw user-agent string. A beta/build label may be more detailed than the exported numeric version. Restricted storage can prevent evidence from surviving navigation; it does not block normal operations. Dashboard capture reports a save warning when storage is unavailable, and dismissing a successful capture notice does not delete its evidence.
 
@@ -77,15 +79,13 @@ Review the preview before export. Sanitization is allowlist-based, but no automa
 
 Stable **2026.10.30.05** preserves version numbers in sanitized diagnostic messages and avoids false private-IP findings from date-based versions. Actual complete private IPv4 addresses remain detected and masked. Sanitized missing-icon references and unrecognized diagnostic-history fields are also redacted, retaining useful counts and within-bundle correlations. Export a fresh bundle after updating; previously downloaded files are unchanged.
 
-## Full support exports
-
-Full/raw diagnostic exports can contain operational identifiers and should be shared only through an explicitly private support or security channel after review. A configuration/environment export is not a support bundle and should never be posted publicly.
+Keep configuration and environment exports private. They can contain host-specific settings.
 
 ## Safe support workflow
 
 1. Enable runtime Privacy before reproducing a visual issue.
 2. Run Diagnostics.
-3. Select sanitized support output.
+3. Open the support bundle preview.
 4. Review the included sections and preview.
 5. Open the downloaded file locally and inspect it once more.
 6. Attach it only to the intended report.

@@ -21,8 +21,7 @@ Open `Advanced -> Diagnostics` to:
 - Run a combined health check.
 - Retest the runtime performance profile.
 - Inspect Docker, VM, storage, custom icon, update, localization, theme, and runtime-integrity results.
-- Copy a compact issue report.
-- Preview and export a support bundle.
+- Preview and export a sanitized support bundle.
 - Open the GitHub issue forms with **Report issue on GitHub** beside **Export support bundle**.
 
 The GitHub shortcut uses a subtle theme-aware burgundy accent matching the Export button's treatment. It opens a separate tab and leaves Diagnostics available. Review the sanitized preview and export a bundle before attaching it to a report; the shortcut does not submit an issue or upload diagnostics automatically. Include the reproduction steps, installed version/channel, browser, and a privacy-reviewed screenshot for visual defects. Clear identifying Quick finder query text before capturing a screenshot.
@@ -70,15 +69,25 @@ The Storage and paths card also includes installed runtime integrity. A leftover
 
 > **Screenshot placeholder — Diagnostics health summary**
 >
-> Capture a healthy test installation showing core and advisory sections plus the support-bundle preview. Redact server identity and do not show full/raw bundle content.
+> Capture a healthy test installation showing core and advisory sections plus the support-bundle preview. Redact server identity.
+
+## Sanitized support bundles
+
+**Export support bundle** downloads v3. Start with `incidentSummary` for the installed build, health counts, and latest server operation. `incidentTimeline` shows up to 60 recent events. Shared correlation IDs link recorded requests, server results, and browser confirmations. `captureStatus` records when evidence was collected and whether it was missing, stale, or truncated. A browser privacy check can omit unchecked browser data while preserving the verified server capture.
+
+Docker autostart reports `ready`, `empty`, `missing`, or `unreadable`, plus an entry count when available. Up to 20 recent FolderView Plus toggle, cleanup, and order-sync outcomes record aggregate counts, including verified, skipped, and failed operations. A verified write inside a larger operation can still be rolled back. Native changes made directly in Unraid may appear in the current state without a matching FolderView Plus event.
+
+Docker template lookup evidence reports aggregate results and whether a container Edit action was available. Folder icon menu evidence records whether the most recent Docker or VM click created a visible menu. Reproduce in the same browser and Unraid address before opening Diagnostics.
+
+The [bundle comparison instructions](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/TROUBLESHOOTING.md#support-bundles) cover sanitized v2 and v3 files, including comparisons where only the autostart state changed.
 
 ## Runtime and editor diagnostics
 
-The sanitized UI privacy self-check reports aggregate categories and counts without the offending values. In **2026.10.30.05**, complete valid private IPv4 tokens are checked instead of version-number fragments, and diagnostic messages retain their version evidence. Nested missing-icon references and unexpected history fields also retain redaction. Export a new bundle after updating and hard-refreshing; full/raw exports remain private support material.
+The sanitized UI privacy self-check reports aggregate categories and counts without the offending values. In **2026.10.30.05**, complete valid private IPv4 tokens are checked instead of version-number fragments, and diagnostic messages retain their version evidence. Nested missing-icon references and unexpected history fields also retain redaction. Export a new bundle after updating and hard-refreshing.
 
 When Docker, VMs, Dashboard, Settings, or the folder editor displays an error banner, copy its diagnostic text before refreshing. The local banner often contains the exact failed step, module, or host surface that the later page reload would erase.
 
-Copied startup/editor reports redact identifying details rather than forwarding raw debug strings, runtime URLs, or private paths. Sanitized bundle fallbacks omit unavailable UI telemetry instead of copying unchecked raw browser state. Full/raw exports still require private handling and review.
+Copied startup/editor reports redact identifying details rather than forwarding raw debug strings, runtime URLs, or private paths. Sanitized bundle fallbacks omit unavailable UI telemetry instead of copying unchecked raw browser state.
 
 Docker/VM Tools and Dashboard View options can also capture page/layout diagnostics. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface retains only a small set of fresh captures and expires old data; it cannot reconstruct a previous viewport after you leave the page.
 
@@ -145,7 +154,6 @@ Use the [GitHub issue chooser](https://github.com/alexphillips-dev/FolderView-Pl
 ## Do not post publicly
 
 - Authentication cookies, tokens, CSRF values, or GitHub credentials.
-- Full/raw diagnostic bundles without review.
 - Environment/configuration exports.
 - Container/VM names when they reveal personal or business information.
 - Private paths, IP addresses, URLs, MAC addresses, or screenshots of unrelated Unraid panels.

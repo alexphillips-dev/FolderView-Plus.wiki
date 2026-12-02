@@ -83,7 +83,7 @@ Applying assignments is deliberate authoring: it can move a manual member, inclu
 
 ### Matching and membership
 
-Automatic rules use Unicode code-point matching consistently in the browser and PHP evaluator. Supported regex syntax is their shared subset, not all ECMAScript or PCRE syntax. Invalid or unsupported patterns must be corrected before applying a preview or saving an edited rule. Existing folder-level regex keeps its compatibility behavior.
+Automatic rules use Unicode code-point matching consistently in the browser and PHP evaluator. Supported regex syntax is their shared subset, not all ECMAScript or PCRE syntax. Invalid or unsupported patterns must be corrected before applying a preview or saving an edited rule. Existing folder-level regex keeps its legacy escape behavior across the browser, Diagnostics, Docker Startup, and folder actions. You can retry rule validation after a temporary failure without changing the pattern.
 
 An enabled Include targeting a deleted folder is skipped so the next valid rule can match; an Exclude remains a global automatic-rule decision even if its old target is missing. For native Plus folders, Exclude suppresses the rule contribution, not existing manual, legacy-regex, or label membership. Relevant label/image/Compose changes refresh automatic membership, including removed labels. See [membership concepts](Folder-Management#membership-and-display-ownership).
 
@@ -104,6 +104,8 @@ If an item appears in a different folder than expected, open that folder’s [Me
 - Member-bound actions are disabled when required members are unavailable.
 - Filter, export, and bulk-delete templates deliberately.
 - A saved template is not a snapshot, environment export, or Setup Assistant preset.
+
+Applying a template saves folder settings and folder order together. If the result reports pending or failed Docker startup synchronization, review the current [startup preview](Docker-Start-Order#preview-synchronize-and-verify) before retrying.
 
 ## Starter folders and Setup Assistant presets
 

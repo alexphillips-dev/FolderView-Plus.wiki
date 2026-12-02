@@ -52,9 +52,11 @@ Enable **Group unassigned items** under **Filters and view settings → Layout**
 
 For Docker, choose **Advanced** for the Dashboard preview context, open a member preview, then expand **Runtime details** to inspect Compose labels, restart policy, network mode, and environment variable names. The panel loads only when opened and respects Docker Privacy. See [Docker runtime details](Docker#runtime-details-in-an-advanced-preview).
 
+Configured CPU and memory graph colors apply to Advanced Preview. Open previews update status and WebUI actions when Unraid refreshes. Switching the widget to **Legacy** restores Unraid's native widget controls.
+
 ## Privacy
 
-Dashboard cards honor the saved Docker/VM privacy masks. Re-check the page after changing Privacy because already-open advanced previews may need to close and reopen before every derived label is rebuilt.
+Dashboard cards honor the saved Docker/VM privacy masks. After changing Privacy, verify the visible labels and actions in the affected widget. Native refreshes preserve the saved masks on open advanced previews.
 
 ## Performance
 

@@ -118,9 +118,17 @@ The forced installation uses the plugin installation path and does not run its u
 
 Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.unraid.net/unraid-os/release-notes/7.2.0/). The [plugin-manager source](https://github.com/unraid/webgui/blob/master/emhttp/plugins/dynamix.plugin.manager/scripts/plugin) documents forced installation and installed-manifest attribute queries.
 
+## Upgrading from 2026.11.26.06
+
+Update to **2026.12.02.02** through **Plugins → Check for Updates** and hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. The normal update preserves saved configuration. Verify saved folders and backups before making changes.
+
+- Open **Advanced → Docker start order** and choose **Preview order** before synchronizing. Compare native switches and waits with your intended startup plan. If the file is unexpectedly missing or empty, follow the [Docker startup recovery guidance](Docker-Start-Order#safety-and-recovery).
+- Check folder icon menus on Docker and VMs. For Docker containers managed by Unraid with a matching template, verify that **Edit** opens the native editor.
+- Reproduce any remaining issue and download a fresh [sanitized v3 support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles) from **Advanced → Diagnostics**.
+
 ## Upgrading from 2026.11.13.05
 
-Update to **2026.11.26.06** through **Plugins → Check for Updates**, then hard-refresh Settings, Docker, VMs, and Dashboard. Verify your saved folders and backups before reorganizing. Docker uses **Folders first** by default. Select [Saved Docker order](Docker#docker-row-placement) if you want existing mixed folder and standalone positions to persist on refresh.
+Docker uses **Folders first** by default. Select [Saved Docker order](Docker#docker-row-placement) if you want existing mixed folder and standalone positions to persist on refresh.
 
 When installing a local manifest, keep the exact filename `folderview.plus.plg` so Unraid registers the correct plugin. During an upgrade, FolderView Plus retains the verified core and icon packages needed to recover the installed version. It preserves a newer staged download for a later boot when possible. If an update reports a failure, wait for any installation to finish, verify the registered version, and keep the **Stage** and **Exit code** from Plugin Manager. See [upgrade failure troubleshooting](Troubleshooting#an-update-fails-during-rollback-preparation).
 

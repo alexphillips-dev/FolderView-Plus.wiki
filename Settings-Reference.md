@@ -2,7 +2,7 @@
 
 Open `Settings -> FolderView Plus`. Settings search matches visible labels and common aliases; change search scope to include all Advanced workspaces when needed.
 
-Search supports non-Latin text. Search and filtering remain presentation controls and do not change saved folder membership.
+Search supports non-Latin text. Select a match to open its section, including collapsed sections, or press Enter to focus an available matching control. Search and filtering leave saved folder membership unchanged.
 
 ## Settings modes
 
@@ -116,7 +116,7 @@ Required columns include Order, Name, and Actions. Optional Docker columns inclu
 | Docker start order | Docker autostart order from folders or custom batches. |
 | Themes | Host identity source, palette adaptation, native control sizing, separate managed-theme status/count, GitHub scan/import, activation, disabling, update checks/plans, updates, and deletion. Host themes remain configured in Unraid. |
 | Appearance | Customization layer: named profiles with Global/Docker/VM/Dashboard scopes, color presets, token editing, preview, and custom CSS. |
-| Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, issue report, and support bundle preview/export. |
+| Diagnostics | Health, recommended repairs, performance retest, runtime captures, integrity, update check, link to GitHub issue forms, and sanitized v3 support bundle preview/export. |
 | Logs | Up to 100 browser-local actions and selected server-recorded events for 30 days, with clear and refresh controls. |
 
 Themes appears directly above Appearance in desktop navigation and the mobile section picker. Aurora can appear as the active host theme with zero imported managed themes. Switching between the tabs retains the customization draft, and operation feedback remains visible in the relevant tab.

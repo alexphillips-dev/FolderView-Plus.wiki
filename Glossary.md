@@ -29,7 +29,7 @@
 | Safety snapshot | Backup created before a supported destructive mutation. |
 | Logs | Advanced browser-local action and selected recovery-event feed: up to 100 entries for 30 days. Replaces the former Settings Activity Center. |
 | Sanitized bundle | Public-support-oriented diagnostic export with sensitive values removed/summarized. |
-| Full bundle | More detailed diagnostic export requiring private handling and careful review. |
+| Incident timeline | Recent diagnostic events in a sanitized v3 support bundle, linked when they share a recorded request. |
 | Runtime integrity | Detection of missing, modified, unexpected, unreadable, or wrong-mode installed files. |
 | Safe mode | Compatibility behavior that preserves an unknown native host surface without injecting legacy grouping. |
 | Legacy conflict pause | Runtime pause caused by an active Folder View 2/3 installation; Settings remains available until the old plugin is removed. |

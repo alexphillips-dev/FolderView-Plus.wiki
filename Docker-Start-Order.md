@@ -76,15 +76,20 @@ Changing autostart is a real host configuration change, not a display-only filte
 8. Reopen and preview again to confirm the saved host sequence.
 9. Verify actual startup during a controlled maintenance-window reboot or Docker-service restart.
 
-Stale entries reference containers no longer present in current inventory. Preview identifies them, and a managed synchronization removes them from the saved order.
+Managed synchronization preserves native entries whose containers are absent from the current inventory, along with their saved waits. In a managed mode, use **Review unused autostart entries** when it appears in the preview. Confirm **Remove entries** only for containers you no longer want to autostart. Removing an entry also removes its wait. If the file or reviewed entries change before confirmation, reopen the preview and review the current list.
 
-Inventory refreshes, runtime snapshots, and diagnostics are observational: they preserve native autostart entries and waits. Only an explicit managed synchronization can clean stale entries, after verifying a fresh complete inventory. Unavailable services, incomplete inventory, or an independently changed native autostart record stop the write; refresh and review before retrying. Unmanaged mode retains Unraid ownership.
+> **Screenshot placeholder — unused autostart entry review**
+>
+> Capture the warning, review list and confirmation with fictional entries.
+
+Inventory refreshes, runtime snapshots, and diagnostics preserve native entries and waits. Cleanup requires a fresh, available Docker inventory. **Leave Unraid order unmanaged** leaves the native file under Unraid ownership.
 
 Use the Docker page’s [Save current order to Unraid](Docker#save-current-order-to-unraid) only after reviewing the displayed order. Unraid can reorder its native autostart list when this action saves. A managed mode reapplies its startup plan. **Docker row placement** changes the display independently. In **Unmanaged** mode, the Startup preview shows native waits and stays read-only. Saved managed waits are available again when you return to a managed mode.
 
 ## Safety and recovery
 
 - Record or export the previous order before a large change.
+- If the preview reports a missing or empty autostart file and you expect enabled containers, restore a known-good copy to recover the saved switches, order, and waits. If the file is unreadable, check Docker storage and restore a known-good copy if the file is damaged. Reopen **Preview order** and compare it with the native Docker page before synchronizing.
 - Keep critical dependencies in small, understandable phases.
 - Do not use long delays to conceal an unresolved dependency problem.
 - If FolderView order and host order disagree, confirm the selected mode and rebuild the preview.

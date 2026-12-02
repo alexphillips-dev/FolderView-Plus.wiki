@@ -66,6 +66,8 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network 
 >
 > Capture nested VM folders with one expanded and one collapsed branch. Use test VM names and mask disk paths/MAC addresses.
 
+Click a folder icon to open its menu. If the menu fails to appear, reproduce before exporting a [sanitized support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles).
+
 ## Common VM checks
 
 - If the page is empty, confirm the native VM page contains rows before diagnosing FolderView Plus.

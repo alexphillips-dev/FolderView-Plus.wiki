@@ -4,7 +4,7 @@
 
 FolderView Plus is a folder-first organization and management plugin for Unraid. It groups Docker containers, virtual machines, and Dashboard items into readable nested folders while adding guided setup, automation, runtime actions, backups, privacy controls, diagnostics, and recovery tools.
 
-> **Documentation scope:** this Wiki documents **2026.11.26.06**. You can choose how Docker rows are placed, group unassigned items, inspect assignment reasons in the folder editor, and explicitly save the displayed Docker order to Unraid. Start with [upgrading from the previous stable release](Installation-and-Upgrades#upgrading-from-2026111305), [Docker row placement](Docker#docker-row-placement), or [folder members](Folder-Editor#members).
+> **Documentation scope:** this Wiki documents **2026.12.02.02**. Docker startup synchronization preserves entries that are missing from the current inventory. Diagnostics exports a sanitized v3 support bundle. See [upgrading from the previous stable release](Installation-and-Upgrades#upgrading-from-2026112606), [Docker start order](Docker-Start-Order), and [support bundles](Activity-Diagnostics-and-Support#sanitized-support-bundles).
 
 This wiki is written for users first. Start with the path that matches what you are trying to do:
 
