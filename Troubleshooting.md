@@ -15,6 +15,12 @@ Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy
 
 Stable 2026.10.02.01 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
 
+## Saved configuration is unavailable
+
+In Settings, read the message for the affected Docker or VM type and open **Advanced → Diagnostics**. If a last-good copy is usable, FolderView Plus can recover from it. Otherwise, saved files are preserved and ordinary editing for that type is blocked. Copy the plugin configuration directory off-server and review the [available snapshots in Recovery](Backup-Recovery-and-Migration#recover-unavailable-configuration). Avoid recreating folders or resetting preferences while investigating.
+
+If a save, restore, or migration was interrupted, reload once so an ordinary configuration request can attempt recovery. Inspect the saved state before retrying. Export a sanitized support bundle if recovery stays blocked. If the warning names **Theme Workspace**, preserve the current configuration and generated styles, then collect the Diagnostics report.
+
 ## An update fails during rollback preparation
 
 Wait for Plugin Manager to finish any active installation or removal. Verify the installed version and channel, then retry from the intended stable or development feed. The updated installer checks the package actually deployed on the host, including when Unraid has old package records from earlier upgrades.
@@ -27,7 +33,7 @@ Record the exact warning and whether it comes from Apps, Plugins, Fix Common Pro
 
 ## Storage and paths reports an installed runtime finding
 
-This card combines path/permission health with installed runtime integrity. Read Technical details and the support bundle's `system.runtimeIntegrity` counts to distinguish missing, modified, unexpected, and mode-changed files. Healthy readable/writable configuration paths can coexist with an extra installed script.
+This card combines path and permission health with installed runtime integrity, including the language files the plugin executes. Read Technical details and the support bundle's `system.runtimeIntegrity` counts to distinguish missing, modified, unexpected, and mode-changed files. Healthy readable/writable configuration paths can coexist with an extra installed script.
 
 For the known `scripts/docker.runtime.layout-geometry.js` leftover from the diagnostics update, install stable **2026.10.27.05** or newer, refresh Settings, and rerun Diagnostics. The installer removes that exact retired script automatically when present; no terminal deletion or configuration reset is needed. Repeated updates are safe when it is already absent. Current diagnostics, saved folders, backups, icons, and overrides remain intact.
 
@@ -142,7 +148,7 @@ Copy the support code and follow the message for missing page security informati
 
 ## Import fails validation
 
-Confirm the file is a FolderView Plus/eligible legacy export and matches Docker versus VM. Re-open the preview, use Merge safely for normal migration, and resolve reported hierarchy or identity conflicts. Never remove schema/type fields simply to bypass validation.
+Confirm the file is a FolderView Plus or eligible legacy export and matches Docker versus VM. A malformed folder map or invalid record blocks the entire plan. Re-export from the source when possible, then reopen the preview and resolve reported hierarchy or identity conflicts. Keep schema and type fields intact. If you deliberately exported an empty configuration, review any removals shown by **Replace exactly**.
 
 ## Icons are missing
 
@@ -354,6 +360,6 @@ If the issue remains, use [Activity, Diagnostics, and Support](Activity-Diagnost
 
 ## Current editor and migration checks
 
-After updating to 2026.10.15.07, hard-refresh all affected pages. Missing migration controls require Advanced Recovery -> Additional tools. A full FolderView3 backup uses the dedicated replacement preview, while per-type files use normal import; see [FolderView3 Migration](FolderView3-Migration). Reopen a preview after changing source or destination. On apply failure, inspect Logs for validation/write/verification/restoration outcomes before retrying. Preserve private recovery data and use the pre-migration checkpoint after interruption.
+Hard-refresh all affected pages after updating. Find migration controls under **Advanced → Recovery → Additional tools**. A full FolderView3 backup uses the dedicated replacement preview. Per-type files use normal import. Reopen the preview after changing source or destination. After an interrupted Apply, inspect Logs and the recovered configuration before retrying or restoring the pre-migration checkpoint. See [FolderView3 Migration](FolderView3-Migration#preview-digest-and-apply).
 
 For icon selection, a thumbnail stages a preview, Use icon updates the editor, and folder Save persists it. Picker Cancel can restore the previous applied icon; it does not delete uploaded files. Reproduce editor problems before returning to Settings Diagnostics for a sanitized bundle. Information icons work by hover, focus, or touch even beside disabled controls.

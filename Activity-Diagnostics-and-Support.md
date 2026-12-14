@@ -30,7 +30,11 @@ Routine server scheduler check timestamps and history stay in memory and reset a
 
 **Backup readiness** summarizes Docker/VM snapshot metadata and age. It recognizes a recent successful unchanged check without hiding a stopped scheduler. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 
+If neither the saved Docker or VM configuration nor its last-good copy is readable, System Health reports that configuration as unavailable. Recovery still lists readable backups. The sanitized bundle carries the unavailable status and omits folder and preference summaries for that type. Review the available snapshots in [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
+
 An unavailable Docker or VM inventory differs from a confirmed missing member. Verify that the native service and its page can load before running an orphan repair. For an install failure, also include Plugin Manager’s exact stage and exit code.
+
+The **Storage and paths** card includes installed runtime integrity and security audit verification. A critical failure contributes to both the System Health and sanitized bundle issue counts. Review the finding details before taking action. See [runtime findings](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
 ### Recommended repairs
 
@@ -49,6 +53,8 @@ Diagnostics may attach a narrowly scoped repair to a finding:
 
 Run a repair only when Diagnostics recommends it and its reason matches the problem. Every repair requires confirmation. Missing-icon and orphaned-member repairs create a configuration backup before changing references; do not assume every diagnostic action creates one. Re-run the health check after repair and review the Logs event.
 
+For an invalid folder rule or icon value, check **Technical details** and review the affected folder's saved settings.
+
 Saved-member repair verifies a fresh, complete Docker or VM inventory before removing references. Unavailable services and incomplete responses leave membership unchanged; recognized renamed members remain protected while normal reconciliation completes. If repair is refused, check the service, refresh inventory, and review the result before retrying.
 
 > **Screenshot placeholder — recommended diagnostic repair**
@@ -65,17 +71,17 @@ After updating and hard-refreshing Docker, leave the affected page visible for 6
 
 Then open Settings Diagnostics in the same browser and access origin, confirm the retained capture time, and export a sanitized support bundle. The bundle can report Aurora color/enhancement/navigation flags and renderer ownership alongside movement evidence. It omits raw theme asset URLs, page content, workload names, and arbitrary event text. A capture describes the observed session, not every possible theme configuration. See [idle movement](Troubleshooting#docker-columns-shift-left-and-right-while-idle).
 
-The Storage and paths card also includes installed runtime integrity. A leftover retired geometry script is removed automatically by the update installer in **2026.10.27.05**; other findings still require review. See [runtime findings](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
-
 > **Screenshot placeholder — Diagnostics health summary**
 >
 > Capture a healthy test installation showing core and advisory sections plus the support-bundle preview. Redact server identity.
 
 ## Sanitized support bundles
 
-**Export support bundle** downloads v3. Start with `incidentSummary` for the installed build, health counts, and latest server operation. `incidentTimeline` shows up to 60 recent events. Shared correlation IDs link recorded requests, server results, and browser confirmations. `captureStatus` records when evidence was collected and whether it was missing, stale, or truncated. A browser privacy check can omit unchecked browser data while preserving the verified server capture.
+**Export support bundle** downloads v3. Start with `incidentSummary` for the installed build, health counts, and latest server operation. `incidentTimeline` shows up to 60 recent events. Shared correlation IDs link recorded requests, server results, and browser confirmations. `captureStatus` records when evidence was collected and whether it was missing, stale, or truncated. If browser evidence fails its privacy check, the export can keep the verified server capture and omit browser evidence. If the final sanitized bundle still fails validation, the download stops.
 
 Docker autostart reports `ready`, `empty`, `missing`, or `unreadable`, plus an entry count when available. Up to 20 recent FolderView Plus toggle, cleanup, and order-sync outcomes record aggregate counts, including verified, skipped, and failed operations. A verified write inside a larger operation can still be rolled back. Native changes made directly in Unraid may appear in the current state without a matching FolderView Plus event.
+
+Docker manager labels appear as fixed categories in the sanitized bundle. VM summaries include **Unknown** when the host does not report a recognized lifecycle state. See [Privacy](Privacy#sanitized-support-bundles) for the export boundary.
 
 Docker template lookup evidence reports aggregate results and whether a container Edit action was available. Folder icon menu evidence records whether the most recent Docker or VM click created a visible menu. Reproduce in the same browser and Unraid address before opening Diagnostics.
 

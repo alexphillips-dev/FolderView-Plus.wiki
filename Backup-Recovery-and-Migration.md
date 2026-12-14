@@ -2,7 +2,7 @@
 
 FolderView Plus provides Docker/VM snapshots, portable environment exports, import previews, comparisons, restore, undo, and migration tools. These tools have different scopes. Use the matrix below before assuming one file protects everything.
 
-> **Screenshot placeholder — current Recovery:** capture readiness, restore/backup actions, selectable snapshot history, and backup policy in stable 2026.11.13.05. The older Recovery screenshot is retained only as a historical asset.
+> **Screenshot placeholder — current Recovery:** capture readiness, restore and backup actions, selectable snapshot history, and backup policy on the current stable release. The older Recovery screenshot is retained only as a historical asset.
 
 ## Choose the right protection
 
@@ -43,7 +43,7 @@ Schedules are stored separately for Docker and VMs.
 | Interval | 1 hour for a new setup | 1–168 hours |
 | Retention | 25 snapshots | 1–200 snapshots |
 
-The installer registers a cron poll that runs every five minutes. That poll does not create a snapshot every five minutes; it checks whether the selected type's configured interval is due. **Run scheduler now** invokes the same due-check immediately. Retention is applied per type after a new snapshot is written.
+The installer registers a cron poll that runs every five minutes. That poll does not create a snapshot every five minutes; it checks whether the selected type's configured interval is due. **Run scheduler now** invokes the same due-check immediately. Retention is applied per type after a new snapshot is written. Scheduled runs and **Run scheduler now** run only when the installation is available. If an update or removal is in progress, a backup run can be skipped or report that the installation is busy. Retry after Plugin Manager finishes.
 
 At each due-check, folders and saved preferences are compared with the latest usable backup. If they match, the check is **Skipped** and the existing snapshot remains the recovery point. Empty configurations are skipped too. Missing or invalid recovery points are not treated as a valid unchanged backup. Skipping does not prune older backups, write a duplicate snapshot, or change configuration revisions. **Create Backup Now** and transactional safety snapshots retain their explicit behavior.
 
@@ -69,6 +69,17 @@ Routine folder moves, reorders, preference changes, and pins do not create a sep
 
 Recent-change undo can step back through eligible recovery points. If a restore, bulk edit, or environment import reports that the reviewed configuration changed, refresh, review a new preview, and confirm again. Recovery skips damaged snapshots when choosing the latest usable backup. If a restored configuration still requires native Docker startup synchronization, review the startup plan before syncing.
 
+## Recover unavailable configuration
+
+When Settings reports **Saved configuration is unavailable**, open **Advanced → Diagnostics** to identify the affected Docker or VM configuration. FolderView Plus can recover from a readable last-good copy. When neither copy is usable, it keeps the existing files and blocks ordinary configuration writes for that type. Recovery can still list existing snapshots.
+
+1. Copy the persistent plugin directory off-server before attempting repairs.
+2. Open **Advanced → Recovery**, choose the affected type, and review a known-good snapshot. If saved preferences are unavailable, choose a snapshot that includes preferences.
+3. Restore the reviewed snapshot. Recovery may be unable to create a fresh safety snapshot from the unreadable state.
+4. Reload Settings and verify the restored folders, preferences, and native Docker startup settings where applicable.
+
+See [Troubleshooting](Troubleshooting#saved-configuration-is-unavailable) if recovery stays blocked or no suitable snapshot is available.
+
 ## Compare before restoring
 
 Choose **Compare Snapshots** to open a dialog for the current Docker/VM source. Select **From snapshot**, then **Compare with** another snapshot or **Current live folders**. Enable **Include preference changes** when preferences matter, then compare.
@@ -93,7 +104,7 @@ Restore selects the intended snapshot before making a fresh safety backup, waits
 | Add new only | Creates missing folders and leaves existing folders unchanged. | Preserve the destination as authoritative. |
 | Replace exactly | Makes destination match the export and may delete absent folders. | Controlled replacement with a verified complete source. |
 
-Changing mode recalculates the preview. **Preview only** performs no write. A live import validates the complete plan, creates a transaction backup, commits atomically, verifies the saved result, and attempts rollback if commit or verification fails.
+Changing mode recalculates the preview. **Preview only** performs no write. The importer rejects a missing or malformed folder map, including a file with a mix of valid and invalid folder records, before planning changes. A correctly formatted empty export remains valid. In **Replace exactly**, confirm any planned removals before applying it. Apply validates the plan, creates a transaction backup, and verifies the saved result.
 
 > **Screenshot placeholder — import preview**
 >
@@ -119,7 +130,7 @@ If you depend on uploaded icons or saved folder templates, copy these with the f
 
 FolderView Plus accepts eligible data from `folder.view`, `folder.view2`, and `folder.view3`, including legacy labels, nested identities, regex values, and supported custom override roots. Simple type imports use the normal import preview and mode choices.
 
-For complete installed FolderView3 conversion, read [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). Recovery **Additional tools** restores **Detect installed FolderView3** and **Preview FolderView3 export** in 2026.10.15.07. Complete backups use the dedicated replacement preview; per-type imports retain their scoped Merge/Add/Replace behavior. Back up both configurations, review all warnings, and retain the original until verification is complete.
+For complete installed FolderView3 conversion, read [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). In Recovery **Additional tools**, choose **Detect installed FolderView3** or **Preview FolderView3 export**. Complete backups use the dedicated replacement preview; per-type imports retain their scoped Merge/Add/Replace behavior. Back up both configurations, review all warnings, and retain the original until verification is complete.
 
 Recommended general migration:
 
@@ -148,7 +159,7 @@ Custom icons and saved folder templates can only be restored from a full plugin-
 
 Imports, restores, migrations, and appearance changes stop before mutation when required rollback files cannot be captured safely. Failed writes attempt to restore captured configuration, revision metadata, and file permissions. An incomplete rollback keeps the original failure and reports recovery problems; preserve the directory and available recovery evidence before another destructive operation. These safeguards keep the existing export/configuration formats.
 
-Coordinated rollback also restores recovery mirrors, generated theme state, and captured native Docker order with the folder/preferences state. Rapid checkpoints keep distinct identities, and restoring a selected checkpoint protects it while creating the new safety point. A restoration attempt is not a verified success; inspect the reported outcome before retrying.
+If a protected configuration operation is interrupted before it completes, FolderView Plus attempts to restore the prior state on the next request that takes the configuration lock. Coordinated recovery can restore the saved configuration, last-good copies, and generated theme files. If a later native Docker startup edit has replaced what the interrupted operation wrote, recovery preserves that edit. Check Diagnostics and the saved state before retrying. Keep the relevant checkpoint until you have verified the result. Restoring a selected checkpoint protects it while Recovery creates the new safety point.
 
 - [ ] Stop making further destructive changes.
 - [ ] Record the plugin version and exact error.

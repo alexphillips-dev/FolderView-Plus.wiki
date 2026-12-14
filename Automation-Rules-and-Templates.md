@@ -41,9 +41,13 @@ Normal workflow:
 3. Open **Advanced options** for raw regular expressions or Docker label keys. Label rules support Contains, Starts with, and Exact; an empty Exact value matches any value for that key.
 4. Use **Scan suggestions** to find patterns, review them, and save only the checked suggestions.
 5. Search the table, select rules for bulk enable/disable/delete/export, or use the row Actions menu to edit and move. Drag the handle or focus it and press Up/Down to reorder. Failed drafts remain available for correction.
-6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Preview is read-only. An explicit assignment Apply can move existing manual assignments to the previewed destinations; review those moves before confirming.
+6. Open **Rule Tester** to inspect one item, conflicts, and assignment previews. Preview is read-only. An explicit assignment Apply can move existing manual assignments to the previewed destinations. Review those moves before confirming.
 
-> **Screenshot placeholder — current Rules workspace:** capture Docker/VM tabs, summary cards, the guided builder, smart suggestions, and the searchable table in stable 2026.11.13.05. The previous Rules screenshot represents the older layout.
+An open row Actions menu stays available through routine refreshes when its rule list is unchanged. If that list changes and the menu closes, reopen it on the refreshed row. If a rule changes while you are editing it, reopen the rule and review the current values before saving.
+
+> **Screenshot placeholder — current Rules workspace**
+>
+> Capture Docker/VM source controls, summary cards, the guided builder, smart suggestions, and the searchable table. The older Rules image shows the editor’s former Advanced Rules panel.
 
 ### Rule templates
 
@@ -117,9 +121,9 @@ Balanced, Minimal, Power, and Media Stack are Setup Assistant quick presets. Use
 
 `Advanced -> Operations` combines deliberate folder runtime actions with saved folder templates. Runtime eligibility remains authoritative: a template can describe an action, but current host state decides whether it can run.
 
-Choose a source, folder, and action in the folder-action card, then **Preview**. **Apply action** is visible but requires a current preview with eligible items. Changing the folder/action or an updated action plan requires another preview. The separate template card supports name search, a visible save-from-folder form, and automatic selection of a newly saved template.
+Choose a source, folder, and action in the folder-action card, then **Preview**. **Apply action** is visible but requires a current preview with eligible items. Changing the folder or action, or receiving an updated action plan, requires another preview. Items with unverified identity or unknown runtime state are skipped when the action requires a verified identity and eligible state. Check the preview before applying. The separate template card supports name search, a visible save-from-folder form, and automatic selection of a newly saved template.
 
-> **Screenshot placeholder — current Operations:** capture the folder-action preview and searchable template library with fictional data in stable 2026.11.13.05.
+> **Screenshot placeholder — current Operations:** capture the folder-action preview and searchable template library using fictional data.
 
 ## Safe automation checklist
 

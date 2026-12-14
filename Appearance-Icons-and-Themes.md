@@ -4,7 +4,7 @@ FolderView Plus combines per-folder styling, built-in and custom icons, named ap
 
 ## Find the theme controls
 
-Open **Settings -> FolderView Plus -> Advanced -> Themes** for host-theme status, GitHub theme scanning/import, and managed-theme activation, updates, disabling, and removal. **Appearance**, immediately below Themes, contains the **Customization layer**: profiles, scopes, presets, token controls, preview, and custom CSS. Switching between the two tabs preserves the current customization draft. Save the layer in Appearance when ready.
+Open **Settings -> FolderView Plus -> Advanced -> Themes** for host-theme status, GitHub theme scanning/import, and managed-theme activation, updates, disabling, and removal. **Appearance**, immediately below Themes, contains the **Customization layer** for profiles, scopes, presets, token controls, preview, and custom CSS. Switching between the two tabs preserves the current customization draft. Appearance fills the available space and scrolls with the Advanced Settings page. Save the layer in Appearance when ready.
 
 The **Active theme** card describes the detected host theme. Aurora Theme is detected from its enabled colors stylesheet, even with Aurora's Page enhancements disabled. If Aurora's colors are disabled or the theme is switched off for that browser, the card falls back to the native Unraid theme. Host themes are configured through Unraid, not imported into FolderView Plus automatically.
 
@@ -42,13 +42,13 @@ Clicking an eligible Docker/VM member icon in the picker can reuse it as the fol
 
 The folder editor has one inline browser in Basic and Advanced modes. Open **General -> Icon -> Icon Packs**. It starts at **Scope: all packs**. Search, **Filters**, **Scope**, and **Sort** form a compact toolbar; narrow screens wrap the controls. Tags appear inside the Filters dropdown, which closes on Escape, outside interaction, source changes, or editor navigation.
 
-Use scope choices for all packs, a selected pack, favorites, recent, suggested, or duplicate icons. The favorite star is a separate control on compact cards. Long filenames wrap and remain available in full on hover. **Pack actions** contains pack operations, including pinning and hiding; these change browsing preferences rather than installed pack contents.
+Use scope choices for all packs, a selected pack, favorites, recent, suggested, or duplicate icons. **Duplicates** shows installed pack icons with matching file checksums. The view is read-only and leaves each installed path available to saved folders. The former duplicate-cleanup command generator has been removed. The favorite star is a separate control on compact cards. Long filenames wrap and remain available in full on hover. Use **Pack actions** to pin or hide a pack in the browser.
 
 Select a thumbnail to preview it, choose **Use icon**, then save the folder. Picker **Cancel** can restore the previous applied icon. Search and browsing context remain available during the editor session; returning to General opens Built-in icons. The URL/path field stays beneath the current icon preview.
 
 > **Screenshot placeholder — inline icon browser**
 >
-> Capture Built-in icons, Icon Packs with its filter dropdown and favorite stars, and My uploads with references/actions. Include keyboard focus and desktop/mobile light/dark variants using fictional icons.
+> Capture Built-in icons, Icon Packs with its filter dropdown, favorite stars and read-only Duplicates scope, and My uploads with reference and action controls. Include keyboard focus and desktop/mobile light/dark variants using fictional icons.
 
 ## Custom Icon Manager
 
@@ -60,6 +60,7 @@ Uploaded icons live in `/boot/config/plugins/folderview.plus/images/custom` and 
 | Maximum file size | 16 MiB |
 | Maximum files | 2,000 |
 | Maximum total storage | 256 MiB |
+| Maximum raster source pixels | 16,777,216 total pixels, such as 4,096 × 4,096 |
 | Optimized maximum dimension | 1,024 px where optimization applies |
 | Upload rate | 24 uploads per minute |
 
@@ -113,7 +114,7 @@ For a scoped page, global variables/CSS are applied first and the page-specific 
 
 You can create, activate, preview, save scoped layers, and delete profiles. Preview validates the selected profile and scope without persisting it; Save writes the normalized variables and custom CSS atomically. Keep an alternate known-good profile before a large redesign. The final remaining profile cannot be deleted.
 
-Delayed profile reads preserve newer unsaved Appearance choices. If validation or saving fails, correct the visible draft and retry from Appearance. A failed removal of an inactive stylesheet rolls back the theme change. Settings stays available if its stylesheet cannot be repaired. Review the filesystem finding in System Health.
+Delayed profile reads preserve newer unsaved Appearance choices. If validation or saving fails, correct the visible draft and retry from Appearance. A failed removal of an inactive stylesheet rolls back the theme change. If neither the saved Theme Workspace nor its recovery copy can be read, Settings preserves the damaged files. Review the storage finding in **Diagnostics** and use a known-good environment snapshot from **Recovery** if one is available.
 
 The normalized profile store accepts up to 32 profiles. Profile identifiers and names are bounded, duplicate identifiers are removed during normalization, and one valid active profile is always selected.
 
@@ -143,7 +144,7 @@ Available lifecycle actions include:
 
 Review a source before importing. Do not paste credentials or private access tokens into a public support report. Theme sources and files are bounded, normalized, and scanned, but imported CSS still changes what the browser renders.
 
-Managed-theme checks include escaped CSS spelling and reject external network URLs, `@import`, and executable legacy constructs. Generated Docker/VM Theme Workspace styles are recognized as managed appearance assets instead of being reported as unmanaged runtime overrides. Custom scripts and other custom styles still receive override warnings where applicable; a managed appearance asset does not authorize arbitrary executable overrides.
+Managed-theme checks include escaped CSS spelling and reject external network URLs, `@import`, and executable legacy constructs. FolderView Plus scans generated styles before publishing them and keeps imported file names out of the stylesheet. Diagnostics recognizes generated Docker and VM Theme Workspace styles as managed appearance assets. Diagnostics continues to flag custom scripts and other unmanaged style overrides where applicable.
 
 Advanced capacity limits are 24 managed themes, 16 files per theme, 256 KiB per theme file, and 64 KiB for a custom-CSS layer.
 

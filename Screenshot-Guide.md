@@ -16,7 +16,7 @@ The wiki uses current screenshots where they exist and explicit placeholders whe
 
 ## Existing screenshots
 
-The Wiki retains the banner and representative Setup Assistant and Docker runtime images. The old dark-theme Settings image showed retired Activity Center/navigation controls and is now historical, with an explicit current-theme placeholder. The older folder-editor General image is historical too; a placeholder describes the inline picker. Redesigned Advanced navigation, Recovery, and Logs replace obsolete screenshots with placeholders. Docker/VM Basic images that showed runtime rows and the older Start Order enable-checkbox image remain historical assets rather than current UI references.
+The Wiki retains the banner and representative Setup Assistant and Docker runtime images. The old dark-theme Settings image showed retired Activity Center/navigation controls and is now historical, with an explicit current-theme placeholder. The older folder-editor General image and the image of its former Advanced Rules panel are historical. Use the current capture targets for the editor, its inline picker, and the Settings Rules workspace. Redesigned Advanced navigation, Recovery, and Logs have placeholders for current captures. The older Docker/VM Basic images and Start Order enable-checkbox image show historical layouts.
 
 ## Placeholder inventory
 
@@ -32,8 +32,8 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 | Medium | Docker | View menu with FolderView, Host list, and Command. |
 | Medium | Folder Editor | Preview tab with member/child inclusion. |
 | Medium | Folder Editor | Custom folder action configuration. |
-| Medium | Appearance, Icons, and Themes | Third-party icon picker. |
-| Medium | Appearance, Icons, and Themes | Themes with host/managed status and imports; separate Appearance Customization layer with tokens and preview. |
+| Medium | Appearance, Icons, and Themes | Third-party icon picker with the read-only Duplicates scope. |
+| Medium | Appearance, Icons, and Themes | Themes with host and managed status, plus the separate Appearance Customization layer with tokens and preview. |
 | Medium | Setup Assistant | Review step with impact/safety mode. |
 | Medium | Automation, Rules, and Templates | Bulk assignment plan/review. |
 | Medium | Docker Start Order | Custom startup batches. |
@@ -47,7 +47,8 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 | High | Logs, Diagnostics, and Support | Recommended repair confirmation and healthy recheck. |
 | High | Dashboard | Capture layout diagnostics control, closed-menu success notice, and storage-unavailable warning on desktop and mobile. |
 | Medium | Docker | Responsive Action Bar filters and Tools menu. |
-| Medium | Docker | Command View branch card and commands. |
+| Medium | Docker | Command View branch card, toolbar, and member controls at desktop and touch widths. |
+| Medium | Settings Reference | Advanced rail or phone picker, plus a search showing **No settings found** with the query still visible. |
 | High | Docker | Custom WebUI profile submenu with ready counts and Manage WebUI profiles. |
 | High | Folder Editor | WebUI Profiles editor with fictional selected and unavailable members. |
 | Medium | Docker | Hide quick action, immediate Undo notice, and hidden-folder recovery controls. |
@@ -60,7 +61,7 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 
 ## Current release captures
 
-Privacy-reviewed captures remain pending for workflows introduced or updated in **2026.11.13.05**, including the aligned General/Status/Advanced editor rows, immediate enabling of dependent controls, centered nested-folder rows and the hidden empty nested panel, native edit links versus icon menus in multi-row Docker previews, standalone containers below the full folder tree with Folders first, and Aurora-only Docker/editor heading suppression. Written instructions document these behaviors; existing representative runtime images are not evidence of these exact interactions or live-host acceptance. No new live-server screenshot was supplied during this Wiki update.
+Use the current stable build for new captures. Open capture tasks include the General and Status editor layouts, dependent controls, nested-folder layout, native edit links in Docker previews, and Aurora-specific heading behavior. For current workflows, prioritize the Settings search empty state, read-only icon duplicates, Appearance page scrolling, and a reviewed Recovery restore. The existing representative runtime images cover earlier layouts. Current live Unraid captures remain pending.
 
 The placeholder inventory also remains open for theme identity/adaptation and control sizing, idle Docker diagnostics, rule-preview freshness and assignment review, icon management, folder moves, Dashboard layouts, Setup Assistant, Recovery, and Logs. Use fictional resources for the [Members assignment column](Folder-Editor#members), the [Docker order preview](Docker#save-current-order-to-unraid), and a runtime view with the [Unassigned group](Docker#group-unassigned-containers). Existing written instructions cover these tasks.
 

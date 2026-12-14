@@ -2,7 +2,7 @@
 
 ## Supported platform
 
-Blocked or unavailable browser storage does not prevent Settings, Docker, VMs, or Dashboard from initializing or saving server preferences. Browser-local UI state and offline preference replay cannot survive reload when storage is blocked. Allow storage for the Unraid site if persistent expansion, picker history, or local diagnostics capture is required.
+Settings, Docker, VMs, and Dashboard can initialize and save server preferences when browser storage is blocked. Browser-local expansion, picker history, offline preference replay, and local diagnostic captures need browser storage to survive reload. If Docker, VM, or Dashboard capture reports that it could not save, allow storage for the Unraid site and capture again.
 
 - Unraid 7.0.0 or newer.
 - Current major Chrome, Edge, Firefox, and Safari/WebKit.
@@ -24,16 +24,16 @@ Docker runtime reads use capability detection instead of assuming a particular U
 | Introspection denied but supported operations work | Uses operation probing and only enables confirmed capabilities. |
 | Permission denied or required query unavailable | Disables the unsupported API read path for the page lifecycle and falls back. |
 | Partial data, rate limit, or service outage | Preserves known metadata, applies a bounded retry cooldown, and uses fallback. |
-| Schema drift or API identity mismatch | Keeps native/PHP structure authoritative; a mismatch alone does not invent rows or request a host reload. Genuine host structural changes use normal reconciliation. |
+| Schema drift or API identity mismatch | Keeps native/PHP inventory authoritative. Conflicting IDs or ambiguous shortened IDs leave enrichment unapplied. Genuine native inventory changes trigger normal reconciliation. |
 | Unknown/future native Docker surface | Leaves the host UI untouched and reports safe-mode compatibility evidence. |
 
 ### Virtual machines
 
-VM grouping depends on recognizable native VM rows and host actions. Native state remains the authority.
+VM grouping depends on recognizable native VM rows and host actions. VM UUIDs distinguish same-name replacements. If Unraid cannot verify a VM's state, the VM page, Quick finder, and Dashboard show **Unknown**. FolderView Plus waits for a known state before offering or confirming its power actions.
 
 ### Dashboard
 
-Dashboard integration consumes the same normalized Docker/VM folder maps but renders cards. It should fail locally without preventing unrelated Dashboard widgets from loading.
+Dashboard cards use the saved Docker and VM folder maps and update runtime details only for matching native identities. Layout and visibility choices apply to the affected widget. If an individual folder cannot render, unrelated widgets and native controls remain available.
 
 ## Upstream compatibility monitoring
 
@@ -128,6 +128,8 @@ Hosted validation selects benchmarks for performance-sensitive changes. Settings
 
 ## Browser and responsive checks
 
+Check Docker WebUI profile menus with the native or Aurora theme at wide and narrow widths. At wider widths, compare the first profile's alignment with its parent menu row. At narrow widths, check the above-or-below position, scrolling, and keyboard focus. On touch-capable devices, check that Command View member actions remain easy to tap as they wrap.
+
 When reporting rendering problems, test:
 
 - 100%, 125%, and 150% zoom.
@@ -139,7 +141,9 @@ When reporting rendering problems, test:
 
 > **Screenshot placeholder — responsive comparison**
 >
-> Capture the same fictional Docker folder at desktop and smartphone widths with Privacy enabled.
+> Capture the same fictional Docker folder at desktop and smartphone widths with Privacy enabled. Include the WebUI profiles submenu and Command View touch controls.
+
+Synthetic Chromium, Firefox, and WebKit fixtures model supported pages and representative viewport and theme combinations. Check the affected workflow on your own Unraid host after updating, especially with optional themes, overrides, or a reverse proxy.
 
 ## Support boundaries
 

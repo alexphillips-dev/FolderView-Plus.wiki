@@ -30,7 +30,7 @@ Suggestions and rule-template previews use the same ordered matching contract as
 
 ## Imports
 
-Fresh setup does not require an import. Migration routes can include Docker and VM files independently. The assistant validates type and schema before allowing inclusion. Guided mode uses Merge for safer imports; Expert mode exposes additional behavior.
+Fresh setup does not require an import. Migration routes can include Docker and VM files independently. The assistant checks the file type and the whole folder map before including it in a plan. If a file is rejected, re-export it from the source or correct a copy, then review the new plan. Guided mode uses Merge. Expert mode exposes additional import behavior.
 
 For FolderView3 exports, review [current migration paths and limitations](FolderView3-Migration#current-release-paths-and-limitation). Use Recovery **Additional tools** for a complete FolderView3 version-1 backup. The assistant accepts scoped per-type exports and directs complete backups to that dedicated replacement preview; per-type imports do not promise coordinated startup/appearance conversion.
 
@@ -42,7 +42,7 @@ For FolderView3 exports, review [current migration paths and limitations](Folder
 
 The Review step summarizes route, mode, preset, imports, rules, defaults, warnings, and planned change counts. Use **Copy Summary** to retain a text record without exposing raw configuration.
 
-Review each selected import and the planned parent, members, and changed fields. If settings or folders change after that review, reopen the plan before applying. The guided apply protects newer settings and rules if it has to undo an incomplete run.
+Review each selected import and the planned parent, members, and changed fields. If settings or folders change after that review, reopen the plan before applying. If Settings reports unavailable configuration, review [Recovery](Backup-Recovery-and-Migration#recover-unavailable-configuration) before starting a setup plan. The guided apply protects newer settings and rules if it has to undo an incomplete run.
 
 ## Keyboard and accessibility
 

@@ -54,7 +54,9 @@ Use the latest stable main release for normal updates. Confirm the installed ver
 4. Reload affected pages. Use `Ctrl+F5` if stale JavaScript or CSS is suspected.
 5. Verify Settings, Docker, VMs, Dashboard, privacy choices, custom icons, rules, and start order.
 
-A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves persistent configuration under `/boot/config/plugins/folderview.plus`.
+A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves persistent configuration under `/boot/config/plugins/folderview.plus`. If an update overlaps a scheduled backup or **Run scheduler now**, wait for installation to finish before retrying the check.
+
+After upgrading from **2026.12.02.02**, verify both folder types and open **Advanced → Recovery** to confirm saved snapshots are still listed. If Settings reports unavailable configuration, preserve the saved files and follow [Recover unavailable configuration](Backup-Recovery-and-Migration#recover-unavailable-configuration).
 
 The update installer removes the retired `scripts/docker.runtime.layout-geometry.js` from the installed runtime when it is present. This clears the known leftover-file integrity warning automatically; users do not need a terminal cleanup command. Later updates safely do nothing for an absent file. Current diagnostics and saved data remain intact, and unrelated unexpected files still require investigation. See [Storage and paths](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
@@ -120,7 +122,7 @@ Unraid documents the webGUI control in its [7.2.0 release notes](https://docs.un
 
 ## Upgrading from 2026.11.26.06
 
-Update to **2026.12.02.02** through **Plugins → Check for Updates** and hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. The normal update preserves saved configuration. Verify saved folders and backups before making changes.
+Use **Plugins → Check for Updates** and hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Stable **2026.12.02.02** introduced the startup and native action checks below. The normal update preserves saved configuration. Verify saved folders and backups before making changes.
 
 - Open **Advanced → Docker start order** and choose **Preview order** before synchronizing. Compare native switches and waits with your intended startup plan. If the file is unexpectedly missing or empty, follow the [Docker startup recovery guidance](Docker-Start-Order#safety-and-recovery).
 - Check folder icon menus on Docker and VMs. For Docker containers managed by Unraid with a matching template, verify that **Edit** opens the native editor.

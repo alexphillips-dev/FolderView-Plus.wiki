@@ -63,15 +63,15 @@ Quick finder supports Ctrl+K/Command+K, arrow-key result selection, Enter to rev
 
 Labels rendered on Docker or VMs before language catalogs finish loading update when translations become available, preserving existing controls and keyboard focus. Health summaries, repairs, activity, navigation, privacy, Recovery, Operations, Start Order, Appearance, migration, defaults, and support-preview wording are localized. Saved user names and configuration values are not translated. Health cards and Appearance/support action groups wrap at narrow widths; report clipping with the language and viewport used.
 
-Non-Latin Settings queries remain searchable, and multilingual profile names retain valid text at byte limits. Folder-member and custom-action controls have accessible names without duplicate announcements from decorative icons. The Dashboard overflow selector is associated with its visible heading. Editor information help remains available beside disabled controls, and enabling a prerequisite updates its dependent controls immediately for keyboard, pointer, and touch use.
+Settings search preserves letter marks that distinguish Bengali and Devanagari words and continues to match Latin labels without requiring accents. Multilingual profile names retain valid text at byte limits. Folder-member and custom-action controls have accessible names without duplicate announcements from decorative icons. The Dashboard overflow selector is associated with its visible heading. Editor information help remains available beside disabled controls, and enabling a prerequisite updates its dependent controls immediately for keyboard, pointer, and touch use.
 
 Stable **2026.10.27.05** includes localized rule-preview freshness, validation, and assignment outcomes, plus corrected Rules troubleshooting-switch and preview-table roles. Host adaptation preserves readable mixed surfaces and hover/selected/focus states, and OS forced colors retain system boundaries and disabled/selected states. Test these controls with keyboard, touch, RTL, and reduced motion when reporting an integration defect.
 
 - All primary tasks must be keyboard reachable.
-- Managed dialogs trap focus, support Escape/backdrop policy where safe, restore focus, and announce status.
+- Managed dialogs cycle **Tab** and **Shift+Tab** through available controls, skipping hidden, inert, or disabled descendants. Dialogs restore focus to an available opener when they close, support Escape or backdrop dismissal where permitted, and announce status.
 - Focus indicators must remain visible in supported themes.
 - Status cannot rely on color alone.
-- Reduced-motion preferences must be respected.
+- Reduced-motion preferences must be respected. Docker **Command** view provides touch targets of at least 44 × 44 CSS pixels for the toolbar, member surface, and member action links on touch-capable pointers.
 - Text must remain usable at browser zoom and smartphone widths.
 - Mixed RTL/LTR technical content must remain readable.
 

@@ -21,7 +21,7 @@ Docker and VM data remain separate. A Docker export cannot be applied to VMs and
 
 The magnifying glass immediately left of Basic/Advanced searches **VM folders and virtual machines only**. Click it or press Ctrl+K (Command+K on macOS), then type a VM name or containing folder path. Empty queries show no results. **All**, **Folders**, and **Virtual machines** filters, counted collapsible sections, configured icons, keyboard selection, and compact mobile layouts follow the [Docker Quick finder workflow](Docker#quick-finder).
 
-Click a result or select it with arrow keys and press Enter to expand the containing branch and reveal its native row. Folder cards offer Focus folder and Edit folder. VM results offer View logs when Unraid provides a log location, plus Actions for the native VM menu when available; console and power controls remain owned by Unraid. Unavailable operations stay disabled rather than borrowing Docker actions.
+Click a result or select it with arrow keys and press Enter to expand the containing branch and reveal its native row. Folder cards offer Focus folder and Edit folder. VM results offer **View logs** when Unraid provides a log location and **Actions** when the native VM menu is available. Unraid owns its native console and power controls. Quick finder and the VM page both show **Unknown** when the current state cannot be verified.
 
 Names, icons, and containing paths follow the VM **Mask names and icons** choice. The typed query remains readable, temporary, and absent from diagnostics. Clear identifying text before sharing a screenshot. Escape or clicking outside closes search, and the keyboard shortcut preserves open-dialog focus and input-method composition.
 
@@ -52,9 +52,11 @@ Adjust thresholds for your host capacity and workload norms.
 
 ## Runtime actions
 
-Folder actions expose only operations supported for the current member states and host surface. Review scope before running a branch action and verify VM state after completion. Incremental reconciliation updates the folder without requiring a full page rebuild when possible.
+Folder actions use current VM state and the VM's UUID. A rename can keep the assignment if the UUID matches. When a VM with the same name has a different UUID, review its assignment in the folder editor before including it in saved actions. [Folder Management](Folder-Management#membership-and-display-ownership)
 
-Use **Capture page diagnostics** while a missing-row, overflow, or layout problem is visible. The capture stores allowlisted aggregate state for the current VM viewport—not VM names, UUIDs, disk paths, URLs, selectors, or raw DOM. Then open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle.
+An **Unknown** state can be temporary, for example during shutdown. It does not qualify the VM for FolderView Plus power actions or confirm the result of an earlier action. Once Unraid reports a known state, options update. **Resume** resumes a paused VM and requests a wake for a VM in power-management suspension. Verify the guest reports its expected state after the action.
+
+Use **Capture page diagnostics** while a missing-row, overflow, or layout problem is visible. The capture stores aggregate counts and layout information for the VM viewport. It omits names, UUIDs, disk paths, URLs, selectors, and raw DOM. Open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle. If the browser cannot save the snapshot, allow storage for the Unraid site and take a fresh capture.
 
 Folder autostart changes also account for native VM detail rows. Navigation and late refresh replies must not restore stale rows or earlier expansion choices. If a discrepancy remains, compare native Unraid state, record whether details were expanded, and capture diagnostics before refreshing.
 
@@ -64,7 +66,7 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, network 
 
 > **Screenshot placeholder — VM runtime folders**
 >
-> Capture nested VM folders with one expanded and one collapsed branch. Use test VM names and mask disk paths/MAC addresses.
+> Capture nested VM folders and the **Unknown** state in both the VM row and Quick finder. Use test VM names and mask disk paths and MAC addresses.
 
 Click a folder icon to open its menu. If the menu fails to appear, reproduce before exporting a [sanitized support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles).
 

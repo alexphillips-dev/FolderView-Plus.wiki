@@ -1,6 +1,6 @@
 # FolderView3 Migration
 
-Version **2026.10.15.07** restores the coordinated FolderView3 preview for folders, rules, defaults, startup settings, and appearance. Migration is optional and replaces both folder types and saved preferences after confirmation.
+The coordinated FolderView3 migration previews folders, rules, defaults, startup settings, and appearance. Apply replaces both folder types and saved preferences after confirmation.
 
 ## Current release paths and limitation
 
@@ -22,7 +22,7 @@ If FolderView3 is still installed, FolderView Plus may pause Docker/VM/Dashboard
 - **Detect installed FolderView3:** reads the bounded FolderView3 configuration location and reports availability, version, and Docker/VM counts.
 - **Preview FolderView3 export:** parses a supported full-export JSON file selected in the browser.
 
-Detection and preview are read-only. Unsupported export schema versions are rejected rather than guessed.
+Detection and preview leave saved configuration and generated appearance files untouched, including on a fresh installation. Unsupported export schema versions are rejected before a migration plan is created.
 
 ## What is converted
 
@@ -79,7 +79,7 @@ Apply performs one coordinated transaction:
 5. Reads the saved state back and verifies it.
 6. Rolls back if commit or verification fails.
 
-Cancellation writes nothing. Apply checks source and destination again under the mutation lock. A successful apply refreshes Settings and Recovery; reload already-open Docker, VM, and Dashboard pages. Normal failures attempt automatic restoration and retain recovery evidence. A process kill or power loss cannot guarantee a multi-file atomic commit: after restart, restore the pre-migration global checkpoint and verify both types, appearance, and native startup together.
+Cancellation writes nothing. Apply checks source and destination again under the mutation lock. A successful apply refreshes Settings and Recovery; reload already-open Docker, VM, and Dashboard pages. Normal failures attempt automatic restoration and retain recovery evidence. If a process stops during Apply, the next request that opens saved configuration attempts to recover the interrupted transaction. Review Diagnostics and verify both folder types, appearance, and any native startup changes before retrying. If the expected layout is still missing and Recovery is available, review the pre-migration global checkpoint. If Recovery remains blocked, keep the saved files and collect Diagnostics before further changes. Review native startup separately if it was edited again after the interruption.
 
 Before applying, let edits on the Settings page finish saving. If a completed save changes what you reviewed, open a new migration preview. An edit from an older tab can be refused after a successful restore or environment import. Reopen it against the restored configuration before changing it. The Logs workspace records localized validation, stale-preview, capture, write, verification, and restoration outcomes. A diagnostics failure does not determine whether a configuration write succeeds. Raw backups and migration reports can contain private information.
 

@@ -2,7 +2,7 @@
 
 The Dashboard renders Docker and VM folders as cards using the same saved folder maps as their runtime pages. Dashboard settings affect presentation only; they do not create a separate hierarchy.
 
-Folder membership follows the shared rule and ownership contract used by Docker, VMs, Settings, and diagnostics. Real identity/image/relevant-label changes can refresh membership; equivalent resource maps in a different entry order do not count as a change. Page-specific filters, layout, current-state eligibility, and native controls remain separate.
+Folder membership follows the same saved assignments and matching rules as Docker, VMs, Settings, and diagnostics. Changes to a workload's identity, image, or relevant labels can refresh grouping. A same-name replacement keeps its own native controls and runtime details. Review unresolved saved assignments in the folder editor. [Folder Management](Folder-Management#membership-and-display-ownership)
 
 ## Layout choices
 
@@ -20,7 +20,7 @@ Rapid expand/collapse changes, nested Accordion transitions, and navigation now 
 
 Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanding a folder keeps its header in the original row and column; only the member preview spans the full width below that header row. Multiple expanded previews remain separate, and columns adapt when the widget resizes. Classic, Fullwidth, and Inset use matching vertical spacing for collapsed folder headers and ordinary container/VM tiles, including compact density. Embossed keeps its distinctive styling. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
 
-Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Started Only** reclaims hidden space in Compact Matrix and adjusts as runtime status changes. Hard-refresh after updating to load the new layouts.
+Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Running only** in View options follows Unraid’s **Started Only** switch. Compact Matrix reclaims the space from hidden cards as runtime status changes. Running and paused items remain visible, including VMs in power-management suspension. Turn it off to see VMs whose state is **Unknown**. Hard-refresh after updating to load new styles and scripts.
 
 > **Screenshot placeholder — Dashboard layout comparison**
 >
@@ -52,7 +52,7 @@ Enable **Group unassigned items** under **Filters and view settings → Layout**
 
 For Docker, choose **Advanced** for the Dashboard preview context, open a member preview, then expand **Runtime details** to inspect Compose labels, restart policy, network mode, and environment variable names. The panel loads only when opened and respects Docker Privacy. See [Docker runtime details](Docker#runtime-details-in-an-advanced-preview).
 
-Configured CPU and memory graph colors apply to Advanced Preview. Open previews update status and WebUI actions when Unraid refreshes. Switching the widget to **Legacy** restores Unraid's native widget controls.
+Configured CPU and memory graph colors apply to Advanced Preview. Open previews update status and WebUI actions when Unraid refreshes the same container. When the identity changes, the next verified tile uses its own WebUI and preview data. Switching the widget to **Legacy** restores Unraid's native widget controls.
 
 ## Privacy
 

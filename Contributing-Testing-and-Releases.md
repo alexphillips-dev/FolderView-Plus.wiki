@@ -17,7 +17,7 @@ Release and validation tooling uses Node.js **24 LTS**, PHP, Bash, and shellchec
 bash scripts/install_git_hooks.sh
 ```
 
-Development browser tests are pinned to **Playwright 1.64.1** with its matching browser builds. The 1.65.0 Firefox integration encountered upstream file-selection/Cancel and cross-world ARIA-reflection regressions during qualification; see the [release workflow's toolchain explanation and upstream references](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/release-workflow.md#coverage-without-repeated-work). Keep every assertion, accessibility rule, and required cross-browser check enabled. Upgrade the pin only after the file-selection and font/icon controls plus the full required browser suites pass. This development-toolchain pin does not change the installed plugin or its supported user browsers.
+Development browser tests use **Playwright 1.66.0** with its matching Chromium, Firefox, and WebKit builds. Browser qualification covers file selection, font and icon pickers, and accessibility. The Firefox integration includes the upstream fix for premature file-picker cancellation. See the [release workflow's toolchain notes](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/release-workflow.md#coverage-without-repeated-work).
 
 ## Shared validation
 
@@ -28,6 +28,8 @@ bash scripts/run_ci_suite.sh
 ```
 
 Focused lanes include lint, tests, workflow-tests, guards, workflow-guards, docs-guards, fixture-browser, browser-smoke, and theme-matrix. Use `--help` for the current list.
+
+Run Node and PHP on the same platform for the `tests` lane. If you use WSL, run both inside WSL. The lane checks that PHP can read Node's isolated fixture directory before starting the unit suite.
 
 Runtime rendering/shared UI changes should run deterministic browser fixtures:
 

@@ -14,7 +14,7 @@ The modern editor creates and updates Docker and VM folders. Its live preview is
 - Fields that say “Use global” or remain blank inherit the relevant global setting.
 - Docker and VM can have different available controls; Docker-only fields are hidden for VM folders.
 
-Saving uses the current configuration revision. If another browser or operation changed the folder, reload the conflict instead of repeatedly submitting stale values.
+Saving checks the current configuration revision. If another tab or operation changed the folder, reload the current folder and review your edits before submitting again.
 
 **Submit** saves the current edits and then leaves the editor. An unchanged existing folder leaves immediately without an unnecessary save. Real edits still wait for confirmed persistence and any required Docker order synchronization; a failed save keeps the editor open with its error. **Cancel** discards unsaved changes, so reopening uses the saved values and dependent-control state. Save as copy and folder-default edits retain their own save paths.
 
@@ -46,7 +46,7 @@ Members are direct containers or VMs. Child folders are separate hierarchy nodes
 
 Preview selections do not change membership. If a member is unavailable, check inventory, rule conflicts, and whether another folder owns it.
 
-The nested-folder panel appears only when the edited folder has child folders. Drag those rows or use their reorder controls to change child order; icons, names, and counts align with the controls. A folder without children hides the complete nested-folder panel while retaining its normal container or VM member list. Temporarily unavailable saved members remain selected until you deliberately remove them.
+The nested-folder panel appears only when the edited folder has child folders. Drag those rows or use their reorder controls to change child order; icons, names, and counts align with the controls. A folder without children hides the complete nested-folder panel while retaining its normal container or VM member list. Temporarily unavailable saved members remain selected until you deliberately remove them. The editor verifies identity as well as name. If a new container or VM reuses a saved name without matching the saved identity, the old entry remains unavailable and keeps its reference. To assign the replacement, remove the unavailable entry, submit the folder, then reopen it and select the new resource.
 
 The **Assignment reason** column next to each member name shows whether the item was assigned manually or matched by a label, regex, or rule. If several folders match, the reason can identify the winning folder and other matches. Expand **Assigned to other folders** below the member table when it is available to inspect assignments for items outside the table. A **Preview** prefix marks reasons calculated from unsaved edits. Use it to review how membership will change before **Submit**.
 
@@ -120,6 +120,8 @@ Accent On/Off text sits beside its toggle, with the Bar color picker following i
 
 The Rules tab manages folder-targeted auto-assignment rules and legacy-regex conversion. Rule templates can build common matchers without hand-writing regular expressions. Preview shows matched, newly assigned, already controlled, and manually assigned members; manual members are not silently replaced by a preview.
 
+Using **Restore saved** or **Plugin defaults** in the Rules section refreshes the editor’s automatic membership when the legacy regex changes. Review the Members list and preview before submitting. Existing manual selections stay in place.
+
 Template previews use the same rule order and matching contract as runtime membership. Previewing remains read-only; explicitly applying an assignment plan can move existing manual assignments. Reopen a preview after changing its configuration or matching resources, and correct unsupported automatic regex patterns before saving/applying. See [simulator and conflicts](Automation-Rules-and-Templates#simulator-and-conflicts).
 
 See [Automation, Rules, and Templates](Automation-Rules-and-Templates) for matcher types, priority, and the four separate reusable systems.
@@ -182,7 +184,7 @@ Legacy folder regex remains readable for compatibility. Conversion creates an Ad
 
 ## Troubleshooting the editor
 
-- **Blank editor:** copy bootstrap diagnostics before refreshing.
+- **Blank or timed-out editor:** copy bootstrap diagnostics if available, then reload the page. **Try loading again** can resume some failed asset requests. A script timeout requires a fresh page load.
 - **Missing members:** verify type, inventory, effective assignment, and rule priority.
 - **Preview differs from runtime:** save, close, and verify the actual page.
 - **Clipped controls:** test 100% zoom and disable conflicting custom CSS.

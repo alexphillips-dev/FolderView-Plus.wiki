@@ -15,7 +15,7 @@ Use **My groups** to save your own named collection of folder names and icons. *
 
 > **Screenshot placeholder — current Basic folder management**
 >
-> Capture the Docker/VM folder list, direct-member/child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link in stable 2026.11.13.05. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled. The previous image showed a runtime table rather than these Settings controls.
+> Capture the Docker and VM folder list, direct-member and child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled.
 
 ## Hierarchy and membership
 
@@ -32,7 +32,9 @@ Saved manual references, effective membership, currently available members, and 
 
 Native Plus folders combine manual, legacy-regex, label, and managed-rule contributions. Migrated FolderView3 folders retain their legacy ownership precedence. Settings previews, Docker/VM/Dashboard grouping, diagnostics, folder actions, and Docker startup order use the shared membership rules while retaining their page-specific presentation and eligibility checks. Review [rule Apply behavior](Automation-Rules-and-Templates#simulator-and-conflicts) before materializing automatic matches into manual assignments.
 
-Hierarchy moves preserve stored manual assignments even when a member is temporarily unavailable. Docker references are reconciled only when names/full or shortened IDs identify one current container; ambiguous aliases are not guessed. Changing a folder's parent is not a request to replace its assignments with only the members visible at that moment.
+Hierarchy moves preserve saved assignments, including unavailable members. Older assignments that only stored a name can acquire an identity when the corresponding member is found. Once an identity is saved, a rename requires the same verified Docker container ID or VM UUID. A same-named Docker recreation can retain the assignment through a verified Dockerman user template or matching Compose project and service. A shortened Docker ID is accepted only when unique in the current inventory.
+
+A member that cannot be verified remains saved and appears as **Unavailable** in the editor. To assign an intended replacement, remove the unavailable entry and save. Reopen the editor, add the current workload, and review member-specific custom actions, profiles, and preview visibility before saving again. A current workload can also qualify independently through an existing rule or label.
 
 ## Ordering
 
@@ -48,7 +50,9 @@ The Docker runtime page follows the same populated-ancestor rule in stable **202
 
 ### Sort and move folders
 
-Manual order uses the six-dot handles and one-step arrow controls. Name/timestamp modes calculate order automatically. Pinned folders are resolved before the selected sort mode. Switch to manual before expecting a drag or arrow operation to define the full order.
+Manual order uses the six-dot handles and one-step arrow controls. Name and timestamp modes calculate order automatically. Pinned folders take priority. Open **View & Organization → Order** and choose **Use current visible order** to save the displayed folder sequence and switch to Manual.
+
+Folder order saves verify the current folder and preference revisions. If another tab changed either one, refresh and repeat the move. Docker reports startup synchronization separately. If the message says the folder order was saved and startup sync is queued or failed, your folder order is already saved. Review the startup preview before trying to synchronize again. [Docker Start Order](Docker-Start-Order#preview-synchronize-and-verify)
 
 Nested pinning promotes the root branch when visible order is calculated; it does not detach the nested folder from its parent.
 
@@ -60,7 +64,7 @@ Use highlighted **Before**, **Inside**, and **After** targets to move a branch i
 
 Routine moves/reorders and pin/preference changes no longer create a backup for every adjustment. Tree **Undo/Redo** is current-session history; Recovery's safety-snapshot undo is separate. Create a manual snapshot before a large reorganization if you need recovery after closing this session.
 
-On the Docker runtime page, standalone containers appear **after the complete folder tree**, including newly installed containers and containers whose older saved native positions were between folders. Their relative standalone order and native controls are preserved; assigned containers remain in their folders. Folder sorting and hierarchy still determine the folder tree, and new folders without a saved slot initially appear at the top. This rendering behavior does not itself request a native autostart-order change. FolderView3 migration does not import unassigned native-item positions.
+On the Docker runtime page, **Folders first** shows standalone containers after the full folder tree. Choose **Saved Docker order** to use saved folder and standalone positions. Assigned containers remain in their folders, and new folders without saved slots appear at the top. To change the native order, use the separate Docker Tools action. [Docker row placement](Docker#docker-row-placement) · [Save current order to Unraid](Docker#save-current-order-to-unraid)
 
 The Docker folder menu's **Move to root** action updates the hierarchy immediately and keeps an expanded branch open. The former parent's member totals and preview update at the same time; collapsing it no longer hides the moved root. A failed save restores the previous on-screen hierarchy. See [Docker folder moves](Docker#move-a-folder-to-root).
 
@@ -82,7 +86,20 @@ The action sheet is context-sensitive. Depending on type, state, lock, hierarchy
 - Clone, export branch, import into branch, scan, repair, or delete.
 - Copy folder ID for diagnostics or advanced integrations.
 
-Review destructive confirmations. Deleting a branch can affect nested folders, and runtime actions can affect several workloads at once.
+Review destructive confirmations and check the full branch scope before running a folder action.
+
+### Delete a Docker folder branch
+
+1. Open the parent folder's menu and choose **Delete branch folders**. Unlock any locked folders in the branch before proceeding.
+2. Review the folder count and the names shown in the confirmation. The operation includes the parent and all descendants.
+3. Confirm to save a Recovery checkpoint and delete the branch together. If the folder configuration changed after you opened the review, the deletion stops. Refresh and review the branch again.
+4. If you need the hierarchy back, open **Advanced → Recovery** and review the pre-delete snapshot.
+
+Deleting folders leaves their containers and application data in Unraid. To remove only the selected folder and keep its children, use its single-folder removal action. [Backup, Recovery, and Migration](Backup-Recovery-and-Migration)
+
+> **Screenshot placeholder — Docker branch deletion**
+>
+> Capture the review with a fictional root and nested folders, then show the checkpoint in Recovery.
 
 ## Clone and copy folder settings
 

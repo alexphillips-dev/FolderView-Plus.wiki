@@ -1,8 +1,8 @@
 # Settings Reference
 
-Open `Settings -> FolderView Plus`. Settings search matches visible labels and common aliases; change search scope to include all Advanced workspaces when needed.
+Open `Settings -> FolderView Plus`. Settings search matches visible labels and common aliases. Change the search scope to include all Advanced workspaces when needed.
 
-Search supports non-Latin text. Select a match to open its section, including collapsed sections, or press Enter to focus an available matching control. Search and filtering leave saved folder membership unchanged.
+Search supports non-Latin text, including vowel marks in Bengali and Devanagari. Select a match to open its section, including collapsed sections, or press Enter to focus an available matching control. If a query has no matches during startup, Settings keeps the query visible with **No settings found**. Edit the query or broaden the Advanced search scope to try again.
 
 ## Settings modes
 
@@ -13,13 +13,15 @@ Search supports non-Latin text. Select a match to open its section, including co
 
 Preferences save automatically. Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
 
-Background reloads preserve pending folder-tree choices and newer Appearance drafts instead of replacing them with an older response. Wait for a reported save to complete before leaving; a visible failure still requires review.
+Background reloads preserve pending folder-tree choices and newer Appearance drafts. Wait for a folder-order save to finish before leaving. If you reload or leave during a pending reorder, the browser can prompt you to stay on the page.
 
-On initial loading, saved folder tables are prepared first. Background Docker/VM inventory enrichment waits for core bootstrap, then for localization to settle or its bounded fallback wait to expire. Live counts, status, and inventory-dependent details can finish afterward; this does not remove saved folders or assignments. Explicit manual and diagnostic refreshes retain their normal completion behavior and wait for current runtime data. Startup failures still need investigation; no fixed load time is promised.
+On initial loading, saved folder tables are prepared first. Background Docker/VM inventory enrichment waits for core bootstrap, then for localization to settle or its bounded fallback wait to expire. Saved folders and assignments stay visible while live counts, status, and inventory-dependent details load. Explicit manual and diagnostic refreshes wait for current runtime data. If a startup script times out, use **Reload page** or refresh the browser to start a new loading attempt. **Try loading again** is available for some startup failures.
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
-> **Screenshot placeholder — current Advanced navigation:** capture the grouped rail and mobile picker in stable 2026.11.13.05 with Themes above Appearance and fictional configuration. The previous Advanced image no longer represents this layout.
+> **Screenshot placeholder — Advanced navigation and Settings search**
+>
+> Capture the current grouped rail and mobile picker with Themes above Appearance. Include a fictional search that returns **No settings found** and leaves the search field visible.
 
 ## Basic Docker and VM controls
 
@@ -34,11 +36,11 @@ Each type has its own folder map and preferences.
 - **Clear:** creates a safety point and removes the selected folder configuration after confirmation.
 - **Sort:** Created order, Created newest, Created oldest, Last updated, Manual, Name A–Z, or Name Z–A.
 - **Quick filters:** Pinned, Stopped, Empty, No rules, and Has updates where supported. These filter Settings temporarily; they do not delete or reorder folders.
-- **Order controls:** desktop drag handles and tree-move actions, plus Mobile reorder for touch/small screens. Before/after moves switch sorting to Manual.
+- **Order controls:** desktop drag handles and tree-move actions, plus Mobile reorder for touch and small screens. Before and after moves switch sorting to Manual. In **View & Organization**, **Use current visible order** copies the current sort into saved **Manual** order for the selected type.
 - **Hierarchy controls:** Tree scan, Tree repair, and inline tree undo/redo.
 - **Folder defaults:** Edit folder defaults opens the saved Docker/VM starting profile directly. Save as defaults changes future folders; Apply to all explicitly updates existing folders; Clear removes the saved starting profile.
 
-Each Basic source has a responsive toolbar with search, sort, Add Folder Group, Export all, Import, Restore, and Clear. Folder names include direct-member and immediate-child counts. The former Path bar and redundant Filters button are removed; **Filters and view settings** remains available from its heading.
+Each Basic source has a responsive toolbar with search, sort, Add Folder Group, Export all, Import, Restore, and Clear. Folder names include direct-member and immediate-child counts. Pinning a nested folder promotes its top-level branch and preserves the order of its siblings inside that branch. A reorder is checked against the saved folder and preference revisions. If another edit wins, Settings refreshes the list so you can review the newer order. The former Path bar and redundant Filters button are removed; **Filters and view settings** remains available from its heading.
 
 **Advanced -> Logs** records recent operations. **What Changed** displays categorized notes for the installed version and can be dismissed without changing settings or update state.
 
@@ -68,7 +70,9 @@ Docker also provides `FolderView`, `Host list`, and `Command` page-view modes. T
 
 All badge types are enabled for a new configuration. Existing Running and Docker Updates choices remain saved; the Stopped choice is enabled once on upgrade, after which user changes persist. Badge and empty-folder visibility changes update already-open Docker/VM pages, including from another tab. Docker page-view changes also refresh the open page. Global badge choices control the corresponding indicators; per-folder update-column overrides remain authoritative.
 
-**Docker row placement** is a display option. [Save current order to Unraid](Docker#save-current-order-to-unraid) is a separate Docker action that requires a preview and confirmation.
+**Docker row placement** is a display option. [Save current order to Unraid](Docker#save-current-order-to-unraid) is a separate Docker action that requires a preview and confirmation. If Settings reports that Docker start-order synchronization is queued or failed after saving, your folder order is already recorded. Review the [startup preview](Docker-Start-Order#preview-synchronize-and-verify) before retrying synchronization.
+
+A VM with an unknown runtime state contributes to neither the paused nor the stopped count. Lifecycle actions skip it until the state can be verified.
 
 ## Custom Docker page title
 
@@ -133,7 +137,7 @@ When due, a scheduled check saves only changed folders/preferences relative to t
 
 Saving defaults replaces the complete saved starting profile; clearing defaults removes it for future folders. **Apply to all** reports Updated, Unchanged, and Skipped counts, including a no-op with zero updates.
 
-Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
+Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. If saved Docker or VM configuration cannot be read, the affected folder controls become unavailable and automatic setup stays closed. Open **Recovery** to review an available backup and **Diagnostics** to see which configuration is unreadable. A reviewed restore can use an existing snapshot even when the current configuration cannot supply a safety backup. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 
 ## When a setting seems not to save
 

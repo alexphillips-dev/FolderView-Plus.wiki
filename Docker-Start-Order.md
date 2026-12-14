@@ -40,9 +40,9 @@ Each batch can contain folder references and individual containers. You can:
 - Set a delay after the batch from 0–3600 seconds.
 - Mark the batch with the parallel note used by the planner.
 
-Folder references are resolved against the current folder hierarchy and inventory at preview time. Folders imported through full FolderView3 migration retain explicit-member, label, then source-order regex ownership consistently with Docker, VM, and Dashboard membership. Missing, duplicate, or stale identities appear as warnings instead of being guessed.
+Folder references are resolved against the current folder hierarchy and inventory at preview time. Folders imported through full FolderView3 migration retain the same explicit-member, label, and source-order regex precedence as the runtime pages. A container added individually to a batch is resolved by its current name. Review those entries after replacing a container, even if you reuse its name. The preview flags missing folder and container entries and shows which resolved containers have native autostart disabled.
 
-The planner uses the same primary display ownership as the Docker page while retaining its separate native autostart, wait, and concurrency checks. Relevant label/image/rule changes require reviewing a fresh order preview; consistent membership does not authorize an unrequested native-order write.
+The planner uses the same primary folder ownership as the Docker page and separately checks native autostart and waits. A same-name replacement without verified identity does not inherit a saved manual assignment into a startup batch. If identity, image, labels, or matching rules change, open a fresh preview and check how the remaining-container policy places each enabled workload. [Saved membership and identity](Folder-Management#membership-and-display-ownership)
 
 > **Screenshot placeholder — custom startup batches**
 >
@@ -84,7 +84,9 @@ Managed synchronization preserves native entries whose containers are absent fro
 
 Inventory refreshes, runtime snapshots, and diagnostics preserve native entries and waits. Cleanup requires a fresh, available Docker inventory. **Leave Unraid order unmanaged** leaves the native file under Unraid ownership.
 
-Use the Docker page’s [Save current order to Unraid](Docker#save-current-order-to-unraid) only after reviewing the displayed order. Unraid can reorder its native autostart list when this action saves. A managed mode reapplies its startup plan. **Docker row placement** changes the display independently. In **Unmanaged** mode, the Startup preview shows native waits and stays read-only. Saved managed waits are available again when you return to a managed mode.
+The Docker page's **Save current order to Unraid** writes the reviewed Docker row sequence to Unraid and can change native autostart order. **Docker row placement** controls the display. A **Manual** folder reorder in Settings saves FolderView Plus preferences and reports any managed startup synchronization separately. If the folder order saves but native synchronization fails, review **Preview order** and compare Unraid's waits before trying **Sync now**. [Save current order to Unraid](Docker#save-current-order-to-unraid)
+
+In **Leave Unraid order unmanaged**, the startup preview shows native waits and stays read-only. Saved managed waits are available again when you return to a managed mode.
 
 ## Safety and recovery
 
@@ -94,7 +96,7 @@ Use the Docker page’s [Save current order to Unraid](Docker#save-current-order
 - Do not use long delays to conceal an unresolved dependency problem.
 - If FolderView order and host order disagree, confirm the selected mode and rebuild the preview.
 - Switch to unmanaged mode when Unraid should remain the sole owner.
-- After unexpected behavior, compare the preview with native Docker autostart settings before synchronizing again.
+- After interrupted configuration work, automatic recovery can preserve newer edits made to Unraid's native startup order or waits. Compare the current native settings and preview before synchronizing again.
 
 ## Boundaries
 

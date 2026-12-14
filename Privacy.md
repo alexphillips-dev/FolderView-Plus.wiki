@@ -65,6 +65,8 @@ Sanitized exports are designed for public issue reports. They redact or summariz
 
 The v3 export verifies the sanitized server capture and assembled browser payload. Bundle-local correlation IDs link recorded events from the same request. Template lookups, folder icon menus, and native Docker autostart contribute fixed states, outcomes, and counts. These records omit names, IDs, template paths, menu selectors, and raw errors.
 
+Sanitized Docker manager data uses the fixed categories Docker Manager, Compose Manager, and third party. Manager counts can include an unclassified category. The server applies these categories to individual entries, counts, and folder summaries. The browser checks manager values and count keys again before export. Keep any **Full mode** diagnostics private because they can retain original labels and other identifying details.
+
 Docker API diagnostics follow the same boundary. A sanitized bundle may include boolean capabilities, provider mode, aggregate success/failure category, retry cooldown, and changed/structural counts. It does not include GraphQL response data, container names or IDs, query text, tokens, cookies, CSRF values, URLs, or raw server errors.
 
 Docker preview-context diagnostics retain only bounded row-mode/position counters, handler-integrity and dispatch outcomes, activation category, input method, timestamp, and allowlisted failure reasons. They do not retain folder or container names/IDs, DOM selectors, URLs, or click coordinates.
@@ -80,6 +82,8 @@ Review the preview before export. Sanitization is allowlist-based, but no automa
 Stable **2026.10.30.05** preserves version numbers in sanitized diagnostic messages and avoids false private-IP findings from date-based versions. Actual complete private IPv4 addresses remain detected and masked. Sanitized missing-icon references and unrecognized diagnostic-history fields are also redacted, retaining useful counts and within-bundle correlations. Export a fresh bundle after updating; previously downloaded files are unchanged.
 
 Keep configuration and environment exports private. They can contain host-specific settings.
+
+The plugin's local API exception log records only timestamps, bounded audit categories, HTTP status codes, and hashed request correlation values. It omits exception messages, request payloads, credentials, and paths. See [Security and Package Trust](Security-and-Package-Trust#security-audit-and-operational-logs).
 
 ## Safe support workflow
 

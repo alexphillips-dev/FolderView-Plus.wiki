@@ -49,7 +49,7 @@ Profiles affect presentation and refresh work. They do not delete members or dis
 
 ## 5. Create a safety point
 
-Open `Advanced -> Recovery` and create a manual Docker and/or VM snapshot. Download an export outside the Unraid flash device before a major reorganization or uninstall.
+Open **Advanced → Recovery** and create a manual snapshot for each folder type you use. Download an environment export off the Unraid flash device before a major reorganization. Before uninstalling or replacing the flash device, use the [full plugin-directory backup](Backup-Recovery-and-Migration#choose-the-right-protection) to keep uploaded icons, saved templates, and local recovery history.
 
 ## 6. Add advanced behavior gradually
 

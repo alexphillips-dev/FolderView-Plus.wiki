@@ -52,6 +52,8 @@ Dashboard consumes the same normalized folder/inventory contracts but renders ca
 
 Startup resource hints overlap downloads without transferring initialization ownership. The folder editor preserves its dependency queue, Settings preserves foundation/workspace staging, Docker retains compatibility/provider/custom-script gates, and Dashboard graph assets remain lazy. Configuration-only editor requests avoid starting unrelated host services. Unchanged existing-folder submits skip writes; changed records retain request guards, revision checks, durable persistence, and required post-save synchronization.
 
+Docker and VM membership resolution uses authoritative live identities where available. The shared membership asset supplies identity matching and FolderView3 membership evaluation to Settings, Docker, VMs, Dashboard, and the folder editor. Saved references and provider hints can describe membership, while a native action still verifies the target against fresh host state. VM state normalization distinguishes unknown status and transitions from stopped guests.
+
 ### Docker API coordinator contract
 
 - Capability paths are checked dynamically; an API version string is never treated as proof that an operation exists.
@@ -86,9 +88,11 @@ The simulator reads an authoritative server plan and input digest. Apply recompu
 
 ## Durable configuration
 
-Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions; last-good mirrors support recovery from malformed current JSON. Batch operations validate the plan before a single guarded commit.
+Docker and VM maps/preferences are separate. Writes use validated sibling temporary files, flush where supported, and atomic rename. Metadata tracks revisions. Reads can fall back to a usable last-good copy. When neither saved copy is readable, the configuration remains unavailable and Recovery can list readable backups. Batch operations validate the plan before a guarded commit.
 
-Shared rollback policy captures coordinated folder/preference/revision state, recovery mirrors, generated themes, and native Docker order. Import planning and legacy-rule conversion reuse their established owners; custom-icon reference analysis includes folders, defaults, and groups. Sanitized diagnostic projections and UI address detection remain centralized so export privacy checks and masking use the same complete private-IPv4 token rule.
+The transaction journal records the pre-write state of supported multi-file operations under the configuration mutation lock. Before using saved state, the next eligible request can finish rolling back an interrupted write. Native Docker start-order rollback verifies the current file against the interrupted operation's recorded writes, preserving newer native changes. FolderView3 Detect and Preview run read-only.
+
+Import planning and legacy-rule conversion reuse their established owners. Custom-icon reference analysis includes folders, defaults, and groups. The managed theme renderer checks the assembled CSS before persisting it. Sanitized diagnostic projections use fixed categories for Docker manager values and count keys, and the browser verifies the final bundle before download.
 
 ## Architectural decisions
 

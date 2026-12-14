@@ -30,7 +30,7 @@ No. Hide changes only FolderView row visibility. The folder, assignments, nested
 
 ## What is the safest import mode?
 
-**Merge safely** for most migrations. **Add new only** preserves all existing records. **Replace exactly** may delete destination folders and should be used only with a verified complete export.
+**Merge safely** works for most migrations. **Add new only** preserves existing records. **Replace exactly** may delete destination folders. Review its planned removals even when the source is a valid empty export. See [Import modes](Backup-Recovery-and-Migration#import-modes).
 
 ## Does Privacy secure the Unraid server?
 
@@ -75,6 +75,10 @@ FolderView Plus detected an unknown or future host surface and chose not to inje
 ## How do I back up everything?
 
 Copy the entire `/boot/config/plugins/folderview.plus` directory off-server. Environment export is portable configuration, but it does not contain uploaded custom-icon binaries, saved folder-template files, or local history. Type-specific snapshots remain useful for quick Docker/VM rollback.
+
+## What if Settings says saved configuration is unavailable?
+
+The plugin could not load folders or preferences for the affected type. Look in **Advanced → Diagnostics**, then check **Recovery** for a known-good backup before changing saved files. A failed configuration read can leave you with no folders shown even when the saved files are still present. See [Recover unavailable configuration](Backup-Recovery-and-Migration#recover-unavailable-configuration).
 
 ## Why did a scheduled backup show Skipped?
 

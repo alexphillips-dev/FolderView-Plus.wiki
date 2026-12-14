@@ -12,7 +12,7 @@ FolderView Plus enhances the Unraid Docker page without replacing container conf
 
 Changing views does not delete folder configuration. **Reset view** clears temporary toolbar filters and returns to the normal unfiltered state.
 
-Background status and preference refreshes preserve keyboard focus on the matching enabled toolbar control, including open View/Tools menu items. Use Arrow Down to open a focused menu, arrow keys to move, Enter to activate, and Escape to close it. Focus elsewhere on the page stays where you placed it.
+Use Arrow Down to open a focused View or Tools menu, arrow keys to move, Enter to activate, and Escape to close it. Escape restores focus to the menu trigger. Background status and preference refreshes preserve focus on the matching enabled toolbar control, including open menu items.
 
 > **Screenshot placeholder — Docker view menu**
 >
@@ -88,7 +88,7 @@ On a compatible Unraid host, FolderView Plus prefers the local Unraid GraphQL AP
 The ownership boundary is intentionally conservative:
 
 - Native Unraid/PHP inventory remains authoritative for which rows exist and for configuration metadata.
-- GraphQL enriches those known rows with current state by matching stable container name and ID evidence.
+- GraphQL enriches those known rows after verifying their container IDs. If a container returns with the same name and a different ID, its state and WebUI details remain separate from the previous container until the native inventory refreshes.
 - A lifecycle action first requests the affected container when the host supports targeted reads; periodic refresh uses the supported full-container query.
 - Native Unraid controls remain the action owner on the legacy Docker page. API availability does not replace host menus or create duplicate container rows.
 
@@ -98,7 +98,7 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 ## Docker actions
 
-Preview actions resolve the current container identity rather than relying on its position among hidden members. Renames and full/short IDs are reconciled only when unambiguous; ambiguous aliases are not guessed. If an action cannot resolve a current identity, refresh inventory and collect sanitized diagnostics rather than repeatedly submitting it.
+Preview actions verify the selected container against the current inventory, including when adjacent members are hidden. A renamed container keeps its saved assignment when its ID still identifies the same container. A same-named recreation can retain its assignment through a verified Dockerman user template or matching Compose project and service. A replacement without verified continuity stays separate from the saved assignment, custom actions and WebUI profiles. Review unavailable members in the folder editor. [Folder Management](Folder-Management#membership-and-display-ownership)
 
 Overlapping actions on different containers keep their own pending and completion state, including when responses finish out of order. A settled older action must not clear another container's pending indication. Capture page diagnostics while a stuck indicator is visible before refreshing.
 
@@ -116,11 +116,13 @@ Hover, focus, or tap a folder's running-count label for running, stopped, paused
 
 Activating a nested folder preview opens the regular folder menu without expanding its parent. Focus, Pin, Lock, and Hide show their active states; **Expand to folder** expands and scrolls only when selected. Applicable management actions, including Move to root, use the same guarded flow as other folder menus. Escape closes the menu and restores focus.
 
-> **Screenshot placeholder — current Docker feedback:** capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads in stable 2026.11.13.05.
+> **Screenshot placeholder — Docker folder feedback**
+>
+> Capture an active folder shortcut, nested-folder menu, pending row indicator, and dismissible failure details with fictional workloads.
 
 Eligible folder actions may start, stop, pause, resume, restart, or update members. Eligibility is calculated from current state and supported host actions; unsupported operations are hidden or disabled. Folder locks prevent accidental branch-level operations.
 
-Always review the selected scope. A folder action may operate on several containers.
+Always review the selected scope. A folder action may operate on several containers. The Docker menu's **Delete branch folders** action reviews the root and its descendants and saves a checkpoint before deleting the reviewed branch. [Delete a Docker folder branch](Folder-Management#delete-a-docker-folder-branch)
 
 Collapsed preview cards can expose quick icons for **Open WebUI**, **View logs**, and **Open Console** when the container and host support them. These controls act on the selected member, not the complete folder.
 
@@ -154,13 +156,15 @@ To use one, edit the Docker folder, open **WebUI Profiles**, add a uniquely name
 
 At launch time FolderView Plus resolves current runtime state and safe WebUI addresses instead of storing URLs in the profile. Only selected containers that are running, not paused, and currently expose a safe WebUI are opened. Stopped, paused, removed, or unavailable members stay selected for later but are skipped. If the browser blocks tabs, allow popups for the Unraid host and retry.
 
-Profiles can be duplicated, reordered, searched, or deleted. A Docker folder supports up to 100 profiles and each profile supports up to 250 selected members. Unique container renames are reconciled when possible; unresolved selections remain visible as unavailable so they can be repaired.
+Profiles can be duplicated, reordered, searched, or deleted. A Docker folder supports up to 100 profiles and each profile supports up to 250 selected members. A verified rename updates the saved selection. An unresolved selection remains unavailable for review in the editor.
+
+When the submenu opens to the side, its first profile aligns with the **Open WebUI profile** row where the viewport allows. On narrow screens it can open above or below that row and scroll within the available space. Use Arrow Right to enter the submenu from its focused parent item.
 
 Profiles follow folder clone, full export/import, backup, and restore. Generic settings copy/paste, templates, smart defaults, and saved folder defaults intentionally omit them because their member selections belong to one specific folder.
 
 > **Screenshot placeholder — Docker WebUI profile menu**
 >
-> Capture Open all WebUIs, Open WebUI profile with fictional profile names/ready counts, and Manage WebUI profiles. Use test containers and enable Privacy.
+> Capture Open all WebUIs, Open WebUI profile with fictional names and ready counts, and Manage WebUI profiles. Include the desktop side submenu and the phone layout in a native theme or Aurora. Use test containers and enable Privacy.
 
 ## Hide and restore folder rows
 
@@ -199,7 +203,7 @@ Click a folder icon to open its menu. In a Docker container preview, **Edit** is
 
 ### Save current order to Unraid
 
-In **FolderView**, open **Tools → Save current order to Unraid**. Review the flattened container list, including members of nested folders, then confirm. Unraid also sorts its native autostart list by this order. FolderView Plus reapplies its startup plan when a managed mode is active. Review the [startup plan](Docker-Start-Order#preview-synchronize-and-verify) afterward.
+In **FolderView**, open **Tools → Save current order to Unraid**. Review the flattened container list, including members of nested folders, then confirm. Unraid can also sort its native autostart list by this order. In a managed startup mode, FolderView Plus queues a separate synchronization. Reopen the startup plan afterward to verify the native sequence and waits. [Preview and verify startup order](Docker-Start-Order#preview-synchronize-and-verify)
 
 The save requires a complete, unchanged container list and Unraid order between preview and confirmation. FolderView Plus checks the stored order before confirming success. If it cannot verify the result, inspect Unraid’s order before trying again.
 
@@ -213,11 +217,11 @@ Command View is a FolderView-owned operational surface. Each folder card summari
 - **Open WebUIs** for eligible members.
 - **Edit** the folder.
 
-Branch commands include descendants. Review displayed eligible counts before continuing; locked or ineligible members remain excluded or disabled.
+Branch commands include descendants. Review displayed eligible counts before continuing. Locked or ineligible members remain excluded or disabled. On touch-capable devices, branch buttons, member cards, and member WebUI, console, and log controls have at least 44 px touch targets. Member actions wrap when space is limited.
 
 > **Screenshot placeholder — Docker Command View**
 >
-> Capture one branch card with state counts and the five command buttons. Use disposable test containers.
+> Capture a branch card with state counts and commands, plus the member shortcuts wrapping at smartphone width. Use disposable test containers.
 
 ## Status, health, and alerts
 
@@ -250,7 +254,7 @@ Do not force legacy selectors onto a native page. Capture diagnostics and check 
 5. Disable custom CSS/JS temporarily.
 6. Use Tools -> Capture page diagnostics before leaving the affected layout.
 7. Copy runtime-banner diagnostics before refreshing if an error is present.
-8. Run Settings Diagnostics, confirm the capture is fresh, and attach a sanitized bundle.
+8. Open Settings Diagnostics and confirm the capture timestamp before exporting a sanitized bundle. If the browser could not save the snapshot, allow storage for the Unraid site and take a fresh capture.
 
 An API fallback by itself is not data loss and normally requires no action. If runtime state appears stale, capture diagnostics before refreshing and include the aggregate API provider state in the report.
 

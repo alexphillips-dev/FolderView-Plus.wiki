@@ -8,11 +8,11 @@ The latest tagged release on `main` is supported. `dev` is best-effort prereleas
 
 The plugin manifest publishes MD5 for compatibility and SHA-256 as the security boundary for the core archive and icon pack. Packages include build metadata and an installed-runtime integrity manifest.
 
-Release builds use an explicit compression mode so the same package contents produce identical archive bytes on Windows and Linux. Release validation compares the published archive with independent rebuilds.
+Release builds use staged Git file content and a fixed compression mode. Text uses the staged line endings, and binary or byte-preserved files retain their exact contents. Release validation compares the published archive with independent rebuilds.
 
-Diagnostics can report missing files, modified content, unexpected executable/runtime files, unreadable files, and changed modes. Integrity checking is detection-only: FolderView Plus does not silently overwrite findings.
+Diagnostics checks installed runtime files, including executable localization PHP such as the language registry and browser loader. It can report missing files, modified content, unexpected runtime files, unreadable files, and changed modes. Integrity checking reports findings for review. See [installed runtime integrity](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/security/RUNTIME_INTEGRITY.md).
 
-Installation/update cleanup is a separate, explicit step limited to named retired package-owned scripts. Stable **2026.10.27.05** removes the old Docker geometry script when present, clearing that known leftover finding automatically. It preserves current runtime and persistent data, and does not ignore or delete unrelated unexpected files. A healthy clean extraction alone is not proof of an upgrade path; the cleanup has a regression covering an older installed file and repeated updates.
+Installation/update cleanup is a separate, explicit step limited to named retired package-owned scripts. Stable **2026.10.27.05** removes the old Docker geometry script when present, clearing that known leftover finding automatically. Upgrading from dev **2026.12.14.02** also removes the superseded membership script. The cleanup preserves current runtime files, persistent data, and unrelated files so the integrity check can report them. A healthy clean extraction alone is not proof of an upgrade path; the cleanup has a regression covering an older installed file and repeated updates.
 
 When updating, the installer keeps the verified core and icon archives needed by the currently registered manifest until the replacement is ready. A rollback attempts to restore a verified package and its scheduled-backup registration. Use the [installation guide](Installation-and-Upgrades) for version and channel checks or to reinstall a specific stable build.
 
@@ -32,6 +32,8 @@ Stable publication requires successful exact-candidate functional, vulnerability
 The main-to-dev planning workflow has read-only permissions and checks out trusted main. It accepts only successful same-repository main push or manual publication events and rejects a stale triggering commit before running repository scripts; event-provided commits are never used as checkout targets.
 
 ## Continuous security monitoring
+
+The generated CycloneDX inventory records the immutable CodeQL and setup-node Action revisions and the patched development-only minimatch override.
 
 Stable **2026.12.02.02** refreshes the CodeQL Action pin and the development dependencies `fast-check` and `cross-spawn`, with an updated CycloneDX inventory.
 
@@ -58,17 +60,25 @@ Plugin-owned mutations use POST, an install-specific request marker/token, same-
 
 Unraid's page CSRF token remains separate from the plugin token and one-time nonce. Missing page security information blocks writes and asks you to refresh the logged-in webGUI. Credentials are attached only to the current origin. Docker folder saves wait for protected order synchronization before leaving the editor.
 
-Custom icons use form requests with a 16 MiB file cap. Larger icons transfer as individually authorized parts into private, bounded staging; only a complete transfer enters image/SVG validation and atomic storage. Empty responses, timeouts, and security failures stop the operation without automatically replaying a write. Cancelled partial uploads expire after five minutes and are cleaned on a subsequent chunked upload.
+Custom icons use form requests with a 16 MiB file cap. PNG and JPEG uploads also have a combined width-times-height limit of 16,777,216 pixels, checked before image decoding. Larger icons transfer as individually authorized parts into private, bounded staging; only a complete transfer enters image/SVG validation and atomic storage. Empty responses, timeouts, and security failures stop the operation without automatically replaying a write. Cancelled partial uploads expire after five minutes and are cleaned on a subsequent chunked upload.
 
 Durable-storage writes reject unsafe path components before creating directories or files. Imports, restores, and appearance changes stop before mutation if required rollback capture is unsafe. Failed configuration saves compensate configuration and revision writes; incomplete rollback is reported so recovery evidence can be preserved. These checks do not require a configuration migration.
 
-Managed-theme safety checks inspect CSS escape spellings as well as ordinary syntax and reject external-network imports/URLs and executable legacy constructs. Theme source-subdirectory and icon directory checks enforce their exact boundaries. Unsafe symlinked icon-pack cache roots fail installation instead of being reused. Preserve the precise error and investigate the path finding; do not bypass these checks by weakening permissions or editing package hashes.
+Managed-theme safety checks inspect CSS escape spellings as well as ordinary syntax and reject external-network imports/URLs and executable legacy constructs. The Theme Workspace checks the assembled stylesheet before saving it and keeps imported display metadata out of generated CSS. If the saved workspace and last-good copy are both unreadable, it reports the failure and preserves the existing generated stylesheets. Theme source-subdirectory and icon directory checks enforce their exact boundaries. Unsafe symlinked icon-pack cache roots fail installation instead of being reused. Preserve the precise error and investigate the path finding; do not bypass these checks by weakening permissions or editing package hashes.
 
 FolderView Plus supports a TLS-terminating reverse proxy without disabling those controls. The proxy must provide one coherent `Host`, `X-Forwarded-Host`, `X-Forwarded-Proto`, and `X-Forwarded-Port` authority. The forwarded hostname must match the browser-facing host, the protocol must be `http` or `https`, and any explicit forwarded-host port must match the forwarded port. Partial, repeated, malformed, conflicting, or spoofed values fail closed.
 
 Standard LinuxServer SWAG `proxy.conf` supplies the required headers. Do not inject `X-FV-Request`, remove browser `Origin`/`Referer` headers, or disable the request guard; the FolderView Plus request client supplies its own marker. See [Troubleshooting](Troubleshooting#reverse-proxy-actions-say-blocked-by-request-guard) for the supported configuration and diagnostic flow.
 
-Ephemeral nonce/rate state lives under `/var/run/folderview.plus` and resets on reboot. Security audit entries deliberately omit names, paths, addresses, URLs, payloads, tokens, and nonces.
+The scheduled-backup script runs from the command line. **Run scheduler now** in Settings uses a guarded POST. Both paths use the backup lifecycle lock. Update checks fetch the configured stable or dev channel manifest from GitHub, with bounded response size and read time.
+
+## Security audit and operational logs
+
+Ephemeral nonce and rate-limit state lives under `/var/run/folderview.plus` and resets on reboot. Security audit entries omit names, paths, addresses, URLs, payloads, tokens, and nonces.
+
+Before appending an event or rotating the 200-event history, the plugin verifies the retained event chain. A verification failure preserves the existing records, pauses new audit entries, and raises a critical issue in Diagnostics. Authorized configuration recovery remains available. Preserve the records when investigating the finding.
+
+The private API exception log at `/var/run/folderview.plus/api-error.log` records timestamps, HTTP status, a bounded audit category, and hashed request correlations. It starts over when adding another record would exceed 128 KiB. Raw exception messages and request values are excluded.
 
 ## Secure administration practices
 
