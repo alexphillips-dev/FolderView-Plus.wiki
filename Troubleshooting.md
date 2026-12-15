@@ -183,14 +183,14 @@ An explanatory empty preview can be correct when every member is intentionally e
 
 1. Confirm the folder's Preview **Context** is **Default** or **Advanced**, then record which mode fails.
 2. Hard-refresh after updating FolderView Plus.
-3. Test the icon, status, and remaining card surface in both the first visible preview row and any affected later row. An editable name opens the native container editor instead of the menu; a container without a native Edit action retains a non-editable name.
-4. Test Enter on the editable name link and Enter/Space on the focused menu control. Advanced popup behavior follows its configured mode.
+3. In **Default** context, test the icon, status, and remaining card surface in the first visible preview row and any affected later row. Press Enter or Space on the focused menu control. Click an editable name or focus it and press Enter to open **Update Container**. Containers without a native Edit action have plain-text names.
+4. In **Advanced** context, use the configured popup trigger. In a one-row parent preview with a separate icon, use the icon to open the popup. Click an editable name or focus it and press Enter to open **Update Container**.
 5. Confirm WebUI, logs, and console quick actions still perform only their own action.
 6. Repeat with Unraid Basic View and Advanced View, and note whether the affected folder has child folders.
 7. Leave Preview Rows set to the failing value (`1`, `2`, `3`, `4`, or `Unlimited`) while reproducing.
 8. Navigate to Settings and export a sanitized support bundle.
 
-Inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful record shows the row mode/position, binding and handler-integrity counts, activation category, input method, and dispatch outcome. If it reports `available: false`, return to Docker, reproduce once after the hard refresh, and export again without changing the Unraid hostname or access method.
+For **Default** context, inspect `uiTelemetry.dockerDiagnostics.previewContextBridge`. A successful record shows the row mode/position, binding and handler-integrity counts, activation category, input method, and dispatch outcome. If it reports `available: false`, return to Docker, reproduce once after the hard refresh, and export again without changing the Unraid hostname or access method.
 
 ## Defaults, hover, grayscale, and mixed ordering
 

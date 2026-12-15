@@ -130,9 +130,9 @@ The folder editor's **Context** setting controls what happens when the rest of a
 
 - **None** leaves the preview without a container context action.
 - **Default** keeps native container actions separate. An editable preview name opens the original Unraid container editor; Enter activates its link. The icon, status, and remaining card surface open the original native menu, with Enter/Space on its focused menu control. Containers without a native Edit action, such as unsupported Compose/no-template rows, retain a non-editable name. The bridge uses Unraid's current original controls and does not copy host IDs or inline handlers into the preview.
-- **Advanced** uses the FolderView Plus graph/context behavior configured in the editor.
+- **Advanced** uses the popup trigger configured in the folder editor. In a one-row parent preview with a separate icon, the icon opens the popup. Click an editable container name or focus it and press Enter to open Unraid’s **Update Container** page.
 
-Preview Rows `2`, `3`, `4`, and `Unlimited` preserve the name/menu distinction in every visible row, including Expand/Scroll overflow and nested-folder previews. WebUI, logs, console, and other quick actions remain separate and do not open the container menu. Advanced preview behavior keeps its configured popup/graph interaction.
+With **Default** context, Preview Rows `2`, `3`, `4`, and `Unlimited` preserve separate name and menu actions in every visible row, including Expand/Scroll overflow and nested-folder previews.
 
 ## Clone and copy folder settings
 

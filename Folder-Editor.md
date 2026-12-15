@@ -81,7 +81,9 @@ VM previews use live VM state.
 
 Preview WebUI and console are Docker-only where the host supports them. Logs remain subject to current runtime capability.
 
-For an advanced Docker popup without clicking, select **Preview Context -> Advanced** and **Activation mode -> Hover**, then hover a member's preview icon/name. Mouse hover works on computers with both a touchscreen and a fine pointer; touch-only devices use tap/click. **Show preview only on hover** controls preview visibility and is a separate option.
+To open the Advanced Docker popup on hover, select **Preview Context -> Advanced** and **Activation mode -> Hover**, then hover the preview’s popup trigger. In a one-row parent preview with a separate icon, hover the icon to open the popup. Click an editable name or focus it and press Enter to open **Update Container**.
+
+Mouse hover works on computers with a touchscreen and a fine pointer. Touch-only devices open the popup with a tap. **Show preview only on hover** controls when the preview is visible.
 
 **Preview status -> Grayscale stopped icons** works in both **Icon and label** and **Only icon (clean)** modes. Keep **Preview icon grayscale** off to leave running members colored; that separate switch makes every preview icon gray. These controls apply to member preview icons, not the folder icon itself.
 
