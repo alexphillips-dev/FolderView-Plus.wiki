@@ -64,7 +64,9 @@ Uploaded icons live in `/boot/config/plugins/folderview.plus/images/custom` and 
 | Optimized maximum dimension | 1,024 px where optimization applies |
 | Upload rate | 24 uploads per minute |
 
-Identical-file deduplication normally reuses the existing icon. A matching filename offers **Keep both**, **Replace**, or **Cancel**. Replace updates that file for existing references. Renaming is refused while an icon is referenced by Docker or VM folders, saved folder defaults, custom folder groups, or the current editor selection. Remove or replace those references and choose another editor icon before renaming. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
+FolderView Plus can reuse an identical upload when both the saved icon and the active copy match the uploaded file. The manager checks file contents even when the name, size and timestamp are unchanged. A matching filename offers **Keep both**, **Replace**, or **Cancel**. Replace updates that file for existing references.
+
+Renaming is refused while an icon is referenced by Docker or VM folders, saved folder defaults, custom folder groups, or the current editor selection. Remove or replace those references and choose another editor icon before renaming. An icon still referenced by folders cannot be deleted until those references are changed or repaired.
 
 Use **Upload** in **My uploads**. A successful upload previews the icon; choose **Use icon**, then save the folder to persist it. Picker cancellation keeps the uploaded file. Cards show file size/dimensions with reference count or unused status on a separate line, followed by reference, rename, and delete controls. Deleting that unused selected icon returns the icon field, heading, icon panel, and live preview to the default folder icon. A different icon chosen while deletion is pending is preserved. Failed or cancelled deletion leaves the selection intact.
 

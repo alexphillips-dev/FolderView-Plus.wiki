@@ -6,6 +6,8 @@ The coordinated FolderView3 migration previews folders, rules, defaults, startup
 
 Open **Advanced -> Recovery -> Additional tools** and choose **Detect installed FolderView3** or **Preview FolderView3 export**. A complete version-1 backup selected in Basic Docker/VM Import or Recovery Import Environment is routed to this full migration. Setup Assistant accepts per-type exports and directs complete backups to Recovery. Older stable releases without these controls require updating first.
 
+Settings loads the migration tools when you first use them. If a download fails, try the same detection or preview action again. If the page asks you to reload Settings, reload and create a fresh preview.
+
 Keep the original full export and configuration directory. A normal full export omits icon/script files, native Docker autostart, and native organizer registry data; older exports may omit plugin startup settings too. Review warnings and verify those resources locally before removing the old plugin. Only one folder-rendering plugin should own runtime pages.
 
 ## Before you begin
@@ -79,7 +81,7 @@ Apply performs one coordinated transaction:
 5. Reads the saved state back and verifies it.
 6. Rolls back if commit or verification fails.
 
-Cancellation writes nothing. Apply checks source and destination again under the mutation lock. A successful apply refreshes Settings and Recovery; reload already-open Docker, VM, and Dashboard pages. Normal failures attempt automatic restoration and retain recovery evidence. If a process stops during Apply, the next request that opens saved configuration attempts to recover the interrupted transaction. Review Diagnostics and verify both folder types, appearance, and any native startup changes before retrying. If the expected layout is still missing and Recovery is available, review the pre-migration global checkpoint. If Recovery remains blocked, keep the saved files and collect Diagnostics before further changes. Review native startup separately if it was edited again after the interruption.
+Cancellation writes nothing. Apply checks the source and destination again before saving. A successful apply refreshes Settings and Recovery. Reload any open Docker, VM, and Dashboard pages. If migration was saved but refresh failed, reload Settings and check the result before taking further action.
 
 Before applying, let edits on the Settings page finish saving. If a completed save changes what you reviewed, open a new migration preview. An edit from an older tab can be refused after a successful restore or environment import. Reopen it against the restored configuration before changing it. The Logs workspace records localized validation, stale-preview, capture, write, verification, and restoration outcomes. A diagnostics failure does not determine whether a configuration write succeeds. Raw backups and migration reports can contain private information.
 
@@ -99,6 +101,12 @@ Before applying, let edits on the Settings page finish saving. If a completed sa
 8. Run Diagnostics and create a fresh manual snapshot.
 9. Verify inherited settings, overflow, separators, update highlighting, hidden members, and returning/renamed VMs. Inspect inactive appearance and confirm icon/script files exist locally.
 10. Verify persistence after navigation/reload. Check native startup during a planned maintenance window only after reviewing the intended order and enablement. These live-host checks are owner/tester acceptance; automated fixtures do not establish them.
+
+## Recover a migration
+
+If Apply fails, FolderView Plus attempts to restore the previous configuration. After an interruption, the next request that opens saved configuration attempts recovery. Check Diagnostics, both folder types, appearance and native Docker startup settings before retrying.
+
+If the layout is still wrong, open **Advanced → Recovery → Additional tools → Rollback checkpoint**. Select the **FolderView3** entry from immediately before the migration. Verify its timestamp and filename, then choose **Restore**. [Review the restore scope](Backup-Recovery-and-Migration#review-the-restore-scope) for both types, especially whether it will replace native autostart entries and waits. Check for later manual edits before confirming. If Recovery is blocked, preserve the saved files and collect Diagnostics before further changes.
 
 ## When to use normal import instead
 

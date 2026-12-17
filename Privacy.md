@@ -30,6 +30,8 @@ VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, interfac
 
 When enabled, FolderView Plus applies masking to supported rendered text, copied text, labels, tooltips, action/menu content, link targets, and rows observed after initial load. It does not rewrite Docker or VM configuration.
 
+With Docker Privacy and **Mask names and icons** enabled, [Save current order to Unraid](Docker#save-current-order-to-unraid) uses numbered labels for containers and folders. If the preview is incomplete, the warning omits missing container names. The numbers refer to that preview only. To check individual names, cancel the preview, stop screen sharing and reopen it with masking off.
+
 ## Custom Docker title and fonts
 
 The optional custom Docker page title is hidden while Privacy and **Mask names and icons** are enabled. Its 18 bundled fonts are served by the Unraid host; the font picker does not request external font services. Use fictional title text when capturing Settings, because configuration controls themselves are not a replacement for privacy review.
@@ -79,7 +81,7 @@ Browser metadata includes a normalized browser family and reported numeric versi
 
 Review the preview before export. Sanitization is allowlist-based, but no automated process can understand every value a user may consider sensitive.
 
-Stable **2026.10.30.05** preserves version numbers in sanitized diagnostic messages and avoids false private-IP findings from date-based versions. Actual complete private IPv4 addresses remain detected and masked. Sanitized missing-icon references and unrecognized diagnostic-history fields are also redacted, retaining useful counts and within-bundle correlations. Export a fresh bundle after updating; previously downloaded files are unchanged.
+FolderView Plus preserves version numbers in sanitized diagnostic messages and avoids false private-IP findings from date-based versions. Actual complete private IPv4 addresses remain detected and masked. Sanitized missing-icon references and unrecognized diagnostic-history fields are also redacted, retaining useful counts and within-bundle correlations. Export a fresh bundle after updating; previously downloaded files are unchanged.
 
 Keep configuration and environment exports private. They can contain host-specific settings.
 

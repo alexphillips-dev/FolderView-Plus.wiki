@@ -13,6 +13,8 @@ Use **Preconfigured groups** for the setup wizard's categories and Smart suggest
 
 Use **My groups** to save your own named collection of folder names and icons. **Save group** stores the template without creating folders. Reopen it under **Saved groups** to edit or deploy it. Deleting a saved group leaves deployed folders intact. Docker and VM groups are stored separately on the server, with up to 30 groups per type and 50 folders per group. Groups create root folders using the existing creation defaults and do not copy member assignments.
 
+Use a unique group name and distinct folder names within the group. Changing only the letter case can still count as a duplicate. Group names allow up to 64 UTF-8 bytes and folder names up to 160. Some characters use several bytes, so shorten the name if the editor flags its length.
+
 > **Screenshot placeholder — current Basic folder management**
 >
 > Capture the Docker and VM folder list, direct-member and child counts, compact toolbar, Add folder/group popup, and Edit folder defaults link. Include a parent with no direct members and a populated child while Hide Empty Folders is enabled.
@@ -72,6 +74,8 @@ The Docker folder menu's **Move to root** action updates the hierarchy immediate
 
 Collapsed previews can include selected direct members and child-folder summaries without changing actual membership. You can control preview depth, member inclusion, icon/label/status/action visibility, and child folder inclusion.
 
+Large Docker and VM previews outside the visible area can wait until you scroll near the folder or interact with it. The member count and folder actions remain available.
+
 If every member is excluded from preview, the UI shows an explanatory empty state. Expanding the folder still reveals native rows.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/docker-folders.png" alt="Folders on the Docker runtime page"></p>
@@ -86,7 +90,7 @@ The action sheet is context-sensitive. Depending on type, state, lock, hierarchy
 - Clone, export branch, import into branch, scan, repair, or delete.
 - Copy folder ID for diagnostics or advanced integrations.
 
-Review destructive confirmations and check the full branch scope before running a folder action.
+Review destructive confirmations and check the full branch scope before running a folder action. If the folder changed while you were reviewing a deletion, refresh the list and review the current folder again before confirming.
 
 ### Delete a Docker folder branch
 
@@ -103,7 +107,9 @@ Deleting folders leaves their containers and application data in Unraid. To remo
 
 ## Clone and copy folder settings
 
-On Docker, open a folder's **Clone** menu:
+On the VMs page, choose **Clone → Clone folder** to keep the source folder’s saved assignments. Check **Members** in the clone. A VM assigned to both folders still appears as a native row under one [display owner](#membership-and-display-ownership).
+
+The Docker **Clone** menu offers these choices.
 
 - **Clone folder** uses the existing full-folder clone workflow and suggests an unused copy name. A full clone preserves saved member references, including temporarily unavailable members, and child-folder order.
 - **Clone settings only** creates an empty folder with the source appearance, layout/previews, and behavior. It omits members, matching rules, custom actions, and member-specific WebUI profiles.

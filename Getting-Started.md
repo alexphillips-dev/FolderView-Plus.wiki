@@ -17,7 +17,7 @@ Everyday preference changes save automatically. Imports, restores, bulk changes,
 
 ### Guided route
 
-Select **Setup Assistant**. It detects whether you already have folder data, offers Guided or Expert detail, previews the plan, and waits for approval before applying changes. See [Setup Assistant](Setup-Assistant).
+Select **Setup Assistant**. Choose Guided or Expert detail and review the proposed folders and member moves. If you enable Smart auto-assign, check the proposed destinations before selecting **Apply setup**. Uncertain matches stay where they are. See [Setup Assistant](Setup-Assistant).
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/wizard.png" alt="FolderView Plus Setup Assistant"></p>
 
@@ -36,7 +36,7 @@ Good starter folders include Media, Network, Home Automation, Databases, Develop
 Open each relevant surface:
 
 - **Docker:** confirm containers appear under the intended folders. Use the View menu to compare FolderView with Host list.
-- **VMs:** confirm VM membership, order, and actions.
+- On **VMs**, check membership and order. Collapse every folder and confirm the names, previews and Autostart switches stay aligned. Expand a folder again to check its actions.
 - **Dashboard:** confirm the same Docker and VM folders appear in their widgets.
 
 Expand and collapse every new folder. If you use nested folders, verify both direct members and child folders. Runtime pages are the final behavior check; the folder editor preview is a design preview.

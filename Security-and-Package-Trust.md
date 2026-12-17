@@ -8,7 +8,7 @@ The latest tagged release on `main` is supported. `dev` is best-effort prereleas
 
 The plugin manifest publishes MD5 for compatibility and SHA-256 as the security boundary for the core archive and icon pack. Packages include build metadata and an installed-runtime integrity manifest.
 
-Release builds use staged Git file content and a fixed compression mode. Text uses the staged line endings, and binary or byte-preserved files retain their exact contents. Release validation compares the published archive with independent rebuilds.
+Release validation compares the complete core archive with the expected package built from the staged Git files and generated metadata. It checks paths, file contents, permissions and ownership, then compares independent rebuilds with the release archive. On Unraid, verify the installed version and use **Advanced → Diagnostics → Storage and paths** to investigate changes to installed files.
 
 Diagnostics checks installed runtime files, including executable localization PHP such as the language registry and browser loader. It can report missing files, modified content, unexpected runtime files, unreadable files, and changed modes. Integrity checking reports findings for review. See [installed runtime integrity](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/security/RUNTIME_INTEGRITY.md).
 
@@ -70,7 +70,9 @@ FolderView Plus supports a TLS-terminating reverse proxy without disabling those
 
 Standard LinuxServer SWAG `proxy.conf` supplies the required headers. Do not inject `X-FV-Request`, remove browser `Origin`/`Referer` headers, or disable the request guard; the FolderView Plus request client supplies its own marker. See [Troubleshooting](Troubleshooting#reverse-proxy-actions-say-blocked-by-request-guard) for the supported configuration and diagnostic flow.
 
-The scheduled-backup script runs from the command line. **Run scheduler now** in Settings uses a guarded POST. Both paths use the backup lifecycle lock. Update checks fetch the configured stable or dev channel manifest from GitHub, with bounded response size and read time.
+The scheduled-backup script runs from the command line. **Run scheduler now** in Settings uses a guarded POST. Configuration saves and backups coordinate with installation and removal so a request from a stale page cannot recreate the configuration after removal. If an operation reports a busy configuration, wait for the active task to finish and check the saved state before retrying.
+
+Update checks fetch the configured stable or dev manifest from GitHub with a limit on response size and read time. A missing, repeated or invalid version declaration causes the check to fail. Keep the verified archives for rollback and follow [normal update guidance](Installation-and-Upgrades#normal-updates).
 
 ## Security audit and operational logs
 

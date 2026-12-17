@@ -54,19 +54,15 @@ Use the latest stable main release for normal updates. Confirm the installed ver
 4. Reload affected pages. Use `Ctrl+F5` if stale JavaScript or CSS is suspected.
 5. Verify Settings, Docker, VMs, Dashboard, privacy choices, custom icons, rules, and start order.
 
-A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves persistent configuration under `/boot/config/plugins/folderview.plus`. If an update overlaps a scheduled backup or **Run scheduler now**, wait for installation to finish before retrying the check.
+A normal update replaces runtime files under `/usr/local/emhttp/plugins/folderview.plus` and preserves configuration under `/boot/config/plugins/folderview.plus`. Finish saving changes and let any scheduled backup or **Run scheduler now** complete before updating. If the installer or Settings reports that the configuration is busy, wait for the other operation to finish. Check the installed version and saved changes before retrying. Leave lock files and package archives in place.
 
 After upgrading from **2026.12.02.02**, verify both folder types and open **Advanced → Recovery** to confirm saved snapshots are still listed. If Settings reports unavailable configuration, preserve the saved files and follow [Recover unavailable configuration](Backup-Recovery-and-Migration#recover-unavailable-configuration).
 
 The update installer removes the retired `scripts/docker.runtime.layout-geometry.js` from the installed runtime when it is present. This clears the known leftover-file integrity warning automatically; users do not need a terminal cleanup command. Later updates safely do nothing for an absent file. Current diagnostics and saved data remain intact, and unrelated unexpected files still require investigation. See [Storage and paths](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
-Settings also provides an in-plugin update check that reports installed/remote versions, manifest source, request status, and timing. The **What Changed** panel shows categorized notes for the installed version and can be dismissed without changing the installation.
+In **Advanced → Diagnostics**, run the health check and review **Update check**. If an update is available, the card lists the installed and available versions. **What changed** shows release notes for the installed version. Dismissing the notes leaves the installation unchanged.
 
-### Force-refresh helper
-
-The development update tools can prepare a maintainer-directed force-refresh install script. It removes cached `folderview.plus-*.txz` package files, downloads a cache-busted copy of the configured manifest, runs `installplg`, and prints the installed version.
-
-This is not a routine update path. Use it only when a maintainer is diagnosing a stale development manifest/package cache, review the generated manifest URL, and copy the persistent plugin directory first when recovery risk exists.
+If the update check reports a missing or invalid version, verify the installed channel and retry the check later. A failed check leaves the available version unknown. Keep the cached packages needed for rollback. Use the [Plugin Manager reinstall procedure](#install-a-same-or-older-version) for an intentional reinstall.
 
 ## “Not reinstalling same version”
 
@@ -136,7 +132,7 @@ When installing a local manifest, keep the exact filename `folderview.plus.plg` 
 
 ## Upgrade notes for 2026.11.13.05
 
-Use the stable main URL and confirm **2026.11.13.05** after installation. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats. No uninstall, configuration reset, or manual migration is required for these corrections.
+These checks apply when upgrading from a release older than **2026.11.13.05**. Install the latest stable update and confirm its version. Hard-refresh Settings, Docker, VMs, Dashboard, and any open folder editor. Normal updates preserve saved folders, preferences, rules, icons, profiles, and backup formats.
 
 Check the workflows you use:
 

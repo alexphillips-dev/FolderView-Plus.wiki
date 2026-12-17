@@ -24,7 +24,8 @@
 | Rule template | Builder for a common ordered Include/Exclude matcher. |
 | Saved folder template | Reusable folder settings stored separately for Docker or VMs; not a backup. |
 | Setup Assistant preset | Browser-local wizard choices; not server configuration. |
-| Snapshot | Stored Docker/VM recovery point under persistent plugin configuration. |
+| Snapshot | Recovery point for Docker or VMs. Review the saved preferences and any template count before restoring. |
+| Rollback checkpoint | A recovery point covering both folder types and Theme Workspace. Check whether the [restore confirmation](Backup-Recovery-and-Migration#review-the-restore-scope) also lists native Docker startup changes. |
 | Environment export | Portable JSON containing Docker/VM folders and preferences plus Theme Workspace. It excludes custom-icon binaries, saved folder templates, and history. Sensitive by design. |
 | Safety snapshot | Backup created before a supported destructive action such as deleting a Docker folder branch. |
 | Logs | Advanced browser-local action and selected recovery-event feed: up to 100 entries for 30 days. Replaces the former Settings Activity Center. |

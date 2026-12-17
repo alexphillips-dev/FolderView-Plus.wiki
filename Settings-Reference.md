@@ -11,11 +11,17 @@ Search supports non-Latin text, including vowel marks in Bengali and Devanagari.
 | Basic | Everyday Docker/VM folder lists, search, filters, sorting, add, import, export, clear, folder defaults, view/display preferences, and Setup Assistant. |
 | Advanced | Workflows: Operations, Bulk assignment, Rules, Docker start order. Appearance: Themes, then Appearance. Support: Recovery, Diagnostics, Logs. |
 
-Preferences save automatically. Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
+Preferences save automatically. If one save fails, unrelated queued edits can still finish. Check the affected value before retrying. If another tab changed pins or custom import presets, review the latest saved list before reapplying your edit.
+
+Operations that can replace or delete configuration use a separate preview, confirmation, safety backup, or progress flow.
 
 Background reloads preserve pending folder-tree choices and newer Appearance drafts. Wait for a folder-order save to finish before leaving. If you reload or leave during a pending reorder, the browser can prompt you to stay on the page.
 
 On initial loading, saved folder tables are prepared first. Background Docker/VM inventory enrichment waits for core bootstrap, then for localization to settle or its bounded fallback wait to expire. Saved folders and assignments stay visible while live counts, status, and inventory-dependent details load. Explicit manual and diagnostic refreshes wait for current runtime data. If a startup script times out, use **Reload page** or refresh the browser to start a new loading attempt. **Try loading again** is available for some startup failures.
+
+Setup Assistant, Bulk assignment and the FolderView3 migration tools load when needed. If a download fails, the rest of Settings stays available. In Bulk assignment, use **Retry** when offered. For Setup Assistant, open it again. For FolderView3, repeat detection or preview. If prompted to **Reload page**, let pending saves finish first.
+
+Advanced sections reuse recent results when you switch tabs. If a section reports an incomplete load, refresh the affected data before relying on its counts or making changes.
 
 On desktop, select a section from the grouped left navigation rail. On a phone, use the section picker above the content. Sections show their full contents; old Compact/Expand section controls are removed.
 
@@ -27,8 +33,8 @@ On desktop, select a section from the grouped left navigation rail. On a phone, 
 
 Each type has its own folder map and preferences.
 
-- **Search folders:** filters the visible Settings table without deleting anything.
-- **Filters/View settings:** opens layout, badges, runtime, defaults, Dashboard, health, privacy, and column controls.
+- **Search folders:** narrows the table while keeping matching rows, controls and keyboard focus in place. Clear the search to see other rows allowed by the current filters.
+- **Filters and view settings:** opens layout, badges, runtime, defaults, Dashboard, health, privacy, and column controls.
 - **Add folder/group:** creates one folder, preconfigured groups, or your own saved group of folder names and icons. Open a created folder's editor for its hierarchy, membership, and other settings. See [Create a folder](Folder-Management#create-a-folder).
 - **Setup Assistant:** starts guided setup or migration.
 - **Export all:** downloads the selected type's configuration.
@@ -48,7 +54,7 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 
 | Group | Setting | Default / choices | What it changes |
 | --- | --- | --- | --- |
-| Layout | Application/name width | Compact, Standard, Wide | Space reserved for names on runtime pages. |
+| Layout | Application width | Compact, Standard (default), Wide | Sets the starting width for names on runtime pages. The VM column can grow to fit its labels. |
 | Layout | Hide empty folders | Off | In Manage Folders, hides a folder only when it and every descendant have no effective containers or VMs. Populated child branches keep their ancestors visible. |
 | Layout | Docker row placement | Folders first / Saved Docker order | Places standalone containers below the tree by default, or follows saved Docker folder and container positions. |
 | Layout | Group unassigned items | Off, separately for Docker and VMs | Shows a collapsible Unassigned items group on the runtime page and the matching Dashboard tile. |
@@ -59,12 +65,12 @@ Each Basic source has a responsive toolbar with search, sort, Add Folder Group, 
 | Badges | Running | On | Shows the running status indicator. |
 | Badges | Stopped | On | Shows the stopped status indicator. The one-time migration introduced in 2026.10.20.11 enables it when older Docker/VM preferences first load; it does not repeat on every update, and later opt-outs remain saved. |
 | Badges | Updates | Docker only, on | Shows update availability. |
-| Runtime | Live refresh | Off | Periodically reconciles runtime state. |
+| Runtime | Live auto-refresh | Off | Periodically reconciles runtime state. |
 | Runtime | Refresh interval | 20 seconds, range 10–300 | Frequency when live refresh is enabled. |
-| Runtime | Performance profile | Standard, Adaptive, Maximum | Motion, preview, refresh, and restoration safeguards. |
-| Runtime | Lazy preview | Off | Defers heavier preview work beyond a threshold. |
-| Runtime | Lazy threshold | 30, range 10–200 | Folder/member scale at which lazy preview begins. |
-| Runtime | Theme compatibility | Auto, Host, Safe, High contrast | How runtime colors/tokens are resolved. |
+| Runtime | Performance profile | Standard (default), Adaptive, Maximum performance | Motion, preview, refresh, and restoration safeguards. |
+| Runtime | Defer large previews | Off | [Loads large Docker and VM previews as they approach the screen](Compatibility-and-Performance#deferred-previews). A performance profile can also enable this behavior. |
+| Runtime | Preview threshold | 30, range 10–200 | Minimum member count for a folder to qualify. |
+| Runtime | Theme fallback mode | Auto, Force host theme, Force safe palette, High contrast safe | How the page chooses its colors. |
 
 Docker also provides `FolderView`, `Host list`, and `Command` page-view modes. The eight-card Docker grid keeps title appearance in **Layout** and status calculation/detail, attention, warning, empty-folder, and badge controls in **Status and badges**. Other cards remain Runtime, Folder defaults, Dashboard, Health summary & Docker scoring, Privacy masking, and Columns.
 
@@ -72,7 +78,7 @@ All badge types are enabled for a new configuration. Existing Running and Docker
 
 **Docker row placement** is a display option. [Save current order to Unraid](Docker#save-current-order-to-unraid) is a separate Docker action that requires a preview and confirmation. If Settings reports that Docker start-order synchronization is queued or failed after saving, your folder order is already recorded. Review the [startup preview](Docker-Start-Order#preview-synchronize-and-verify) before retrying synchronization.
 
-A VM with an unknown runtime state contributes to neither the paused nor the stopped count. Lifecycle actions skip it until the state can be verified.
+The VM **Running** count excludes paused guests. A VM with an unknown runtime state contributes to neither the paused nor the stopped count. Lifecycle actions skip it until the state can be verified.
 
 ## Custom Docker page title
 
@@ -88,7 +94,7 @@ The font picker offers 22 choices, including 18 bundled fonts, and displays each
 
 ## Dashboard settings
 
-Docker and VM widgets support Classic, Legacy, Full Width, Accordion, Inset, Compact Matrix, and Embossed layouts. Controls also cover expand toggle, dimmed collapsed cards, folder labels, and privacy masks. Docker additionally supports native or advanced preview context, click or hover trigger, graph selection, and graph time window. Choosing graph **None** stays selected after saving and reopening Settings.
+Docker and VM widgets support Classic, Legacy, Fullwidth, Accordion, Inset, Compact Matrix, and Embossed layouts. Controls also cover expand toggle, dimmed collapsed cards, folder labels, and privacy masks. Docker additionally supports native or advanced preview context, click or hover trigger, graph selection, and graph time window. Choosing graph **None** stays selected after saving and reopening Settings.
 
 ## Health settings
 
@@ -137,7 +143,11 @@ When due, a scheduled check saves only changed folders/preferences relative to t
 
 Saving defaults replaces the complete saved starting profile; clearing defaults removes it for future folders. **Apply to all** reports Updated, Unchanged, and Skipped counts, including a no-op with zero updates.
 
-Restore Latest skips zero-folder snapshots. Direct restore remains available when an empty selected snapshot is intentionally required. If saved Docker or VM configuration cannot be read, the affected folder controls become unavailable and automatic setup stays closed. Open **Recovery** to review an available backup and **Diagnostics** to see which configuration is unreadable. A reviewed restore can use an existing snapshot even when the current configuration cannot supply a safety backup. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
+Recovery skips snapshots with malformed preferences. **Restore latest backup** also skips zero-folder snapshots. To restore an empty snapshot intentionally, select it directly.
+
+If saved Docker or VM configuration cannot be read, the affected folder controls become unavailable and automatic setup stays closed. Open **Recovery** to review an available backup and **Diagnostics** to see which configuration is unreadable. A reviewed restore can use an existing snapshot even when the current configuration cannot supply a safety backup.
+
+If Recovery confirms a restore but reports a refresh failure, reload Settings to see the result. Applying the restore again could overwrite newer edits. See [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 
 ## When a setting seems not to save
 

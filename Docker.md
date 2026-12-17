@@ -53,6 +53,8 @@ FolderView leaves native rows available during startup, obtains a coherent inven
 - Direct members and child folders remain distinct.
 - Host list is the fastest comparison when investigating grouping behavior.
 
+Large collapsed previews can load as you scroll toward them, move the pointer over the row or focus a control in it. The row, member count and folder actions remain available while the preview waits. Multi-row previews adjust to the available width. [Configure deferred previews](Compatibility-and-Performance#deferred-previews)
+
 By default, **Folders first** puts individual unassigned containers below the complete folder tree. Assigned containers remain in their folders. Use **Host list** to compare against Unraid’s native view.
 
 When Aurora is detected, FolderView Plus suppresses Aurora's extra Docker heading, description, and support beta chip from initial bootstrap, including headings inserted later. This does not disable Aurora colors or suppress other themes' headers. Folder running/paused/stopped labels can use the available Application-column width; genuinely narrow columns can still truncate text.
@@ -69,7 +71,7 @@ In the same **Layout** card, enable **Group unassigned items** to place containe
 
 Open the nested folder's menu and choose **Move to root**. The folder and its descendants move together; indentation, visibility, previews, and the former parent's totals update immediately. Expanded branches remain open. Collapsing the former parent must not hide the moved root. A rejected save restores the previous on-screen hierarchy and expansion state.
 
-This behavior requires stable **2026.10.05.06** or newer. Hard-refresh after upgrading, then repeat the move without refreshing the page to verify it. Moving folders changes organization only; it does not stop or relocate containers or application data.
+When you move an expanded branch, its native rows follow it in the saved child order. Standalone containers keep their place according to **Docker row placement**. The move leaves running containers and application data untouched.
 
 > **Screenshot placeholder — immediate Docker folder move**
 >
@@ -205,6 +207,8 @@ Click a folder icon to open its menu. In a Docker container preview, **Edit** is
 
 In **FolderView**, open **Tools → Save current order to Unraid**. Review the flattened container list, including members of nested folders, then confirm. Unraid can also sort its native autostart list by this order. In a managed startup mode, FolderView Plus queues a separate synchronization. Reopen the startup plan afterward to verify the native sequence and waits. [Preview and verify startup order](Docker-Start-Order#preview-synchronize-and-verify)
 
+With Privacy and **Mask names and icons** enabled, the preview uses numbered labels. If you need to verify names, cancel and reopen the preview privately with masking off.
+
 The save requires a complete, unchanged container list and Unraid order between preview and confirmation. FolderView Plus checks the stored order before confirming success. If it cannot verify the result, inspect Unraid’s order before trying again.
 
 ## Command View
@@ -217,6 +221,8 @@ Command View is a FolderView-owned operational surface. Each folder card summari
 - **Open WebUIs** for eligible members.
 - **Edit** the folder.
 
+Command View keeps the current container list if optional Docker details fail to load. If an entry looks incomplete, compare it with **Host list** before taking action.
+
 Branch commands include descendants. Review displayed eligible counts before continuing. Locked or ineligible members remain excluded or disabled. On touch-capable devices, branch buttons, member cards, and member WebUI, console, and log controls have at least 44 px touch targets. Member actions wrap when space is limited.
 
 > **Screenshot placeholder — Docker Command View**
@@ -227,9 +233,11 @@ Branch commands include descendants. Review displayed eligible counts before con
 
 Running, Stopped, and Updates badges are enabled by default. The one-time migration introduced in 2026.10.20.11 enables Stopped for older Docker and VM settings when preferences first load. It does not repeat on every update; you may disable Stopped afterward, and existing Running and Updates choices remain saved. These choices control the matching status indicators through initial rendering, nested aggregation, and live status changes.
 
-Badge visibility, empty-folder visibility, and page-view changes also refresh an already-open Docker page, including changes from another browser tab. Folder expansion and native rows are preserved.
+Badge visibility, empty-folder visibility, and page-view changes also refresh an already-open Docker page, including changes from another browser tab. Folder expansion and native rows are preserved. Each child folder keeps its own update controls when its parent’s status changes.
 
 Folder summaries can show running/stopped/update badges, state details, trends, attention accents, and a runtime health badge. Docker health presets control how stopped percentages, updates, and all-stopped conditions affect severity. These are presentation and operator-awareness tools; they do not change container state.
+
+In the **Docker API** health summary, **Unknown** means a count is unavailable. For example, the port conflict total needs both container and LAN counts. If either is missing, check Docker directly before assuming there are no conflicts.
 
 ## Privacy
 

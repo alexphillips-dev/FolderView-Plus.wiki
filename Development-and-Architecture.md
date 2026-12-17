@@ -44,6 +44,10 @@ FolderView Plus is an Unraid webGUI plugin with PHP endpoints, browser runtimes,
 6. Durable mutations commit through shared storage.
 7. Responses/activity preserve bounded trace, transaction, and audit context.
 
+### Reviewed changes
+
+Reopen Settings after updating so the browser sends the current request fields. Folder deletion and template application require the reviewed `expectedRevision`. Backup deletion uses `backupSetHash`. For Undo, `preview_undo` identifies the snapshot to review before sending `expectedName` and `reviewHash`. Restoring a named checkpoint also requires its `reviewHash`. If the selection changes, fetch a fresh preview and ask for confirmation again.
+
 ## Runtime lifecycle
 
 Docker and VM adapters preserve native content during bootstrap, load a coherent snapshot, then render folders. For Docker, the native/PHP inventory owns identity and metadata while a single API coordinator prefers supported GraphQL reads for runtime state. Structural changes can rebuild grouping; lifecycle changes reconcile incrementally. Timers, observers, event listeners, requests, subscriptions, retry timers, and host hooks must be torn down on navigation/pagehide to prevent duplicate behavior.
@@ -53,6 +57,8 @@ Dashboard consumes the same normalized folder/inventory contracts but renders ca
 Startup resource hints overlap downloads without transferring initialization ownership. The folder editor preserves its dependency queue, Settings preserves foundation/workspace staging, Docker retains compatibility/provider/custom-script gates, and Dashboard graph assets remain lazy. Configuration-only editor requests avoid starting unrelated host services. Unchanged existing-folder submits skip writes; changed records retain request guards, revision checks, durable persistence, and required post-save synchronization.
 
 Docker and VM membership resolution uses authoritative live identities where available. The shared membership asset supplies identity matching and FolderView3 membership evaluation to Settings, Docker, VMs, Dashboard, and the folder editor. Saved references and provider hints can describe membership, while a native action still verifies the target against fresh host state. VM state normalization distinguishes unknown status and transitions from stopped guests.
+
+Settings loads Setup Assistant, Bulk assignment and FolderView3 migration on demand. Docker and VM pages can defer large previews outside the viewport. When the preview becomes visible or receives interaction, it uses the current member state. VM width measurements apply to the VM table so they do not trigger a document theme change.
 
 ### Docker API coordinator contract
 

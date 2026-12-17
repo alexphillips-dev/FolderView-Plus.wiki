@@ -17,6 +17,8 @@ These systems are not interchangeable. Saved folder templates and browser preset
 
 `Advanced -> Bulk assignment` builds a one-time Docker or VM move plan in a compact workspace.
 
+Settings loads this tool on first use. If the download fails, reopen Bulk assignment to retry.
+
 1. Select **Docker** or **VM**, then choose the destination folder in the sidebar.
 2. Search by name, filter by current folder/status, and sort the member table. Both search fields stay synchronized. **Select all**, **Clear**, and **Invert** affect displayed rows.
 3. Review selected and planned counts in the footer. Hidden selections remain selected and are counted; clear filters to see them. Members already in the destination do not add a move. **Unknown** means no runtime inventory entry is available for that saved member.
@@ -103,13 +105,12 @@ If an item appears in a different folder than expected, open that folder’s [Me
 
 `Advanced -> Operations` can save reusable settings for Docker or VM folders of the matching type. They are useful for consistent preview, status, icon, and action behavior.
 
-- Preview before applying.
-- Supported applications create a safety backup.
-- Member-bound actions are disabled when required members are unavailable.
-- Filter, export, and bulk-delete templates deliberately.
-- A saved template is not a snapshot, environment export, or Setup Assistant preset.
+1. Find the saved template and select a destination in **Apply to folder**. The target stays selected when the list redraws.
+2. Choose **Apply to folder** and check the folder name in the confirmation. Applying replaces the icon, transferable settings, actions and legacy regex. If the target is wrong, cancel and select it again.
+3. Confirm **Apply**. FolderView Plus creates a safety backup and saves the folder settings and order together. If another edit changed the folder configuration, refresh and review the target again.
+4. Check the target folder and any actions that depend on specific members. If Docker startup synchronization is pending or failed, review the [startup preview](Docker-Start-Order#preview-synchronize-and-verify) before retrying synchronization.
 
-Applying a template saves folder settings and folder order together. If the result reports pending or failed Docker startup synchronization, review the current [startup preview](Docker-Start-Order#preview-synchronize-and-verify) before retrying.
+Export templates you want to keep before deleting them, especially when deleting several at once.
 
 ## Starter folders and Setup Assistant presets
 

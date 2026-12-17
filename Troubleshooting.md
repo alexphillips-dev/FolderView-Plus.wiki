@@ -15,6 +15,10 @@ Settings has a fatal diagnostic surface and an empty-surface recovery path. Copy
 
 Stable 2026.10.02.01 includes the correction for host overflow clipping, including the reported Firefox/Unraid 7.1.4 layout. Startup checks distinguish blank or clipped content from a visible loading screen. A loading screen stalled for 60 seconds produces its own message. Keep the first error and diagnostic report if hard-refresh does not recover the page.
 
+## A Settings tool will not load
+
+Setup Assistant, Bulk Assignment and FolderView3 migration load when you open them. If a download fails, choose **Retry** in the affected tool. When the message offers **Reload page**, preserve any unsaved edits before reloading. If the problem continues, record which tool failed and the message shown.
+
 ## Saved configuration is unavailable
 
 In Settings, read the message for the affected Docker or VM type and open **Advanced → Diagnostics**. If a last-good copy is usable, FolderView Plus can recover from it. Otherwise, saved files are preserved and ordinary editing for that type is blocked. Copy the plugin configuration directory off-server and review the [available snapshots in Recovery](Backup-Recovery-and-Migration#recover-unavailable-configuration). Avoid recreating folders or resetting preferences while investigating.
@@ -41,7 +45,9 @@ For any other finding, preserve its kind and the exact installed version/channel
 
 ## Backup download or export is missing
 
-Stable 2026.10.02.01 fixes snapshot downloads failing with HTTP 200 and `[object Blob]`. Update and hard-refresh, then retry Download for the intended Docker/VM snapshot. Check the browser downloads list and saved JSON. A download-started notice means handoff, not proof of a saved file. Use **File missing? Get help** for retry/support guidance. Do not restore or delete a snapshot to work around a download problem.
+After selecting **Download** or **Export**, check the browser’s downloads list and verify that the saved JSON file opens. A download notice confirms only that the browser received the request. Leave the original page open. Where available, choose **File missing? Get help**, then **Retry download**. The current page keeps retry details in memory even when browser storage is blocked or full. If the page has reloaded or the attempt expired, start a fresh download.
+
+Keep backups and configuration exports private. For support, share the error and a reviewed [sanitized support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles). Avoid restoring or deleting a snapshot to resolve a download problem.
 
 ## Backup readiness or runtime connectivity needs attention
 
@@ -115,8 +121,8 @@ Settings stays available during the pause. See [FolderView3 Migration](FolderVie
 - Without Force Install, Unraid refuses the same or an older plugin version. A refusal leaves the installed update channel unchanged, even if the popup says Finished. For an intentional channel switch or reinstall, follow [Install a same or older version](Installation-and-Upgrades#install-a-same-or-older-version), including external backups and version/URL verification.
 - Hard-refresh after a successful update.
 - Do not manually edit the installed version file.
-- Use the in-plugin update check to confirm remote version, manifest URL, and request result.
-- Use the force-refresh install helper only when a maintainer directs cache troubleshooting; it deletes cached plugin package files before reinstalling.
+- Run a health check in **Advanced → Diagnostics**. If **Update check** fails, review **Technical details**.
+- If the update check reports a missing or invalid version, keep the installed manifest and cached packages intact. Retry later and include the installed version, channel and error in a support request if the check keeps failing.
 
 ## Reverse proxy actions say `Blocked by request guard`
 
@@ -169,6 +175,8 @@ Update to stable 2026.10.13.06 or newer and hard-refresh. Custom icons use ordin
 Deleting an unused icon selected in the editor resets the field and all previews to the default icon. Failed or cancelled deletion preserves the selection. Renaming requires clearing references from saved folders, defaults, saved groups, and the current editor first. See [Custom Icon Manager](Appearance-Icons-and-Themes#custom-icon-manager).
 
 ## Collapsed folders are blank
+
+Large Docker and VM previews can wait until the folder approaches the visible area. Scroll the folder into view and interact with it. If the preview stays blank, check these items.
 
 - Expand the folder to confirm actual members.
 - Check Preview-tab inclusion separately from membership.
@@ -224,6 +232,12 @@ If an older/conflicting theme build moves stored rows, temporarily disable **Pag
 Update to stable **2026.10.30.05** or newer and hard-refresh Docker. In affected builds, deferred container details could replace accepted runtime facts and repeatedly trigger list rebuilds, recreating the native switches. The corrected merge preserves accepted identity, image/label membership inputs, and newer state while ignoring stale details. Aurora is not required for this issue.
 
 Leave Docker visible and idle for 60–90 seconds in the affected Basic/Advanced and Privacy settings. Check that switches stop repeating their animations, then try a normal Start/Stop and WebUI shortcut. No configuration reset or folder removal is required. If the problem persists, capture Docker page diagnostics before refreshing, then export a fresh sanitized bundle from Settings in the same browser/origin. Include the exact installed version, browser, view, and theme. Old retained sessions may describe an earlier version, so capture freshness matters.
+
+## VM folders jump sideways while idle
+
+If the folder names, previews and Autostart switches keep moving after the last VM is assigned to a folder, [update FolderView Plus](Installation-and-Upgrades#normal-updates) and hard-refresh **VMs** with **Ctrl+F5**. Keep the existing assignments and width setting. Collapse all folders and watch the page for 30 seconds. Expand one folder and collapse it again. The columns should settle and stay aligned.
+
+If movement continues, open a VM folder’s icon menu and choose **Capture page diagnostics** while it is happening. Note your browser, zoom, theme and whether opening a folder stops the movement. Include the **Application width** setting under **VMs → Filters and view settings → Layout**. In **Settings → FolderView Plus → Advanced → Diagnostics**, confirm the capture time and export a [sanitized support bundle](Activity-Diagnostics-and-Support#sanitized-support-bundles). Review any short recording for names, addresses and server details before sharing.
 
 ## Docker columns shift left and right while idle
 
@@ -325,7 +339,11 @@ Confirm Privacy is enabled for the correct Docker/VM type and the individual mas
 
 ## Backup or restore fails
 
-Stop further destructive operations. Record the error and Activity entry. Confirm flash-device free space and permissions, inspect Diagnostics storage health, and compare available non-empty snapshots. Preserve the current persistent directory before manual intervention.
+If you see **Restore complete** with a refresh warning, reload Settings and check the restored folders, preferences and any templates included in the review. The restore already succeeded. Avoid applying it again.
+
+If the selected backup changed before confirmation, refresh the history and review the timestamp and contents again before continuing.
+
+For a failed restore, stop further changes. Record the error and Activity entry. Confirm flash-device free space and permissions, inspect Diagnostics storage health, and compare available non-empty snapshots. Preserve the current persistent directory before manual intervention.
 
 Remember that Restore Latest skips zero-folder snapshots. Direct restore can still apply an explicitly selected empty snapshot, so confirm the selected snapshot count before proceeding.
 

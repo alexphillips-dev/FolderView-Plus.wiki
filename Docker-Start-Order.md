@@ -52,6 +52,8 @@ The planner uses the same primary folder ownership as the Docker page and separa
 
 The preview table exposes a 0–3600 second wait for each participating container. A custom per-container wait is the most direct control. Batch delay is applied to the final autostart container resolved for that batch. Review the displayed sequence after changing either value; it is the authoritative plan that will be synchronized.
 
+If a container appears more than once in the native autostart file, synchronization keeps the extra records and their individual waits. Check duplicates before relying on the startup sequence.
+
 Waits are elapsed-time delays. FolderView Plus does not probe HTTP endpoints, Docker health checks, databases, or application readiness.
 
 ## Autostart switches
@@ -91,6 +93,7 @@ In **Leave Unraid order unmanaged**, the startup preview shows native waits and 
 ## Safety and recovery
 
 - Record or export the previous order before a large change.
+- **Undo setup** in [Setup Assistant](Setup-Assistant#after-apply) can restore the native order and waits changed by its final synchronization. A conflicting later edit stops the undo. Reopen **Preview order** and check the saved values before making further changes.
 - If the preview reports a missing or empty autostart file and you expect enabled containers, restore a known-good copy to recover the saved switches, order, and waits. If the file is unreadable, check Docker storage and restore a known-good copy if the file is damaged. Reopen **Preview order** and compare it with the native Docker page before synchronizing.
 - Keep critical dependencies in small, understandable phases.
 - Do not use long delays to conceal an unresolved dependency problem.

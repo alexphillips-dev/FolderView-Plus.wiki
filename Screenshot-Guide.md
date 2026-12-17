@@ -34,10 +34,11 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 | Medium | Folder Editor | Custom folder action configuration. |
 | Medium | Appearance, Icons, and Themes | Third-party icon picker with the read-only Duplicates scope. |
 | Medium | Appearance, Icons, and Themes | Themes with host and managed status, plus the separate Appearance Customization layer with tokens and preview. |
-| Medium | Setup Assistant | Review step with impact/safety mode. |
+| Medium | Setup Assistant | Review the proposed member moves, uncertain matches and safety mode before applying. |
+| High | Backup, Recovery, and Migration | Compare a single-type restore confirmation showing templates with a full rollback checkpoint showing any native startup changes. |
 | Medium | Automation, Rules, and Templates | Bulk assignment plan/review. |
 | Medium | Docker Start Order | Custom startup batches. |
-| Medium | Virtual Machines | VM runtime nested folders. |
+| Medium | Virtual Machines | Three collapsed folders containing all five fictional guests, with the name, preview and Autostart columns visible on desktop and mobile. |
 | Medium | Virtual Machines | Capture page diagnostics action and success state. |
 | Low | Compatibility and Performance | Desktop/mobile comparison. |
 | High | Docker Start Order | Three-mode selector, remaining policy, sequence waits, and enabled switches. |

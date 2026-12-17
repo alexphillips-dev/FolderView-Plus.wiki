@@ -8,7 +8,7 @@ FolderView Plus provides Docker/VM snapshots, portable environment exports, impo
 
 | Method | Includes | Does not include | Best use |
 | --- | --- | --- | --- |
-| Docker or VM snapshot | Selected type's folder map and preferences. | Other type, Theme Workspace, saved folder templates, custom-icon binaries, and recovery history. | Fast rollback for one type. |
+| Docker or VM snapshot | Selected type’s folders and saved preferences. Some safety snapshots also include that type’s saved templates. | Other type, Theme Workspace, custom-icon files, and recovery history. | Fast rollback for one type. |
 | Environment export | Docker folders/preferences, VM folders/preferences, and Theme Workspace data. | Saved folder templates, custom-icon binaries, snapshot/history files, request token, diagnostics/security history, legacy override roots outside Theme Workspace, and the reinstallable icon-pack archive. | Portable configuration migration. |
 | Full plugin-directory copy | Everything currently stored under `/boot/config/plugins/folderview.plus`. | Docker/VM application data, which FolderView Plus never owns. | Uninstall, flash-device replacement, and complete disaster recovery. |
 
@@ -26,6 +26,8 @@ Open `Advanced -> Recovery`, choose Docker or VM, and use **Create Backup Now**.
 - Compare with current state or another snapshot.
 - Delete one snapshot or delete all snapshots for the selected type.
 - Include and restore that type's preferences.
+
+Before deleting one or all backups, check the selected type and history. If the list changes while you are confirming, deletion stops. Refresh the list and review it again.
 
 Manual and scheduled snapshot requests normally skip an empty folder map. Safety reasons used by transactional operations may retain an empty snapshot when that state is important to rollback.
 
@@ -60,14 +62,21 @@ Scheduled backups stop when plugin removal begins. Export a copy of any recovery
 Supported imports, restores, bulk assignments, template applications, repairs, deletes, and other destructive operations create the appropriate safety point before commit. The exact recovery mechanism depends on the operation:
 
 - A type snapshot can undo a Docker-only or VM-only mutation.
-- A global rollback checkpoint protects coordinated operations such as environment import or Setup Assistant apply.
+- A global rollback checkpoint protects coordinated operations such as environment import and Setup Assistant in Auto or Strict mode. The assistant’s immediate [Undo setup](Setup-Assistant#after-apply) also checks the native Docker startup files that setup changed.
 - Recent-change undo selects an eligible `before-*`, `pre-*`, `undo-*`, or transaction snapshot.
 
 Undo is not unlimited history. If retention pruning or manual deletion removed the required snapshot—or the entire plugin directory was lost—use an external export or full directory copy.
 
 Routine folder moves, reorders, preference changes, and pins do not create a separate snapshot. Tree move/reorder **Undo/Redo** uses the current browser session's history. **Undo latest change** beside Recovery's restore controls uses an eligible safety snapshot and is a separate recovery mechanism. Review server-recorded changes in [Logs](Activity-Diagnostics-and-Support#logs).
 
-Recent-change undo can step back through eligible recovery points. If a restore, bulk edit, or environment import reports that the reviewed configuration changed, refresh, review a new preview, and confirm again. Recovery skips damaged snapshots when choosing the latest usable backup. If a restored configuration still requires native Docker startup synchronization, review the startup plan before syncing.
+### Review the restore scope
+
+- **For one type**, check the Docker or VM label, timestamp and folder count when restoring a selected backup, the latest backup or using **Undo latest change**. **Preferences** means saved preferences will be restored too. If the confirmation lists a template count, that type’s saved templates will be replaced. A count of zero clears the list. When no template count appears, current templates stay in place.
+- **For both types**, open **Advanced → Recovery → Additional tools → Rollback checkpoint**. Select the checkpoint by timestamp and filename, then choose **Restore**. Review both folder counts, preferences, Theme Workspace and any native Docker autostart replacement shown before choosing **Rollback now**.
+
+Recovery skips damaged snapshots, including those with malformed preferences, when choosing a usable backup. If a backup or the reviewed configuration changed, refresh and check the new selection before confirming again.
+
+If the restore completed but the page could not refresh, reload Settings and verify the saved result. Do not repeat the restore to refresh the display. If Docker startup synchronization is queued or failed, choose **Retry** to repeat only the synchronization. Choose **Close** to [review the startup plan](Docker-Start-Order#preview-synchronize-and-verify) first.
 
 ## Recover unavailable configuration
 
@@ -147,7 +156,7 @@ Legacy Docker labels include `folder.view`, `folder.view2`, `folder.view3`, and 
 
 ## Folder identity
 
-Current exports carry schema and folder identity metadata. Older exports may rely on names and hierarchy paths. Parents are processed before descendants; ambiguous collisions become conflicts. Do not manually edit IDs to bypass a conflict.
+Current exports carry schema and folder identity metadata. Older exports may rely on names and hierarchy paths. A folder named `Media/TV` is distinct from a folder named `TV` under `Media`. A backslash in a name is also literal. Review the parent and member list in the preview, especially for long legacy member names. Parents are processed before their children. Resolve ambiguous matches before applying and keep the original export intact. Do not change IDs to bypass a conflict.
 
 ## Restore after flash-device loss
 

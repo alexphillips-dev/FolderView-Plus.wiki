@@ -90,11 +90,17 @@ This legacy-conflict pause is distinct from native-Docker safe mode. Legacy conf
 
 Profiles do not remove members or folder data.
 
+## Deferred previews
+
+Open **Settings → FolderView Plus → Basic → Docker** or **VMs**, then **Filters and view settings → Runtime**. Turn on **Defer large previews** and choose a **Preview threshold**. The default is 30 members per folder. You can set it from 10 to 200. **Maximum performance** enables deferral automatically. **Adaptive** can enable it for a large library or a slow render.
+
+With deferral active, a folder that starts collapsed and meets the threshold can wait to build its preview while it is far offscreen. Scroll toward the folder, move the pointer over its row, focus a control in it or tap the row to load the preview. Folder counts and actions remain available. The preview uses the latest member state, and multi-row previews adjust when their available width changes. To compare with immediate loading, choose **Standard** and turn off **Defer large previews**.
+
 ## Startup loading
 
-Folder editor scripts can download together while executing in their existing dependency order. Settings does the same within each loading stage and retains the deferred workspace boundary. Docker fetches its runtime during preparation but waits for compatibility and custom-script gates before execution. Dashboard graph libraries remain first-use only and load in dependency order. Unsupported preload hints fall back to the normal loader, and existing error/retry handling remains active.
+The folder editor loads the member list alongside saved preferences and cancels unfinished reads when you leave. Settings loads [Setup Assistant, Bulk assignment and migration tools](Settings-Reference#settings-modes) when needed. A failed download can be retried without restarting the whole page. Docker prepares its scripts while checking compatibility and waits for custom scripts before grouping rows. Dashboard loads the graph libraries the first time a preview needs them.
 
-Only initial Settings runtime enrichment waits until core bootstrap finishes, then until localization settles or its bounded fallback wait expires, before beginning in a later task. Saved configuration tables are prepared first. Explicit manual and diagnostic refreshes do not use that initial-loading gate and still await current runtime data. A failed bootstrap does not start background runtime rendering. When graph loading is retried after an asset failure, the failed file uses a fresh retry URL consistently for its preload and script; already successful dependencies stay cached, with lazy loading and execution order preserved.
+Settings prepares the saved folder lists first. Initial inventory updates wait for the page to finish starting and for translations to load or reach their timeout. Manual and diagnostic refreshes still wait for current runtime data. Docker can apply several status changes together. With **Live auto-refresh** on, VMs and Dashboard can use changed data returned by the first check and skip a second request.
 
 Configuration-only editor reads and saves avoid unnecessary Docker/VM service initialization. An unchanged existing-folder Submit leaves without writing; actual changes still wait for confirmed persistence and required Docker order synchronization. These changes reduce avoidable startup/save work without promising a fixed time on every server. See [Folder Editor](Folder-Editor#editor-actions-and-inheritance) and [slow-editor troubleshooting](Troubleshooting#folder-editor-submit-is-slow).
 
@@ -112,6 +118,8 @@ Benchmarks measure native-row visibility, grouping, Settings bootstrap, editor o
 
 Full production-script startup fixtures also cover Settings and Docker cold/warm loads, German/Arabic, zero missing translation keys, rendering completeness, and a representative 23-folder/51-container library alongside small/normal/extreme cases. Docker centers the completed tree once to reduce repeated measurements. Normal editor opens use cached versioned scripts; explicit recovery retries request fresh scripts. Support bundles expose aggregate startup timings without workload identities. Synthetic results do not measure a real server's PHP or network latency.
 
+Separate [desktop and phone profiles](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/runtime-performance-budgets.md) cover Settings, Docker, VMs and Dashboard with 100 folders and 500 members. The phone profile uses a narrow, touch-enabled Chromium window. It measures layout and interaction on the test machine and cannot predict the speed of a physical phone.
+
 Routine component and production benchmark inventories are capped at **500 resources**. The retained 2,000-resource extreme scenario is excluded and recorded in reports; its timing qualification remains unresolved. A maintainer can explicitly request a larger investigation. Keeping an extreme fixture does not mean every release ran or passed it.
 
 Hosted validation selects benchmarks for performance-sensitive changes. Settings-only or Docker-only changes select that production surface; shared changes select both. VM/Dashboard changes retain component and functional coverage. Exhaustive theme checks are scheduled or explicitly requested, while releases retain focused light/dark desktop/mobile checks. Workspace performance checks follow the owner's explicit instructions separately from hosted CI. Timing failures require investigation and a focused retry, not an automatic budget increase.
@@ -119,8 +127,8 @@ Hosted validation selects benchmarks for performance-sensitive changes. Settings
 ## Tune a large installation
 
 1. Select Adaptive.
-2. Enable lazy preview around a meaningful folder/member threshold.
-3. Increase live refresh from the 20-second default.
+2. Enable **Defer large previews** and choose a **Preview threshold** appropriate for your larger folders.
+3. If **Live auto-refresh** is enabled, try a longer interval than the 20-second default.
 4. Reduce collapsed preview depth and graph work.
 5. Use Compact Matrix only when density helps readability.
 6. Remove broad custom CSS and long-running custom JS.

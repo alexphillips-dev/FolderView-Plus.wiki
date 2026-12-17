@@ -8,7 +8,7 @@ Folder membership follows the same saved assignments and matching rules as Docke
 
 - **Classic:** normal folder-card presentation.
 - **Legacy:** compatibility-oriented presentation.
-- **Full Width:** uses wider available widget space.
+- **Fullwidth:** uses the available widget width.
 - **Accordion:** emphasizes one expanded section at a time.
 - **Inset:** visually nests folder content.
 - **Compact Matrix:** denser multi-card layout.
@@ -20,7 +20,9 @@ Rapid expand/collapse changes, nested Accordion transitions, and navigation now 
 
 Classic, Fullwidth, Inset, and Embossed wrap collapsed folders and ungrouped items across the widget. Expanding a folder keeps its header in the original row and column; only the member preview spans the full width below that header row. Multiple expanded previews remain separate, and columns adapt when the widget resizes. Classic, Fullwidth, and Inset use matching vertical spacing for collapsed folder headers and ordinary container/VM tiles, including compact density. Embossed keeps its distinctive styling. Accordion uses stacked headers and responsive member columns. Compact Matrix stacks cards independently in up to three columns without shared-row gaps or native-table overflow; ungrouped items use the available columns even with few or no folders. Nested panels stay within their parent. Legacy retains its existing presentation. Judge width against the widget, not the entire Dashboard page.
 
-Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. **Running only** in View options follows Unraid’s **Started Only** switch. Compact Matrix reclaims the space from hidden cards as runtime status changes. Running and paused items remain visible, including VMs in power-management suspension. Turn it off to see VMs whose state is **Unknown**. Hard-refresh after updating to load new styles and scripts.
+Accordion keeps ancestors open when a nested folder expands while collapsing sibling branches normally. Saved nested expansion and **Expand all** survive refresh. Compact Matrix reclaims the space from hidden cards as runtime status changes.
+
+**Running only** in View options follows Unraid’s **Started Only** switch. It keeps a parent card visible even if its only active member is inside a collapsed subfolder. Expand the branch to find that member. The filter includes running and paused items, including VMs in power-management suspension. The VM **Running** count includes only executing guests, so a paused VM can keep a card visible without increasing that count. Turn the filter off to see stopped VMs and those whose state is **Unknown**.
 
 > **Screenshot placeholder — Dashboard layout comparison**
 >
@@ -50,7 +52,7 @@ If an individual folder fails to render, other folders and native controls remai
 
 Enable **Group unassigned items** under **Filters and view settings → Layout** for Docker, VMs, or both in FolderView Plus Settings. Each enabled Dashboard tile groups its own unassigned items in a collapsible **Unassigned items** card. A tile can recover its grouping after a transient inventory failure, independently of the other tile.
 
-For Docker, choose **Advanced** for the Dashboard preview context, open a member preview, then expand **Runtime details** to inspect Compose labels, restart policy, network mode, and environment variable names. The panel loads only when opened and respects Docker Privacy. See [Docker runtime details](Docker#runtime-details-in-an-advanced-preview).
+For Docker, set **Container preview** to **Advanced popup** in the Dashboard settings, open a member preview, then expand **Runtime details** to inspect Compose labels, restart policy, network mode, and environment variable names. The panel loads only when opened and respects Docker Privacy. See [Docker runtime details](Docker#runtime-details-in-an-advanced-preview).
 
 Configured CPU and memory graph colors apply to Advanced Preview. Open previews update status and WebUI actions when Unraid refreshes the same container. When the identity changes, the next verified tile uses its own WebUI and preview data. Switching the widget to **Legacy** restores Unraid's native widget controls.
 
@@ -60,7 +62,9 @@ Dashboard cards honor the saved Docker/VM privacy masks. After changing Privacy,
 
 ## Performance
 
-Large dashboards benefit from Adaptive or Maximum performance, lazy preview, compact layouts, and a reasonable live-refresh interval. Reducing animation or preview depth is preferable to hiding valid data through custom CSS.
+For a large Dashboard, try **Adaptive** or **Maximum performance**, a compact layout and a longer refresh interval. With **Live auto-refresh** enabled, the widget can apply changed states from a single check. Unchanged checks return a short response.
+
+If you only need the native Docker preview, leave **Container preview** on **Native menu**. The Dashboard requests the CPU core count when preparing advanced Docker previews and shares that result across members.
 
 Graph libraries load only when an advanced preview first needs a graph. Their downloads can overlap while initialization retains dependency order. Concurrent graph requests share script execution. When loading is retried after a dependency fails, that failed file receives a fresh retry URL while successful dependencies remain cached instead of executing again. Lazy loading and existing graph-error handling are preserved. First-graph timing depends on the actual server and network.
 

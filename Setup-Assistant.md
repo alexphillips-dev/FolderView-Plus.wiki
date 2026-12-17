@@ -1,6 +1,6 @@
 # Setup Assistant
 
-The Setup Assistant is a guided first-run, migration, and advanced-configuration planner. It previews intended changes and applies them only after review.
+Use Setup Assistant to plan a new installation, migration, or changes to an existing setup. Settings loads the assistant when you open it. If the download fails, try opening it again. You can review your plan before saving anything.
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/alexphillips-dev/FolderView-Plus/images/screenshots/wizard.png" alt="FolderView Plus Setup Assistant"></p>
 
@@ -26,7 +26,9 @@ Smart detection uses current inventory and configuration scale to suggest a star
 
 Starter templates you deselect stay deselected as suggestions refresh. **Cloud & Sync** suggestions recognize matching cloud/synchronization workloads; review the proposed matches before Apply. A missing assignment target or failed preset save is reported as a failure; do not assume a visible suggestion or success elsewhere means that choice was saved.
 
-Suggestions and rule-template previews use the same ordered matching contract as saved rules and runtime membership. Review earlier Include/Exclude decisions and missing destinations rather than treating a suggested match count as permission to overwrite an existing assignment. Explicit assignment Apply behavior is described in [Rules](Automation-Rules-and-Templates#simulator-and-conflicts).
+For starter rules, check the order of Include and Exclude decisions and look for missing destinations. Smart auto-assign is a separate choice for starter folders. See [Rules](Automation-Rules-and-Templates#simulator-and-conflicts) for how applying a rule plan can move existing assignments.
+
+If you switch off **Apply environment defaults**, check that your manual choices are back in place before continuing.
 
 ## Imports
 
@@ -37,10 +39,12 @@ For FolderView3 exports, review [current migration paths and limitations](Folder
 ## Review and safety modes
 
 - **Auto:** normal safeguards based on planned operations.
-- **Strict:** blocks apply when warnings remain, when no changes exist, or when post-apply verification is incomplete.
+- **Strict:** blocks plans with warnings or no changes. If verification fails after applying, the assistant attempts to roll back.
 - **Fast:** skips the global rollback checkpoint; use only when you already have a verified external recovery point.
 
-The Review step summarizes route, mode, preset, imports, rules, defaults, warnings, and planned change counts. Use **Copy Summary** to retain a text record without exposing raw configuration.
+If you enabled Smart auto-assign, open **Review** and expand **Template auto-assign** under **Details**. Check each container or VM against its proposed destination. A match can move a member out of its current folder. Only high-confidence matches with a selected destination move. Items needing review and unmatched items show **Unchanged**.
+
+Choose **Run preview** in dry-run mode to check totals without saving. **Copy summary** gives you a text record. Check it for private information before sharing. Once **Apply setup** starts, wait for it to finish. **Start fresh** is unavailable while setup is running.
 
 Review each selected import and the planned parent, members, and changed fields. If settings or folders change after that review, reopen the plan before applying. If Settings reports unavailable configuration, review [Recovery](Backup-Recovery-and-Migration#recover-unavailable-configuration) before starting a setup plan. The guided apply protects newer settings and rules if it has to undo an incomplete run.
 
@@ -55,9 +59,9 @@ The assistant supports keyboard focus, reduced motion, compact/mobile layouts, l
 ## After apply
 
 1. Review the verification results and any failed items.
-2. Retry failed import/rule operations only after reading their error.
-3. Open Docker, VMs, and Dashboard.
-4. Run Diagnostics.
+2. If offered, **Retry failures** uses the reviewed selections for failed imports, starter folders and rules. To change your selection, review a new plan.
+3. To revert immediately, choose **Undo setup** when offered. It restores the checkpoint and reverses changes that setup made to Docker startup order and waits. If a later edit conflicts, undo stops. Review the current configuration and [Docker start order](Docker-Start-Order#preview-synchronize-and-verify) before proceeding. Fast mode skips this checkpoint.
+4. Check Docker, VMs, and Dashboard, then run Diagnostics.
 5. Create a manual recovery snapshot after confirming the result.
 
 > **Screenshot placeholder — Setup Assistant Review step**

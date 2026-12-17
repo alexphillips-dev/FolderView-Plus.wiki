@@ -33,6 +33,16 @@ Names, icons, and containing paths follow the VM **Mask names and icons** choice
 
 Running and Stopped badges are enabled by default. The one-time migration introduced in 2026.10.20.11 enables Stopped for older VM settings when preferences first load. It does not repeat on every update; turn it off again if desired, and the choice stays saved. Existing Running choices remain unchanged. The matching indicators remain consistent during initial rendering and live updates. Changes to badge or empty-folder visibility update an already-open VM page, including changes from another browser tab, without deleting folders or native rows.
 
+A paused guest does not increase the **Running** count. For example, a folder with one running VM and one paused VM shows one out of two running. Both guests can still appear under [Started Only on the Dashboard](Dashboard#layout-choices).
+
+### Folder width and previews
+
+Under **Settings → FolderView Plus → Basic → VMs → Filters and view settings → Layout**, choose **Application width**. **Standard** is the default. **Compact** reserves less space and **Wide** reserves more. The name column can grow to fit longer names or status labels, then shrink when the extra space is no longer needed.
+
+You can leave every VM in a collapsed folder. The previews and Autostart switches should stay in place while the page is idle. If they still jump sideways after an update, hard-refresh the VMs page and try expanding and collapsing a folder. If the movement returns, click the folder icon and choose **Capture page diagnostics** before leaving the page. See [VM folders jump sideways while idle](Troubleshooting#vm-folders-jump-sideways-while-idle).
+
+For large folders, [deferred previews](Compatibility-and-Performance#deferred-previews) can load as you scroll. Expand a parent to see the latest state of its child folders.
+
 ### Group unassigned VMs
 
 Open **Settings → FolderView Plus → Basic → VMs → Filters and view settings → Layout** and enable **Group unassigned items**. VMs with no effective folder assignment move into an expandable **Unassigned items** group on the VM page and the VM Dashboard tile. Existing groups, membership, and VM controls stay available. The Docker setting is independent.
@@ -53,6 +63,8 @@ Adjust thresholds for your host capacity and workload norms.
 ## Runtime actions
 
 Folder actions use current VM state and the VM's UUID. A rename can keep the assignment if the UUID matches. When a VM with the same name has a different UUID, review its assignment in the folder editor before including it in saved actions. [Folder Management](Folder-Management#membership-and-display-ownership)
+
+Open the folder menu and choose **Clone → Clone folder** to copy the saved assignments. Cloning a folder does not duplicate a VM. If a guest matches both folders, review [which folder displays its native row](Folder-Management#membership-and-display-ownership).
 
 An **Unknown** state can be temporary, for example during shutdown. It does not qualify the VM for FolderView Plus power actions or confirm the result of an earlier action. Once Unraid reports a known state, options update. **Resume** resumes a paused VM and requests a wake for a VM in power-management suspension. Verify the guest reports its expected state after the action.
 

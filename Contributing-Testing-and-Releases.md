@@ -83,7 +83,7 @@ Compatibility baseline updates are always human-reviewed. Scheduled jobs must st
 
 Versions use `YYYY.MM.DD.UU`, with a zero-padded update counter. The package builder selects versions and generates checksums; contributors should not hand-edit generated hashes.
 
-Runtime changes require curated release notes, relevant full validation, a dev package build, release/install guards, archive review, commit/push to `dev`, and remote publication verification under maintainer workflow.
+Stage the intended package source before building. The builder checks the working files against the Git index and rejects untracked package inputs. The release and install checks compare the entire archive with the expected files, generated metadata, modes and ownership. For runtime changes, also review the release notes, run the applicable checks, inspect the generated package and verify the public download after pushing to `dev`.
 
 Release-note tags use the canonical `release-note-categories.json` shipped with the plugin. The shell guards, PHP update parser, and frontend headline handling share this contract. Alongside the existing tags, use **Improvement:** for an existing capability, **Dependencies:** for dependency updates, **Deprecation:** for a planned retirement, **Removal:** for a completed removal, or **Breaking change:** when users must act or migrate. Use the exact spelling; avoid synonym aliases. Improvement contributes to the existing feature summary group; the other four contribute to maintenance. Removal and breaking-change notes must identify affected users and migration/replacement steps. See the [release-note category guide](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/release-workflow.md#release-note-categories).
 

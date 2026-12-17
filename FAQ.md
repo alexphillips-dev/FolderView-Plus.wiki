@@ -18,7 +18,7 @@ Use the magnifying glass left of Basic/Advanced, or Ctrl+K (Command+K on macOS),
 
 ## Why is a member missing from a collapsed preview?
 
-Preview inclusion is separate from membership. Expand the folder and check the editor Preview tab.
+Large Docker and VM previews can wait until you scroll near the folder. If a member is still missing, expand the folder to check membership, then review the editor’s **Preview** tab. An item hidden from the preview can still belong to the folder through an automatic rule. See [collapsed previews](Troubleshooting#collapsed-folders-are-blank).
 
 ## Does hiding a Docker folder delete it or stop its containers?
 
@@ -46,7 +46,7 @@ No. Normal updates preserve the persistent configuration directory. Uninstall de
 
 ## Why will Unraid not reinstall the plugin?
 
-The selected manifest has the same version as the installed plugin. Check branch and version rather than editing version files.
+Unraid normally refuses the same or an older version. Check the installed version and update channel first. For an intentional reinstall or channel switch, back up the plugin directory and follow [Install a same or older version](Installation-and-Upgrades#install-a-same-or-older-version). Keep the cached packages intact for rollback.
 
 ## Can I use the development branch permanently?
 

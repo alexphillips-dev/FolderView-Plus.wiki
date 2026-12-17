@@ -9,7 +9,7 @@ The modern editor creates and updates Docker and VM folders. Its live preview is
 ## Editor actions and inheritance
 
 - **Restore Saved Values** discards unsaved edits and reloads the saved folder.
-- **Apply Plugin Defaults** applies the current baseline/default profile to supported editor fields.
+- **Apply plugin defaults** asks for confirmation. It resets preview, chevron, status, rules and advanced overrides while keeping the name, icon, members and custom actions. Cancelling the prompt leaves your current edits intact.
 - **Suggest Defaults** derives a conservative starting point from the folder type and current content.
 - Fields that say “Use global” or remain blank inherit the relevant global setting.
 - Docker and VM can have different available controls; Docker-only fields are hidden for VM folders.
@@ -44,7 +44,7 @@ Hover or focus an information icon for setting help; tap to keep it open on touc
 
 Members are direct containers or VMs. Child folders are separate hierarchy nodes. Search, select, and manually order eligible members in this tab. A member normally has one effective folder after manual membership, labels, and ordered rules are evaluated.
 
-Preview selections do not change membership. If a member is unavailable, check inventory, rule conflicts, and whether another folder owns it.
+Preview selections do not change membership. You can hide a member added by a rule from the preview while keeping the rule assignment. The visibility choice survives saving and reopening the folder. If a member is unavailable, check inventory, rule conflicts, and whether another folder owns it.
 
 The nested-folder panel appears only when the edited folder has child folders. Drag those rows or use their reorder controls to change child order; icons, names, and counts align with the controls. A folder without children hides the complete nested-folder panel while retaining its normal container or VM member list. Temporarily unavailable saved members remain selected until you deliberately remove them. The editor verifies identity as well as name. If a new container or VM reuses a saved name without matching the saved identity, the old entry remains unavailable and keeps its reference. To assign the replacement, remove the unavailable entry, submit the folder, then reopen it and select the new resource.
 
@@ -130,7 +130,7 @@ See [Automation, Rules, and Templates](Automation-Rules-and-Templates) for match
 
 ## Actions
 
-Folder-menu actions are ordered and type-aware.
+Folder-menu actions are ordered and type-aware. A folder supports up to 200 custom actions. At the limit the editor disables the add button. If an import exceeds the limit, reduce the list in a copy before retrying. FolderView Plus rejects the oversized list without dropping actions.
 
 **Standard actions** can Cycle between two states, Set a selected state, or Restart eligible targets. Select the member targets and optional Font Awesome icon. Current member state, folder lock, type, and host capability determine whether an action is enabled.
 

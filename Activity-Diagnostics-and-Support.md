@@ -28,11 +28,13 @@ The GitHub shortcut uses a subtle theme-aware burgundy accent matching the Expor
 
 Routine server scheduler check timestamps and history stay in memory and reset at server restart; actual backup files remain saved. The browser feed has its own 30-day retention and may retain previously loaded events.
 
+Check the overall status and timestamp before acting on a card. During **Health check in progress** you may still see the last complete results. **Not checked** or **Check failed** means a fresh result is unavailable. Run the check again before relying on a previous healthy status.
+
 **Backup readiness** summarizes Docker/VM snapshot metadata and age. It recognizes a recent successful unchanged check without hiding a stopped scheduler. Missing, unreadable, empty, and overdue backups can require attention; the check does not perform a test restore. **Live runtime connectivity** reflects the latest health check of enabled services. Disabled services or insufficient evidence are informational. These cards complement the existing checks rather than certifying an entire server backup.
 
 If neither the saved Docker or VM configuration nor its last-good copy is readable, System Health reports that configuration as unavailable. Recovery still lists readable backups. The sanitized bundle carries the unavailable status and omits folder and preference summaries for that type. Review the available snapshots in [Backup, Recovery, and Migration](Backup-Recovery-and-Migration).
 
-An unavailable Docker or VM inventory differs from a confirmed missing member. Verify that the native service and its page can load before running an orphan repair. For an install failure, also include Plugin Manager’s exact stage and exit code.
+An unavailable Docker or VM inventory can mean Unraid returned an incomplete list or inconsistent details. Confirm the service is enabled and the native page lists the expected members, then run the health check again before considering an orphan repair. For an install failure, include Plugin Manager’s stage and exit code after checking for identifying details.
 
 The **Storage and paths** card includes installed runtime integrity and security audit verification. A critical failure contributes to both the System Health and sanitized bundle issue counts. Review the finding details before taking action. See [runtime findings](Troubleshooting#storage-and-paths-reports-an-installed-runtime-finding).
 
@@ -81,11 +83,13 @@ Then open Settings Diagnostics in the same browser and access origin, confirm th
 
 Docker autostart reports `ready`, `empty`, `missing`, or `unreadable`, plus an entry count when available. Up to 20 recent FolderView Plus toggle, cleanup, and order-sync outcomes record aggregate counts, including verified, skipped, and failed operations. A verified write inside a larger operation can still be rolled back. Native changes made directly in Unraid may appear in the current state without a matching FolderView Plus event.
 
+In `runtimeState.docker` or `runtimeState.vm`, `runtimeSnapshotAvailable: false` means the server could not provide a usable snapshot for that type. Saved configuration may still be readable. Check the corresponding service and Diagnostics before drawing conclusions about missing members or zero running guests.
+
 Docker manager labels appear as fixed categories in the sanitized bundle. VM summaries include **Unknown** when the host does not report a recognized lifecycle state. See [Privacy](Privacy#sanitized-support-bundles) for the export boundary.
 
 Docker template lookup evidence reports aggregate results and whether a container Edit action was available. Folder icon menu evidence records whether the most recent Docker or VM click created a visible menu. Reproduce in the same browser and Unraid address before opening Diagnostics.
 
-The [bundle comparison instructions](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/TROUBLESHOOTING.md#support-bundles) cover sanitized v2 and v3 files, including comparisons where only the autostart state changed.
+The [bundle comparison instructions](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/TROUBLESHOOTING.md#support-bundles) cover sanitized v2 and v3 files. Under `uiTelemetry.requestActivity`, the comparison treats the older `requests` field and newer `count` field as the same request total. It also compares retry counts when available.
 
 ## Runtime and editor diagnostics
 
@@ -95,7 +99,7 @@ When Docker, VMs, Dashboard, Settings, or the folder editor displays an error ba
 
 Copied startup/editor reports redact identifying details rather than forwarding raw debug strings, runtime URLs, or private paths. Sanitized bundle fallbacks omit unavailable UI telemetry instead of copying unchecked raw browser state.
 
-Docker/VM Tools and Dashboard View options can also capture page/layout diagnostics. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface retains only a small set of fresh captures and expires old data; it cannot reconstruct a previous viewport after you leave the page.
+Use **Capture page diagnostics** on Docker or in the VM folder icon menu. On Dashboard, use **View options → Capture layout diagnostics**. These captures contain allowlisted aggregate counts, viewport buckets, loading/error indicators, and overflow state. Each surface keeps a limited history. Capture the problem before leaving the page.
 
 Dashboard **Capture layout diagnostics** closes View options and shows a dismissible success notice in the affected Docker/VM widget. If a warning says the capture could not be saved, allow browser storage for the Unraid site and retry before navigating away. Capture after reproducing the defect; dismissing the success notice keeps the evidence.
 
