@@ -4,7 +4,7 @@
 
 FolderView Plus is a folder-first organization and management plugin for Unraid. It groups Docker containers, virtual machines, and Dashboard items into readable nested folders while adding guided setup, automation, runtime actions, backups, privacy controls, diagnostics, and recovery tools.
 
-> **FolderView Plus 2026.12.17.06** keeps [VM folders](Virtual-Machines) steady when all guests are grouped. You can keep your existing folders. See [how to update](Installation-and-Upgrades#normal-updates), [review Setup Assistant changes](Setup-Assistant), or [check what a restore will replace](Backup-Recovery-and-Migration#review-the-restore-scope).
+> **FolderView Plus 2026.12.17.07** keeps [VM folders](Virtual-Machines) steady when all guests are grouped. You can keep your existing folders. See [how to update](Installation-and-Upgrades#normal-updates), [review Setup Assistant changes](Setup-Assistant), or [check what a restore will replace](Backup-Recovery-and-Migration#review-the-restore-scope).
 
 This wiki is written for users first. Start with the path that matches what you are trying to do:
 
