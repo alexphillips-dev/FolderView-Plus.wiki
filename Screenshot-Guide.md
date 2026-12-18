@@ -64,7 +64,7 @@ The Wiki retains the banner and representative Setup Assistant and Docker runtim
 
 Use the current stable build for new captures. Open capture tasks include the General and Status editor layouts, dependent controls, nested-folder layout, native edit links in Docker previews, and Aurora-specific heading behavior. For current workflows, prioritize the Settings search empty state, read-only icon duplicates, Appearance page scrolling, and a reviewed Recovery restore. The existing representative runtime images cover earlier layouts. Current live Unraid captures remain pending.
 
-For 2026.12.18.07, capture the [new hover choices](Folder-Editor#preview), a [Dashboard](Dashboard#layout-choices) panel with two and three members aligned at 560 pixels, and the [quick actions menu](Settings-Reference#basic-docker-and-vm-controls) after releasing a long press. Use fictional names and icons.
+Capture the [new hover choices](Folder-Editor#preview), a [Dashboard](Dashboard#layout-choices) panel with two and three members aligned at 560 pixels, and the [quick actions menu](Settings-Reference#basic-docker-and-vm-controls) after releasing a long press. Use fictional names and icons.
 
 The placeholder inventory also remains open for theme identity/adaptation and control sizing, idle Docker diagnostics, rule-preview freshness and assignment review, icon management, folder moves, Dashboard layouts, Setup Assistant, Recovery, and Logs. Use fictional resources for the [Members assignment column](Folder-Editor#members), the [Docker order preview](Docker#save-current-order-to-unraid), and a runtime view with the [Unassigned group](Docker#group-unassigned-containers). Existing written instructions cover these tasks.
 
