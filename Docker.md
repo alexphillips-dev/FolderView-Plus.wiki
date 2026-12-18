@@ -100,7 +100,14 @@ Diagnostics expose only an aggregate provider state such as ready, fallback, coo
 
 ## Docker actions
 
-Preview actions verify the selected container against the current inventory, including when adjacent members are hidden. A renamed container keeps its saved assignment when its ID still identifies the same container. A same-named recreation can retain its assignment through a verified Dockerman user template or matching Compose project and service. A replacement without verified continuity stays separate from the saved assignment, custom actions and WebUI profiles. Review unavailable members in the folder editor. [Folder Management](Folder-Management#membership-and-display-ownership)
+Review the folder action preview before starting or stopping a group. A renamed container keeps its assignment when its ID still identifies it, even if a replacement takes its old name. Preview actions check the current inventory, including when adjacent members are hidden.
+
+After an image update, FolderView Plus can recognize a recreated container by its name and verified dockerMan template or matching Compose project and service. For older records, it also checks the image repository and requires enough information to distinguish the container from other candidates.
+
+- **Older dockerMan records** can recover with a saved 12-character container ID and a verified current user template.
+- **Compose records saved with only a project** can recover within that project. FolderView Plus saves the new container ID and the service label when available. This also covers Nextcloud AIO children that still have no service label.
+
+Wait for Docker to finish loading and compare the folder with its editor before removing members. Incomplete inventory or conflicting ownership blocks automatic recovery. Review [unavailable members](Folder-Management#membership-and-display-ownership) before deliberately assigning a replacement. Older records may lack the details to distinguish two containers that share a name, repository and owner.
 
 Overlapping actions on different containers keep their own pending and completion state, including when responses finish out of order. A settled older action must not clear another container's pending indication. Capture page diagnostics while a stuck indicator is visible before refreshing.
 

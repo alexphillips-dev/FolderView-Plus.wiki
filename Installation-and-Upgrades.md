@@ -202,7 +202,7 @@ This conflict pause is different from native-Docker safe mode, which protects an
 
 Older releases may ignore or normalize newer fields. Before downgrading, export the environment, copy the persistent plugin directory off-server, review intervening release notes, and avoid extensive saves until behavior is verified. Returning to the latest release and restoring the pre-downgrade export is safer than hand-editing JSON.
 
-To reinstall the previous stable build after making an external backup, use the [version-pinned recovery command in the repository guide](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/INSTALLATION_AND_UPGRADES.md#reinstall-a-previous-stable-version). It pins the manifest and package downloads to the same revision.
+To reinstall an earlier stable build after making an external backup, use the [version-pinned recovery command in the repository guide](https://github.com/alexphillips-dev/FolderView-Plus/blob/main/docs/INSTALLATION_AND_UPGRADES.md#reinstall-a-previous-stable-version). It pins the manifest and package downloads to the same revision.
 
 ## Uninstall
 

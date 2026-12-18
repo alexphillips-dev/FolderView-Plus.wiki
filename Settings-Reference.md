@@ -31,7 +31,7 @@ On desktop, select a section from the grouped left navigation rail. On a phone, 
 
 ## Basic Docker and VM controls
 
-Each type has its own folder map and preferences.
+Each type has its own folder map and preferences. On a touchscreen, swipe a folder row to scroll. Hold the row to open quick actions, then lift your finger and tap the action you want. Scrolling or refreshing the row cancels a pending hold. You can also open the menu with **More**.
 
 - **Search folders:** narrows the table while keeping matching rows, controls and keyboard focus in place. Clear the search to see other rows allowed by the current filters.
 - **Filters and view settings:** opens layout, badges, runtime, defaults, Dashboard, health, privacy, and column controls.

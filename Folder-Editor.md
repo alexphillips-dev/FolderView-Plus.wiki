@@ -58,6 +58,8 @@ In **Members**, changes to child-folder order are reflected before Submit. You c
 
 ## Preview
 
+The saved effect plays once when the pointer enters the Docker folder icon or name, VM folder row or Dashboard header. Move away and return to replay it. Crossing Docker’s preview column leaves the animation ready. Runtime effects respect reduced motion. The Advanced preview’s hover trigger controls when its popup opens independently.
+
 VM previews use live VM state.
 
 | Control group | Choices and effect |
@@ -69,7 +71,7 @@ VM previews use live VM state.
 | Rows | 1, 2, 3, 4, or Unlimited. |
 | Overflow | Use row limit, expand the row to show all, or horizontal scroll. |
 | Icon styling | Optional grayscale. |
-| Hover animation | None, Lift, Bounce, Pop, Glow, Flip, or Wiggle. Reduced-motion preferences remain authoritative. |
+| Hover animation | Choose None, Lift, Bounce, Pop, Glow, Flip, Wiggle, Slide, Swing, Jelly, Orbit, Heartbeat or Nod. Hover over the live preview before saving. |
 | Docker preview status | Status symbol, grayscale stopped icons, or hidden status. |
 | Child folders | Show child-folder chips and choose direct children, 2 levels, 3 levels, or all nested folders. |
 | Quick actions | WebUI, logs, and Docker console where supported. |
@@ -172,7 +174,7 @@ Profiles store member selections, not URLs. Current safe WebUI addresses and run
 | Hide default action button | Removes the normal start/stop/restart shortcut from the folder menu. |
 | Expanded on Docker/VM tab | Initial expansion preference for the corresponding runtime page. |
 | Expanded on Dashboard | Initial Dashboard expansion preference. |
-| Dashboard overflow | Default, expand row, or scrollable panel for expanded members. |
+| Dashboard overflow | Default follows the layout. Expand row shows all members. Scrollable panel lets you scroll vertically within a tall folder. This is separate from horizontal preview scrolling. |
 
 On desktop, each pair under **Action Behavior** and **Expansion** shares a row. On/Off labels sit directly beside their toggles; narrow screens stack the fields.
 

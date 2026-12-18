@@ -110,7 +110,7 @@ Reproduce a Settings, Bulk assignment, or snapshot-comparison problem before exp
 | Surface | Evidence recorded |
 | --- | --- |
 | Manage Folders | Total/displayed folders, runtime readiness, the first filter hiding each row, retained populated parents, and rendered visibility/clipping. |
-| Dashboard | Header/native-tile heights, row spacing, preview sizes, and valid before/after movement of an expanded header and its row peers. |
+| Dashboard | Header and tile heights, spacing, preview sizes, expected and displayed columns per expanded panel, intentional scrolling, and movement of the expanded header and neighboring cards. |
 | Bulk assignment | Available/displayed/selected/hidden-selected/planned-change counts, confirmation/application state, and aggregate outcomes. |
 | Snapshot comparison | Snapshot/current-state target kinds, preference inclusion, difference totals, elapsed time, cancellation/discarded responses, and dialog/button measurements. |
 

@@ -293,6 +293,14 @@ Open the folder menu and review the profile's ready count. A selected container 
 
 Edit the folder and open **WebUI Profiles** to inspect unavailable selections. If the ready count is nonzero but no tabs open, allow popups for the Unraid host and retry from the same user gesture. Do not copy private WebUI URLs into a public report; a sanitized support bundle exports profile health counts without profile names, container names, or addresses.
 
+## Docker members disappeared after an image update
+
+Wait for Docker to finish loading, then hard-refresh Docker and Dashboard. Compare the editor with both pages before removing or re-adding anything. Check the [recovery conditions](Docker#docker-actions) and review the folder action preview without running the action. If a member is still missing or an unexpected container appears, capture a fresh sanitized support bundle and a redacted screenshot.
+
+## The editor preview moves but the saved folder stays still
+
+Confirm **Preview → Hover animation** is set to an effect and hard-refresh the page. Move the pointer off the folder, then over its icon or name. Check your browser and operating system’s reduced-motion settings. If you changed them recently, restart the browser and test again. The runtime honors reduced motion even when the editor can preview the effect.
+
 ## Dashboard cards or names are clipped
 
 Try Classic layout, reset density/view controls, test 100% zoom and a supported browser, then disable custom CSS. Compare desktop and mobile widths. While the defect is visible, use Dashboard View options -> Capture layout diagnostics. The menu closes and the widget confirms a saved capture; a storage warning requires allowing browser storage and retrying. Navigate to Settings Diagnostics, confirm freshness, and export a sanitized bundle with a Privacy-reviewed screenshot. Dismissing the notice does not delete the capture.

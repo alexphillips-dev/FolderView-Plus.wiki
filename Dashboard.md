@@ -14,7 +14,11 @@ Folder membership follows the same saved assignments and matching rules as Docke
 - **Compact Matrix:** denser multi-card layout.
 - **Embossed:** alternative card styling.
 
-Choose layouts independently for Docker and VM widgets. Expansion state is remembered across normal refreshes and tab changes where supported.
+Open **View options → Layout** in the Docker or VM widget. Each widget has its own layout. With Aurora enabled, click the layout name to open the browser’s picker. Changing the layout, ordering, visibility or previews updates other open tabs. A temporary save failure triggers an automatic retry.
+
+In a standard 560-pixel panel, an expanded folder fits three member tiles across. A folder with one or two members starts at the left and uses the same columns as a full row. Narrower panels wrap. Compact Matrix sizes its cards separately. To limit a tall folder, use [Dashboard overflow](Folder-Editor#advanced) in the folder editor.
+
+Hiding empty folders keeps a parent visible when a nested folder still has members. Switching through Legacy and back preserves saved positions.
 
 Rapid expand/collapse changes, nested Accordion transitions, and navigation now preserve the latest expansion state. Clearing or resetting expansion memory cannot be undone by an older queued save. Docker and VM state remain independent. Browser storage is optional, but remembered local state cannot survive reload when the browser blocks it.
 
@@ -26,19 +30,19 @@ Accordion keeps ancestors open when a nested folder expands while collapsing sib
 
 > **Screenshot placeholder — Dashboard layout comparison**
 >
-> Capture Classic with a second-column folder expanded and its header still in the same row, then Accordion and Compact Matrix with identical fictional folders. Enable Privacy and exclude server-identifying widgets.
+> Capture one two-member folder and one full row in a 560-pixel Classic panel. Show the header staying in its column, then compare Accordion and Compact Matrix with the same fictional folders. Enable Privacy and exclude server-identifying widgets.
 
 ## Folder-card controls
 
-Enabled accent bars have their own space beside the folder artwork in collapsed and expanded cards. Hover animations respond to the header, preserve the configured accent color, and respect reduced motion.
+Hover over a folder header to play its [selected effect](Folder-Editor#preview) once. The icon and name animate while the header and accent bar stay in place. The browser’s reduced-motion preference takes priority.
 
-Dashboard preferences can show an expand toggle, dim collapsed cards, show folder labels, and control previews. Docker can use native or advanced preview context, click or hover trigger, a selected graph, and a configurable graph time window. Select **None** for no graph; that selection remains saved and displayed after reopening Settings.
+Dashboard preferences can show an expand toggle, dim collapsed cards, show folder labels, and control previews. Docker can use native or advanced preview context, click or hover trigger, a selected graph, and a configurable graph time window. Select **None** for no graph; that selection remains saved and displayed after reopening Settings. Advanced previews show only the selected graphs. When a container stops, its CPU and memory readings clear.
 
 The quick-action rail can provide layout cycling, expand/collapse all, running-only filtering, health emphasis, compact density, reset view, and a Settings shortcut. Available controls depend on the widget and current state.
 
 Open the widget's **View options** and choose **Capture layout diagnostics** while a clipping, overflow, spacing, or expansion problem is visible. The menu closes and the affected widget displays **Layout diagnostics captured** with support-bundle export guidance. The control gives pressed feedback; keyboard activation returns focus to View options. Dismissing the notice keeps the saved capture. If browser storage blocks saving, a warning asks you to allow storage for the Unraid site and retry.
 
-The capture records bounded aggregate geometry and state for the current widget/viewport, including header/native-tile heights, row spacing, expanded-preview sizes, and before/after movement. Resize or layout changes invalidate the movement comparison rather than producing a false expansion warning. Captures do not store folder names, IDs, URLs, selectors, CSS, or raw DOM. Capture again after changing viewport, layout, or plugin version; confirm freshness in Settings Diagnostics before exporting.
+The capture records header and tile heights, spacing, preview sizes, expected and displayed columns in each expanded panel, and whether a panel is intentionally scrollable. It compares header positions before and after expansion at the same size. A resize clears the comparison. Captures omit folder names, IDs, URLs, selectors, CSS and raw DOM. Capture again after changing the viewport, layout or plugin version and confirm freshness in Settings Diagnostics before exporting.
 
 > **Screenshot placeholder — Dashboard diagnostic capture**
 >

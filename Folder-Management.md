@@ -34,9 +34,11 @@ Saved manual references, effective membership, currently available members, and 
 
 Native Plus folders combine manual, legacy-regex, label, and managed-rule contributions. Migrated FolderView3 folders retain their legacy ownership precedence. Settings previews, Docker/VM/Dashboard grouping, diagnostics, folder actions, and Docker startup order use the shared membership rules while retaining their page-specific presentation and eligibility checks. Review [rule Apply behavior](Automation-Rules-and-Templates#simulator-and-conflicts) before materializing automatic matches into manual assignments.
 
-Hierarchy moves preserve saved assignments, including unavailable members. Older assignments that only stored a name can acquire an identity when the corresponding member is found. Once an identity is saved, a rename requires the same verified Docker container ID or VM UUID. A same-named Docker recreation can retain the assignment through a verified Dockerman user template or matching Compose project and service. A shortened Docker ID is accepted only when unique in the current inventory.
+Hierarchy moves preserve assignments, including unavailable members. Older name-only records can acquire an identity when the member is found. After that, a rename requires the same verified Docker container ID or VM UUID. A short Docker ID must be unique. If a renamed container still exists, folder actions follow its ID even when another container takes its old name.
 
-A member that cannot be verified remains saved and appears as **Unavailable** in the editor. To assign an intended replacement, remove the unavailable entry and save. Reopen the editor, add the current workload, and review member-specific custom actions, profiles, and preview visibility before saving again. A current workload can also qualify independently through an existing rule or label.
+After an image update, open Docker and compare it with the editor before changing any assignments. A same-name recreation can retain membership through its dockerMan template or Compose project and service. [Older Docker assignments](Docker#docker-actions) can also recover automatically when enough information is available.
+
+A member that cannot be verified remains saved and appears as **Unavailable** in the editor. Check that the host inventory has finished loading before making changes. To deliberately assign a replacement, remove the unavailable entry and save. Reopen the editor, add the current workload, and review member-specific custom actions, profiles and preview visibility before saving again. A current workload can also qualify independently through an existing rule or label.
 
 ## Ordering
 

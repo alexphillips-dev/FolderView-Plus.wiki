@@ -20,7 +20,7 @@ Neither system should be treated as authentication or permission control.
 
 ## VM and Dashboard masks
 
-VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, interfaces, and external URLs. Dashboard uses the saved masks for its Docker and VM cards.
+VM privacy can mask names/icons, disk paths, MAC addresses, public IPs, interfaces, and external URLs. Dashboard uses the saved masks for its Docker and VM cards. In advanced Docker previews on the Dashboard, the volume path mask covers custom mount paths and the registry mask covers image repositories, including private registries. Review the visible preview before sharing a screenshot.
 
 > **Screenshot placeholder — Privacy options**
 >
